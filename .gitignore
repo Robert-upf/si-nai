@@ -1,5 +1,8 @@
-/target/
+HELP.md
+target/
 !.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
 
 ### STS ###
 .apt_generated
@@ -10,68 +13,21 @@
 .springBeans
 .sts4-cache
 
-# Eclipse
-.classpath
-.project
-.settings
-.metadata
-build
-bin
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
 
-# NetBeans
-nbproject/private/
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
 build/
-nbbuild/
-dist/
-nbdist/
-nbactions.xml
-nb-configuration.xml
+!**/src/main/**/build/
+!**/src/test/**/build/
 
-# Log Files #
-logs/
-*.log
-*.log.*
-
-# Class Files #
-*.class
-
-# Package Files #
-.jar
-.war
-.ear
-.zip
-*.gz
-
-# Maven #
-target
-
-# Subversion files
-.svn
-
-# Windows
-[Tt]humbs.db
-ehthumbs.db
-Desktop.ini
-$RECYCLE.BIN/
-
-# Linux
-.*
-!.gitignore
-*~
-
-# Mac OS X
-.DS_Store
-._.DS_Store 
-.AppleDouble
-.LSOverride
-Icon
-._*
-.Spotlight-V100
-.Trashes
-
-# Sonar
-crida_sonar.txt
-sonar-project.properties
-
-# Other
-.bak
+### VS Code ###
+.vscode/
