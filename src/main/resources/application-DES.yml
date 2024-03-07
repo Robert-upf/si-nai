@@ -14,9 +14,5 @@ spring:
     jdbc-url: jdbc:postgresql://pre-aurora-pg.cluster-crydberte7np.eu-west-1.rds.amazonaws.com:5432/prenai
     username: prenai
     password: j2CCV51>P
-    connection-timeout: 20000
-    maximumPoolSize: 5
-  jpa:
-    show-sql: true
-    hibernate:
-      dbl-auto: none
+    hikari:
+      maximumPoolSize: 5

@@ -12,10 +12,6 @@ spring:
       driver-class-name: org.postgresql.Driver
       jdbc-url: jdbc:postgresql://pre-aurora-pg.cluster-crydberte7np.eu-west-1.rds.amazonaws.com:5432/preavaldoval
       username: pronai
-      password: 
-      connection-timeout: 20000
-      maximumPoolSize: 5
-    jpa:
-      show-sql: false
-      hibernate:
-        dbl-auto: none
+      password:
+      hikari:
+        maximumPoolSize: 5
