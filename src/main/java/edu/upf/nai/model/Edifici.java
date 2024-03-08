@@ -17,9 +17,9 @@ public class Edifici {
 	
 	@Id
 	@Column(name = "cod_edifici")
-	private Long codEdifici;
+	private Integer codEdifici;
 	
 	@Column(name = "desc_edifici")
-	private Long descEdifici;
+	private String descEdifici;
 	
 }
