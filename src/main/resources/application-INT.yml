@@ -1,6 +1,12 @@
 server:
   servlet.contextPath: /nai
-  
+
+cas:
+  loginUrl: https://presso.upf.edu/CAS/index.php/login
+  validateUrl: xxx
+  returnUrl: https://presso.upf.edu/CAS/index.php
+  logoutUrl: https://presso.upf.edu/CAS/index.php/logout
+    
 spring:
     redis:
         host: master.pre-upf-redis-cluster.wvvha4.euw1.cache.amazonaws.com

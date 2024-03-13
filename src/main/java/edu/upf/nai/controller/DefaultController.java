@@ -36,7 +36,7 @@ public class DefaultController {
     	if (oEdifici != null) {
     		log.info("Prova connexió a base de dades i query: edifici = " + oEdifici.getDescEdifici());
     	}
-    	log.info("******************************");
+    	
         return new ModelAndView("inici");
  
     }

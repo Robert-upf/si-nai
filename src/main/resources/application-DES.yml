@@ -1,6 +1,12 @@
 server:
   port: 8080
   servlet.contextPath: /nai
+
+cas:
+  loginUrl: https://presso.upf.edu/CAS/index.php/login
+  validateUrl: http://localhost:8080/nai/login/cas
+  returnUrl: https://presso.upf.edu/CAS/index.php
+  logoutUrl: https://presso.upf.edu/CAS/index.php/logout
   
 spring:
   redis:

@@ -16,7 +16,7 @@ import edu.upf.nai.model.Edifici;
  *
  */
 @Repository
-public interface EdificiRepository extends JpaRepository< Edifici, String> {
+public interface EdificiRepository extends JpaRepository< Edifici, Integer> {
      
     /**
      * Query generada per Spring Data
