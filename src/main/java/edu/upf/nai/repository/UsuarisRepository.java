@@ -28,11 +28,11 @@ public interface UsuarisRepository extends JpaRepository< Usuari, String> {
      * @return
      */
     @Transactional(readOnly = true)
-	public Usuari findOneByNis(@Param("nis") String nis);
+	public Usuari findOneByNis(@Param("nis") Integer nis);
     
     @Transactional(readOnly = true)
     @Query("select m from Usuari m left join fetch m.rols r where m.nis = :nis")
-	public Usuari getUsuariAmbRols(@Param("nis") String nis);
+	public Usuari getUsuariAmbRols(@Param("nis") Integer nis);
     
     @Transactional(readOnly = true)
     @Query("select distinct u from Usuari u left join fetch u.rols r where "

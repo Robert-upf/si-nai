@@ -3,10 +3,10 @@ server:
   servlet.contextPath: /nai
 
 cas:
-  loginUrl: https://presso.upf.edu/CAS/index.php/login
+  loginUrl: https://autenticacio-proves.upf.edu/sso/CAS/login
   validateUrl: http://localhost:8080/nai/login/cas
-  returnUrl: https://presso.upf.edu/CAS/index.php
-  logoutUrl: https://presso.upf.edu/CAS/index.php/logout
+  returnUrl: https://autenticacio-proves.upf.edu/sso/CAS/
+  logoutUrl: https://autenticacio-proves.upf.edu/sso/CAS/logout
   
 spring:
   redis:

@@ -16,13 +16,19 @@ import lombok.ToString;
 public class AtributsCAS {
      
     private String userCAS;
+    private String nom;
+    private String cognom1;
+    private String cognom2;
+    private String alies;
+    private String mailCorporatiu;
+    private Boolean esUsuariFinal;
      
-    public Integer getNis() {
+    public String getNis() {
         if(StringUtils.hasLength(this.userCAS)) {
             return null;
         }
         try {
-            return Integer.valueOf(this.userCAS.substring(1));
+            return this.userCAS.substring(1);
         } catch (NumberFormatException e) {
             return null;
         }

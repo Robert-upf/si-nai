@@ -72,8 +72,9 @@ public class UsuariServiceImpl implements UsuarisService {
     }
     
     private tExcepcio excepcio;
-    */ 
-    public Usuari cercarUsuariPerPk(String nis) {   
+    */
+   
+    public Usuari cercarUsuariPerPk(Integer nis) {   
 
     	return usuariRepository.getUsuariAmbRols(nis);
     }

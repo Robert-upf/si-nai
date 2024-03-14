@@ -95,10 +95,12 @@ public class CasUserDetailsService implements AuthenticationUserDetailsService<C
      */
     private UserDetailsImpl getUsuariAutenticat(AtributsCAS atributsCAS) {
  
-        List<GrantedAuthority> grantedAuthorities = new ArrayList<>();
+        List<GrantedAuthority> grantedAuthorities = new ArrayList<GrantedAuthority>();
         String nomComplet = "";
         Rol oRol = null;
-        Usuari usuariAutenticat = usuariService.cercarUsuariPerPk(atributsCAS.getNis().toString());
+        String NisCAS = atributsCAS.getNis().substring(1);
+        Usuari usuariAutenticat = usuariService.cercarUsuariPerPk(atributsCAS.getNis().substring(1));
+
  
         if(usuariAutenticat == null){
             log.error("2.1 getUsuariAutenticat - ERROR: L'usuari no te permís per accedir a l'aplicació");
