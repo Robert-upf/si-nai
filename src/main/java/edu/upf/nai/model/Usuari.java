@@ -26,7 +26,7 @@ import lombok.Getter;
 import lombok.Setter;
  
 @Entity
-@Table(name="USUARIS")
+@Table(name="USUARI")
 @Getter
 @Setter
 @EqualsAndHashCode(of="nis")
@@ -36,7 +36,7 @@ public class Usuari  implements Serializable{
 
 	@Id
     @Column(name = "nis")
-    private String nis;
+    private Integer nis;
      
     @Column(name = "nomcomplet")
     private String nomComplet;
@@ -62,7 +62,7 @@ public class Usuari  implements Serializable{
     private LocalDateTime datamodi;
     
     @ManyToMany
-    @JoinTable(name="usuaris_rols",
+    @JoinTable(name="usuari_rol",
     			joinColumns=@JoinColumn(name="nis"),
     			inverseJoinColumns=@JoinColumn(name="idrol"))
     private List<Rol> rols; 

@@ -20,7 +20,7 @@ import edu.upf.nai.model.Usuari;
  *
  */
 @Repository
-public interface UsuarisRepository extends JpaRepository< Usuari, String> {
+public interface UsuariRepository extends JpaRepository< Usuari, Integer> {
      
     /**
      * Query generada per Spring Data

@@ -18,7 +18,7 @@ import edu.upf.nai.model.Rol;
 import edu.upf.nai.model.Usuari;
 import edu.upf.nai.security.pojo.AtributsCAS;
 import edu.upf.nai.service.interfaces.RolsService;
-import edu.upf.nai.service.interfaces.UsuarisService;
+import edu.upf.nai.service.interfaces.UsuariService;
 import lombok.extern.slf4j.Slf4j;
  
 /**
@@ -31,7 +31,7 @@ import lombok.extern.slf4j.Slf4j;
 public class CasUserDetailsService implements AuthenticationUserDetailsService<CasAssertionAuthenticationToken> {
  
     @Autowired
-    private UsuarisService usuariService;
+    private UsuariService usuariService;
  
     @Autowired
     private RolsService rolService;
@@ -98,8 +98,7 @@ public class CasUserDetailsService implements AuthenticationUserDetailsService<C
         List<GrantedAuthority> grantedAuthorities = new ArrayList<GrantedAuthority>();
         String nomComplet = "";
         Rol oRol = null;
-        String NisCAS = atributsCAS.getNis().substring(1);
-        Usuari usuariAutenticat = usuariService.cercarUsuariPerPk(atributsCAS.getNis().substring(1));
+        Usuari usuariAutenticat = usuariService.cercarUsuariPerPk(atributsCAS.getNis());
 
  
         if(usuariAutenticat == null){
