@@ -1,18 +1,10 @@
 package edu.upf.nai.model;
  
-import java.io.Serializable;
 import java.time.LocalDateTime;
-import java.util.List;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
-import javax.persistence.FetchType;
 import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.JoinColumns;
-import javax.persistence.JoinTable;
-import javax.persistence.ManyToMany;
-import javax.persistence.ManyToOne;
 import javax.persistence.PrePersist;
 import javax.persistence.PreUpdate;
 import javax.persistence.Table;
@@ -23,33 +15,33 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import edu.upf.nai.security.UserDetailsImpl;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NonNull;
 import lombok.Setter;
  
 @Entity
-@Table(name="USUARI")
+@Table(name="usuari")
 @Getter
 @Setter
 @EqualsAndHashCode(of="nis")
-public class Usuari  implements Serializable{
+public class Usuari  {
    
-	private static final long serialVersionUID = -9202559648888309889L;
-
 	@Id
     @Column(name = "nis")
     private Integer nis;
      
-    @Column(name = "nomcomplet")
-    private String nomComplet;
+	@NonNull
+	@Column(name = "nom_complet")
+    private String nom;
     
-    @ManyToOne(fetch = FetchType.LAZY)
-	@JoinColumns({
-		@JoinColumn(name="default_rol", referencedColumnName="idrol")
-	})
-	private Rol defaultRol;
+    @NonNull
+    @Column(name = "rol")
+	private String rol;
      
+    @NonNull
     @Column(name = "useralta")
     private String useralta;
     
+    @NonNull
     @Column(name = "dataalta")
     @DateTimeFormat (pattern="yyyy-MM-dd HH:mm") 
     private LocalDateTime dataalta;
@@ -61,11 +53,7 @@ public class Usuari  implements Serializable{
     @DateTimeFormat (pattern="yyyy-MM-dd HH:mm") 
     private LocalDateTime datamodi;
     
-    @ManyToMany
-    @JoinTable(name="usuari_rol",
-    			joinColumns=@JoinColumn(name="nis"),
-    			inverseJoinColumns=@JoinColumn(name="idrol"))
-    private List<Rol> rols; 
+    
     
     /************************************************************
      * Mètode que actualitza les dates d'alta i modificació

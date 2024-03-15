@@ -2,18 +2,16 @@ package edu.upf.nai.security;
  
 import java.util.ArrayList;
 import java.util.List;
- 
+
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Profile;
 import org.springframework.security.cas.authentication.CasAssertionAuthenticationToken;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.AuthenticationUserDetailsService;
 import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
-  
+
 import edu.upf.nai.model.Rol;
 import edu.upf.nai.model.Usuari;
 import edu.upf.nai.security.pojo.AtributsCAS;
@@ -97,7 +95,7 @@ public class CasUserDetailsService implements AuthenticationUserDetailsService<C
  
         List<GrantedAuthority> grantedAuthorities = new ArrayList<GrantedAuthority>();
         String nomComplet = "";
-        Rol oRol = null;
+        Rol rol = null;
         Usuari usuariAutenticat = usuariService.cercarUsuariPerPk(atributsCAS.getNis());
 
  
@@ -106,19 +104,19 @@ public class CasUserDetailsService implements AuthenticationUserDetailsService<C
             return(null);
         }
  
-        nomComplet = usuariAutenticat.getNomComplet();
-        oRol = rolService.cercarRolPerPk(usuariAutenticat.getDefaultRol().getIdRol());
+        nomComplet = usuariAutenticat.getNom();
+        rol = rolService.cercarRolPerPk(usuariAutenticat.getRol());
  
-        log.debug("2.2 Assignem rol per defecte " + usuariAutenticat.getDefaultRol());
-        grantedAuthorities.add(new SimpleGrantedAuthority(usuariAutenticat.getDefaultRol().toString()));
+        log.debug("2.2 Assignem rol per defecte " + usuariAutenticat.getRol());
+        grantedAuthorities.add(new SimpleGrantedAuthority(usuariAutenticat.getRol().toString()));
  
         log.debug("2.3 Creem new UserDetailsImpl");
         UserDetailsImpl userDetailsImpl = new UserDetailsImpl
         		(usuariAutenticat.getNis().toString(),
                 grantedAuthorities, 
                 nomComplet, 
-                oRol.getIdRol(),
-                oRol.getMemo(), 
+                rol.getId(),
+                rol.getDescripcio(), 
                 "ca");
  
         return userDetailsImpl;

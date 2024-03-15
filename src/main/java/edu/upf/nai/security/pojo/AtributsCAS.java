@@ -6,10 +6,6 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
  
-/**
- * Objecte POJO que encapsula els atributs CAS que necessitem a Model
- *
- */
 @Getter
 @Setter
 @ToString
