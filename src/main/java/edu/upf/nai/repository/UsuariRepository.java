@@ -31,7 +31,7 @@ public interface UsuariRepository extends JpaRepository< Usuari, Integer> {
 	public Usuari findOneByNis(@Param("nis") Integer nis);
     
     @Transactional(readOnly = true)
-    @Query("select m from Usuari m left join fetch m.rols r where m.nis = :nis")
+    @Query("select m from Usuari m left join fetch m.rol r where m.nis = :nis")
 	public Usuari getUsuariAmbRols(@Param("nis") Integer nis);
     
     @Transactional(readOnly = true)

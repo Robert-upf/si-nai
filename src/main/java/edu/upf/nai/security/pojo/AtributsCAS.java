@@ -18,9 +18,9 @@ public class AtributsCAS {
     private String userCAS;
      
     public Integer getNis() {
-    	if(StringUtils.hasLength(this.userCAS)) {
-    		Integer.valueOf(this.userCAS.substring(1));
-    		/*return null;*/
+    	if(!StringUtils.hasLength(this.userCAS)) {
+    		/*Integer.valueOf(this.userCAS.substring(1));*/
+    		return null;
         }
         try {
             return Integer.valueOf(this.userCAS.substring(1));
