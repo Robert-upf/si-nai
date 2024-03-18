@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+
+<!-- menu.html -->
+
+<html xmlns:th="http://www.thymeleaf.org"
+			xmlns:sec="http://www.thymeleaf.org/extras/spring-security" >
+	<div th:fragment="menu">	 
+		<div id="sidebar">
+		<ul>
+			<li><a href="/admINFO" th:href="@{/admINFO}" title="Manteniment Informàtica">Mant. Info.</a></li>
+			<li><a href="/admCites" th:href="@{/admCites}" title="Gestionar cites">Gest. cites</a></li>
+			<li><a href="/canviUsuari" th:href="@{/canviUsuari}" title="Canvi d'usuari">Simular un altre usuari</a></li>
+			<li th:if="${MostrarMenuEstadistiques}" ><a href="/admCites/estadistiques" th:href="@{/admCites/estadistiques}" title="Estadistiques">Estadistiques</a></li>
+		</ul>
+		</div>
+	</div>
+	
+</html>
