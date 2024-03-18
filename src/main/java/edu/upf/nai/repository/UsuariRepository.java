@@ -9,7 +9,7 @@ import edu.upf.nai.model.Usuari;
  
  
 @Repository
-public interface UsuariRepository extends JpaRepository< Usuari, String> {
+public interface UsuariRepository extends JpaRepository< Usuari, Integer> {
 	     
 	    @Transactional(readOnly = true)
 	    public Usuari findOneByNis(@Param("nis") Integer nis);
