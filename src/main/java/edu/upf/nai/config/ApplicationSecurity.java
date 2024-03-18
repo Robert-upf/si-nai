@@ -88,7 +88,7 @@ public class ApplicationSecurity extends WebSecurityConfigurerAdapter {
         http.addFilter(casAuthenticationFilter());
   
         http.authorizeRequests()
-                .antMatchers("/img/**", "/css/**", "/font/**", "/js/**", "/error/**", "/logout")
+                .antMatchers("/img/**", "/css/**", "/font/**", "/js/**", "/error/**", "/logout", "/actuator/health")
                 .permitAll()
                 .and()
             .authorizeRequests()
