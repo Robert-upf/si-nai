@@ -1,2 +1,23 @@
 server:
   servlet.contextPath: /nai
+  
+cas:
+  loginUrl: https://sso.upf.edu/CAS/index.php/login
+  validateUrl: xxx
+  returnUrl: https://sso.upf.edu/CAS/index.php
+  logoutUrl: https://sso.upf.edu/CAS/index.php/logout
+  
+spring:
+    redis:
+        host: master.upf-redis-cluster.wvvha4.euw1.cache.amazonaws.com
+        port: 6379
+        password: ${ENVREDISCLAU}
+        timeout: 3600
+        ssl: true
+    datasource:
+      driver-class-name: org.postgresql.Driver
+      jdbc-url: jdbc:postgresql://pre-aurora-pg.cluster-crydberte7np.eu-west-1.rds.amazonaws.com:5432/preavaldoval
+      username: pronai
+      password:
+      hikari:
+        maximumPoolSize: 5

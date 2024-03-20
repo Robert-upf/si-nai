@@ -1,0 +1,1 @@
+Aquesta aplicació anomenada NAI vol dir Necessitats Aplicacions Informàtica
