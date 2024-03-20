@@ -30,8 +30,8 @@ pipeline {
     stage('Build') {
 	      steps {
 		      sh 'mvn -f pom.xml clean install -Dmaven.test.skip=true'
-					sh 'mv target/nai.war target/nai.war.gran' 
-					sh 'mv target/nai.war.original target/nai.war'
+					sh 'mv target/si-nai-0.0.1.war target/nai.war.gran' 
+					sh 'mv target/si-nai-0.0.1.war.original target/nai.war'
 					archiveArtifacts artifacts: '**/target/*.war', fingerprint: true
 	      }
 	    }  
