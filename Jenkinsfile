@@ -50,24 +50,24 @@ pipeline {
 	        }
 	      }
 	    }  
-	//stage('Dependency Check') {
-  //    when {
-	//			branch 'integracio'
-	//		}
-  //    steps {
-  //      sh '/opt/dependency-check/bin/dependency-check.sh --data ${CVE_DATA_DIR} \
-  //                                                     --project ${JOB_NAME} \
-  //                                                     --format ALL \
-  //                                                     --scan \'.\' \
-  //                                                     --cveValidForHours ${CVE_VALID_FOR_HOURS} \
-  //                                                     --cveUrlBase ${CVE_URL_BASE} \
-  //                                                     --cveUrlModified ${CVE_URL_MODIFIED} \
-  //                                                     --disableYarnAudit'
-  //                                                      
-  //    dependencyCheckPublisher()
-  //      archiveArtifacts(artifacts: '**/dependency-check-report.xml', onlyIfSuccessful: true, allowEmptyArchive: true)
-  //    }
-  //  }
+	stage('Dependency Check') {
+      when {
+				branch 'integracio'
+			}
+      steps {
+        sh '/opt/dependency-check/bin/dependency-check.sh --data ${CVE_DATA_DIR} \
+                                                       --project ${JOB_NAME} \
+                                                       --format ALL \
+                                                       --scan \'.\' \
+                                                       --cveValidForHours ${CVE_VALID_FOR_HOURS} \
+                                                       --cveUrlBase ${CVE_URL_BASE} \
+                                                       --cveUrlModified ${CVE_URL_MODIFIED} \
+                                                       --disableYarnAudit'
+                                                        
+      dependencyCheckPublisher()
+        archiveArtifacts(artifacts: '**/dependency-check-report.xml', onlyIfSuccessful: true, allowEmptyArchive: true)
+      }
+    }
 	stage('Docker') {
 	  when {
 				branch 'integracio'
