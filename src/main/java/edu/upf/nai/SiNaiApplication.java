@@ -12,6 +12,7 @@ public class SiNaiApplication extends SpringBootServletInitializer {
 		SpringApplication.run(SiNaiApplication.class, args);
 	}
 
+	@Override
 	protected SpringApplicationBuilder configure(SpringApplicationBuilder application) {
 		return application.sources(SiNaiApplication.class);
 	}

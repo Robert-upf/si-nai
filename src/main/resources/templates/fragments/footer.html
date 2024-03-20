@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+	<div th:fragment="footer">	 
+	    <!-- footer.html -->   	
+		
+		<div class="row">
+		    <div class="col-3"></div>
+		    <div class="col-3"></div>
+		    <div class="col-3"></div>
+		    <div class="col-3"><p>UPF, Servei d'Inform&agrave;tica (v<span th:utext="${@environment.getProperty('application.version')}"></span>)</p></div>
+		</div>
+	</div>	
+</html>

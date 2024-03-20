@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+
+<!-- header.html -->
+
+<html xmlns:th="http://www.thymeleaf.org" 
+			xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" 
+			layout:decorate="~{layout}">
+	
+<div th:fragment="header">  
+	<div th:replace="fragments/menuINFO :: menu"></div>
+
+	<div class="content barra-grisa">
+		<div class="row header container">
+			<a id="aplicacio_burguer" data-toggle="container" >
+				<div id="burguerx">
+					<span></span>
+					<span></span>
+					<span></span>
+					<span></span>
+				</div>
+			</a>
+		
+			<nav class="navbar navbar-light bg-light col-6 col-sm-9 text-left">
+				<a ><span class="titol-app" th:utext="#{inici.titol}"></span></a>	
+			</nav>
+ 			<!-- ******* -->       
+	        <div class="col-6 col-sm-3 text-right">
+		        <a class="nav-link dropdown-toggle active collapsed" id="settings" data-toggle="collapse" data-target="#navbarTextperfil" aria-controls="navbarText" aria-expanded="true" aria-label="Toggle navigation">
+		        	<img class="logo-upf" src="img/marca_vermella.png" />
+			        <img class="usuari" src="img/person.png" />  
+		      	</a>
+		      	<nav class="collapse navbar-collapse" id="navbarTextperfil">
+				  <ul class="navbar-nav mr-auto">
+				    <li class="nav-item"><a class="nav-link" th:href="@{/logout}">Sortir <span class="oi" data-glyph="power-standby" aria-hidden="true"></span></a></li>
+				  </ul>
+				</nav>      
+	      	</div>
+	   </div>  <!-- fi row header container --> 	
+	</div>	 <!-- fi content barra-grisa -->     	     	      	
+</div>	<!-- fi fragment -->     
+
+</html>
+ 

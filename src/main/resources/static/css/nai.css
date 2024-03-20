@@ -1,0 +1,337 @@
+.seuIdiomes{
+	background: #E6E6E6;
+    text-color: #ffffff;
+}
+
+.jumbotron{
+	padding: 2rem 1rem;
+}
+
+.jumbotron_dark {
+	padding: 2rem 1rem;
+	background-color: #c5cdd6;
+}
+
+
+/*Peu*/
+footer {
+	width: 100%;
+	background-color: #363733;
+	position: fixed;
+	left: 0;
+	height: 60px;
+	bottom: 0;
+	padding: 15px;
+	color: #fff;
+	margin-top: 30px;
+	text-align: right;
+}
+
+footer * {
+	color: #fff;
+}
+
+
+
+.error {
+	color: #c8102e;
+	
+}
+
+
+.required:before {
+   	color: red;
+   	content: "*";
+   	position: absolute;
+   	margin-left: -10px;
+}
+
+
+.linkPanel{
+	
+	color: blue;
+	font-size: 12px;
+	text-decoration: underline blue; 
+	
+}
+
+
+.separator {
+	display: inline-block;
+	width: 5px;
+}
+
+.separator1 {
+	display: inline-block;
+	width: 10px;
+}
+
+.separator2 {
+	display: inline-block;
+	width: 20px;
+}
+
+.separator3 {
+	display: inline-block;
+	width: 30px;
+}
+
+.separator4 {
+	display: inline-block;
+	width: 40px;
+}
+
+
+.separator25 {
+	display: inline-block;
+	width: 25px;
+}
+
+.separator50 {
+	display: inline-block;
+	width: 50px;
+}
+
+.link {
+	cursor: pointer;
+}
+
+.btn-default {
+
+    color: #333;
+    background-color: #ededed;
+    border-color: #ccc;
+
+}
+
+
+.btn-default:hover,
+.btn-default:focus,
+.btn-default:active,
+.btn-default.active,
+.open > .dropdown-toggle.btn-default {
+  color: #333;
+  background-color: #b0b0b0;
+  border-color: #adadad;
+}
+
+
+/*****************************************************************************/
+/** Adaptacio d'estils externs (bootstrap, datatables, tabletools...) ********/
+/*****************************************************************************/
+
+/** titols dels panels *******************************************************/
+.accordion-toggle:hover {
+	text-decoration: none;
+	color: #000;
+}
+
+/** files de la taula de resultats *******************************************/
+.table-hover:hover {
+	cursor: default;
+}
+
+/** botons d'exportacio de la taula de resultats *****************************/
+div.dataTables_filter input {
+	margin-right: 10px;
+	width: 7em !important;
+}
+
+/** filtres de les columnes de la taula de resultats *************************/
+.filter_column > input[type="text"] {
+    width: 100%;
+}
+
+/** files bootstrap **********************************************************/
+.row {
+	padding-bottom: 0px;
+}
+
+
+.label-sub {
+	color: #a5a2a2;
+	margin-left: 10px;
+	font-size: 12px;
+}
+
+
+
+
+div.DTTT_container {
+    position: relative;
+    float: left;
+    margin-bottom: 0em;
+}
+
+.dataTables_filter {
+    margin-left: auto;
+    position: relative;
+    left: 9px;
+    font-size: 14px;
+}
+
+.dataTables_length {
+    text-align: right;
+    margin-left: auto;
+    position: relative;
+    left: 9px;
+    font-size: 14px;
+}
+
+div.dataTables_paginate {
+    margin-left: auto;
+    position: relative;
+    left: 9px;
+}
+
+/*
+.form-control {
+    width: 7em;
+}
+*/
+
+div.dataTables_length select {
+    margin-left: 6px;
+    margin-right: 6px;
+}
+
+.paginate_button {
+
+  color: #333 !important;
+    
+    
+}
+
+/*
+Tag <a> amb role="button"
+Apliquem les mateixes regles de style.css
+*/
+
+a.btn {
+    border-radius: 0;
+    font-size: 12px;
+	}
+
+a.btn:focus {
+    box-shadow: none !important;	
+	}
+
+a.btn span {
+		color: inherit;
+	}
+
+	
+.radioCenter {
+	text-align: center;
+	
+}	
+
+.checkboxCenter {
+	text-align: center;
+	
+}	
+	
+	
+.valingCenter {
+	vertical-align: center;
+	
+}	
+	
+input[type="radio"] {
+  /* remove standard background appearance */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  /* create custom radiobutton appearance */
+  display: inline-block;
+  width: 25px;
+  height: 25px;
+  padding: 6px;
+  /* background-color only for content */
+  background-clip: content-box;
+  border: 2px solid #bbbbbb;
+  background-color: #e7e6e7;
+  border-radius: 50%;
+}
+
+/* appearance for checked radiobutton */
+input[type="radio"]:checked {
+  background-color: #93e026;
+}
+
+/* optional styles, I'm using this for centering radiobuttons */
+.flex {
+  display: flex;
+  align-items: center;
+}	
+	
+	
+.labelRadioButon {	
+	margin-bottom: 0rem;
+	margin-top: 5px;
+}
+
+	
+.modal-header {
+
+    background-color: rgba(0,0,0,.03);
+
+}	
+
+.form-group-modal {
+
+    margin-bottom: 0rem;
+
+}	
+
+
+.modal-l {
+  width: 60%;
+  height: 100%;
+  top: 5%;
+  left: 20%;
+}
+
+.modal-xl {
+  width: 80%;
+  height: 95%;
+  top: 5%;
+  left: 10%;
+}
+
+
+.modal-header {
+    background-color: rgba(0,0,0,.03);
+}
+
+
+.form-group-petit {
+
+    margin-bottom: 0.3rem;
+
+}
+
+.align-right{
+	text-align:right;
+}
+
+.align-left{
+	text-align:left;
+}
+
+
+
+
+/** Adaptacio d'estils externs (datatables) ********/
+.page-link {
+    color: #353430;
+}
+
+.page-item.active .page-link {
+	z-index: 0;
+    background-color: #353430;
+    border-color: #353430;
+}
+.page-link:hover {
+    color: #353430;
+}
