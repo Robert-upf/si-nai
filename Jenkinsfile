@@ -29,9 +29,9 @@ pipeline {
   stages {
     stage('Build') {
 	      steps {
-		      sh 'mvn -f NAI/pom.xml clean install -Dmaven.test.skip=true'
-					sh 'mv NAI/target/nai.war NAI/target/nai.war.gran' 
-					sh 'mv NAI/target/nai.war.original NAI/target/nai.war'
+		      sh 'mvn -f pom.xml clean install -Dmaven.test.skip=true'
+					sh 'mv target/nai.war target/nai.war.gran' 
+					sh 'mv target/nai.war.original target/nai.war'
 					archiveArtifacts artifacts: '**/target/*.war', fingerprint: true
 	      }
 	    }  
