@@ -37,22 +37,22 @@ pipeline {
 	    }  
    // stage('Test') {
    //	      steps {
-   //	        sh 'mvn -f NAI/pom.xml test'
+   //	        sh 'mvn -f pom.xml test'
    //	      }
    //	    }  
     stage('SonarQube analysis') {
       when {
-				branch 'integracio'
+				branch 'feature/arreglar-depploy'
 			}
 	      steps {
 	        withSonarQubeEnv('SonarQube') {
-	          sh 'mvn -f NAI/pom.xml org.sonarsource.scanner.maven:sonar-maven-plugin:$SONAR_MAVEN_PLUGIN_VERSION:sonar'
+	          sh 'mvn -f pom.xml org.sonarsource.scanner.maven:sonar-maven-plugin:$SONAR_MAVEN_PLUGIN_VERSION:sonar'
 	        }
 	      }
 	    }  
 	//stage('Dependency Check') {
   //    when {
-	//			branch 'integracio'
+	//			branch 'feature/arreglar-depploy'
 	//		}
   //    steps {
   //      sh '/opt/dependency-check/bin/dependency-check.sh --data ${CVE_DATA_DIR} \
@@ -70,14 +70,14 @@ pipeline {
   //  }
 	stage('Docker') {
 	  when {
-				branch 'integracio'
+				branch 'feature/arreglar-depploy'
 			}
 		steps {
 			echo 'Starting to build docker image'
 		
 			script {
 				sh 'aws ecr get-login-password --region eu-west-1 --profile PRE-EKS-deploy | docker login --username AWS --password-stdin https://462481490347.dkr.ecr.eu-west-1.amazonaws.com'
-				sh 'docker build --no-cache --pull ${DIR_WORKSPACE}/NAI/target -f ${DIR_WORKSPACE}/Dockerfile  -t ${ID_IMATGE}'
+				sh 'docker build --no-cache --pull ${DIR_WORKSPACE}/target -f ${DIR_WORKSPACE}/Dockerfile  -t ${ID_IMATGE}'
 				sh 'docker push ${ID_IMATGE}'
 			}
 		}
@@ -85,7 +85,7 @@ pipeline {
   
 	stage('Kubernetes') {
 					when {
-						branch 'integracio'
+						branch 'feature/arreglar-depploy'
 					}
           steps {
               echo 'Stage Kubernetes: creant el pod'
@@ -98,7 +98,7 @@ pipeline {
       }
 	stage('Post-deploy') {
          when {
-			branch 'integracio'
+			branch 'feature/arreglar-depploy'
 		}		  
 		  steps {
               echo 'Stage Post-deploy: comprovem si deploy OK'
