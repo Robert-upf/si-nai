@@ -1,5 +1,7 @@
 package edu.upf.nai.controller;
  
+import java.util.List;
+
 import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
 
@@ -35,6 +37,15 @@ public class DefaultController {
     	log.info("************ PROVA ****************");
     	if (oEdifici != null) {
     		log.info("Prova connexió a base de dades i query: edifici = " + oEdifici.getDescEdifici());
+    	}
+    	
+    	List<Edifici> lEdificis = edificiService.getEdificisVisibles("S");
+    	log.info("************ PROVA ****************");
+    	if (lEdificis != null) {
+    		log.info("Edificis Visibles");
+    		for(Edifici edifici : lEdificis) {
+    			log.info("  -->  " + edifici.getDescEdifici());
+    		}
     	}
     	
         return new ModelAndView("inici");
