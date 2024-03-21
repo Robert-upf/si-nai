@@ -17,7 +17,7 @@ spring:
     datasource:
       driver-class-name: org.postgresql.Driver
       jdbc-url: jdbc:postgresql://pre-aurora-pg.cluster-crydberte7np.eu-west-1.rds.amazonaws.com:5432/preavaldoval
-      username: prenai
-      password: j2CCV51>P
+      username: ${ENVDBUSUARI}
+      password: ${ENVDBCLAU}
       hikari:
         maximumPoolSize: 5
