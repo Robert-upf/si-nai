@@ -8,8 +8,10 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.ModelAndView;
 
+import edu.upf.nai.model.Curs;
 import edu.upf.nai.model.Edifici;
 import edu.upf.nai.service.interfaces.EdificiService;
+import edu.upf.nai.service.interfaces.CursService;
 import lombok.extern.slf4j.Slf4j;
  
 @Slf4j
@@ -22,6 +24,9 @@ public class DefaultController {
 	
 	@Autowired
 	private EdificiService edificiService;
+	
+	@Autowired
+	private CursService cursService;
 	
     @RequestMapping()
     public ModelAndView inici() {
@@ -37,6 +42,14 @@ public class DefaultController {
     		log.info("Prova connexió a base de dades i query: edifici = " + oEdifici.getDescEdifici());
     	}
     	
+    	
+    	Curs oCurs = cursService.cercarCursPerCodCurs(1);
+        log.info("*********************** PROVA *************************");
+        if(oCurs != null) {
+            log.info("Prova connexió a base de dades i query: curs = " + oCurs.getCursAcademic());
+        };
+        log.info("*******************************************************");
+ 
         return new ModelAndView("inici");
  
     }
