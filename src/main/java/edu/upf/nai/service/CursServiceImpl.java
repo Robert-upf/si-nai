@@ -8,6 +8,15 @@ import edu.upf.nai.model.Curs;
 import edu.upf.nai.repository.CursRepository;
 import edu.upf.nai.service.interfaces.CursService;
  
+/**
+ * Implementació de la interfície CursService.
+ * Conté la lògica de negoci relacionada amb l'objecte Curs.
+ *
+ * @see upf.edu.nai.model.Curs
+ * @see upf.edu.nai.repository.CursRepository
+ *
+ */
+
 @Service
 @Configurable
 public class CursServiceImpl implements CursService {
