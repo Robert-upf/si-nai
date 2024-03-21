@@ -17,7 +17,12 @@ public class CursServiceImpl implements CursService {
      
     @Override
     public Curs cercarCursPerCodCurs(Integer codCurs) {   
-
     	return cursRepository.findOneByCodCurs(codCurs);
     }
+
+	@Override
+	public Curs getCursDefecte(String cursDefecte) {
+		return cursRepository.findOneByCursDefecte(cursDefecte);
+	}
+    
 }

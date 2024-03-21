@@ -46,7 +46,14 @@ public class DefaultController {
     	Curs oCurs = cursService.cercarCursPerCodCurs(1);
         log.info("*********************** PROVA *************************");
         if(oCurs != null) {
-            log.info("Prova connexió a base de dades i query: curs = " + oCurs.getCursAcademic());
+            log.info("Curs amb cod_curs 1 = " + oCurs.getCursAcademic());
+        };
+        log.info("*******************************************************");
+        
+    	Curs oCursDefecte = cursService.getCursDefecte("S");
+        log.info("*********************** PROVA *************************");
+        if(oCursDefecte != null) {
+            log.info("Curs per defecte = " + oCursDefecte.getCursAcademic());
         };
         log.info("*******************************************************");
  
