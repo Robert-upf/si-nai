@@ -1,8 +1,8 @@
 server:
   servlet.contextPath: /nai
-
+    
 cas:
-  loginUrl: https://autenticacio-proves.upf.edu/sso/CAS/login
+    loginUrl: https://autenticacio-proves.upf.edu/sso/CAS/login
     validateUrl: https://apptest.sb.upf.edu/nai/login/cas
     returnUrl: https://autenticacio-proves.upf.edu/sso/CAS/
     logoutUrl: https://autenticacio-proves.upf.edu/sso/CAS/logout
