@@ -3,9 +3,9 @@ server:
 
 cas:
   loginUrl: https://autenticacio-proves.upf.edu/sso/CAS/login
-  validateUrl: http://localhost:8080/nai/login/cas
-  returnUrl: https://autenticacio-proves.upf.edu/sso/CAS/
-  logoutUrl: https://autenticacio-proves.upf.edu/sso/CAS/logout
+    validateUrl: https://apptest.sb.upf.edu/nai/login/cas
+    returnUrl: https://autenticacio-proves.upf.edu/sso/CAS/
+    logoutUrl: https://autenticacio-proves.upf.edu/sso/CAS/logout
     
 spring:
     redis:
@@ -16,7 +16,7 @@ spring:
         ssl: true
     datasource:
       driver-class-name: org.postgresql.Driver
-      jdbc-url: jdbc:postgresql://pre-aurora-pg.cluster-crydberte7np.eu-west-1.rds.amazonaws.com:5432/preavaldoval
+      jdbc-url: jdbc:postgresql://pre-aurora-pg.cluster-crydberte7np.eu-west-1.rds.amazonaws.com:5432/prenai
       username: ${ENVDBUSUARI}
       password: ${ENVDBCLAU}
       hikari:
