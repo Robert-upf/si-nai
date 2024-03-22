@@ -2,15 +2,16 @@
 
 <!-- menu.html -->
 
-<html xmlns:th="http://www.thymeleaf.org"
-			xmlns:sec="http://www.thymeleaf.org/extras/spring-security" >
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+	
 	<div th:fragment="menu">	 
 		<div id="sidebar">
 		<ul>
-			<li><a href="/admINFO" th:href="@{/admINFO}" title="Manteniment Informàtica">Mant. Info.</a></li>
-			<li><a href="/admCites" th:href="@{/admCites}" title="Gestionar cites">Gest. cites</a></li>
-			<li><a href="/canviUsuari" th:href="@{/canviUsuari}" title="Canvi d'usuari">Simular un altre usuari</a></li>
-			<li th:if="${MostrarMenuEstadistiques}" ><a href="/admCites/estadistiques" th:href="@{/admCites/estadistiques}" title="Estadistiques">Estadistiques</a></li>
+			<li><a href="/formNecAulInf" th:href="@{/formNecAulInf}" title="Formulari necessitats aules informàtiques">Formulari necessitats aules informàtiques</a></li>
+			<li><a href="/llistats" th:href="@{/llistats}" title="Llistats">Llistats</a></li>
+			<li><a href="/mantSistOper" th:href="@{/mantSistOper}" title="Manteniment sistemes operatius">Manteniment sistemes operatius</a></li>
+			<li><a href="/mantEdificis" th:href="@{/mantEdificis}" title="Manteniment edificis">Manteniment edificis</a></li>
+			<li><a href="/mantCursos" th:href="@{/mantCursos}" title="Manteniment cursos">Manteniment cursos</a></li>
 		</ul>
 		</div>
 	</div>
