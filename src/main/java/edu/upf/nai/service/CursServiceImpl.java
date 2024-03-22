@@ -1,0 +1,37 @@
+package edu.upf.nai.service;
+ 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Configurable;
+import org.springframework.stereotype.Service;
+
+import edu.upf.nai.model.Curs;
+import edu.upf.nai.repository.CursRepository;
+import edu.upf.nai.service.interfaces.CursService;
+ 
+/**
+ * Implementació de la interfície CursService.
+ * Conté la lògica de negoci relacionada amb l'objecte Curs.
+ *
+ * @see upf.edu.nai.model.Curs
+ * @see upf.edu.nai.repository.CursRepository
+ *
+ */
+
+@Service
+@Configurable
+public class CursServiceImpl implements CursService {
+     
+    @Autowired
+    private CursRepository cursRepository; 
+     
+    @Override
+    public Curs cercarCursPerCodCurs(Integer codCurs) {   
+    	return cursRepository.findOneByCodCurs(codCurs);
+    }
+
+	@Override
+	public Curs getCursDefecte(String cursDefecte) {
+		return cursRepository.findOneByCursDefecte(cursDefecte);
+	}
+    
+}
