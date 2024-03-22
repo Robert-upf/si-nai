@@ -3,7 +3,6 @@ package edu.upf.nai.controller;
 import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -19,8 +18,6 @@ public class MantenimentCursosController {
 	@PersistenceContext
     private EntityManager entityManager;
 	
-	@Autowired
-	/*private CursosService cursosService;*/
 	
     @GetMapping()
     public ModelAndView inici() {
