@@ -42,7 +42,7 @@ pipeline {
    //	    }  
     stage('SonarQube analysis') {
       when {
-				branch 'feature/fitxer-secrets'
+				branch 'integracio'
 			}
 	      steps {
 	        withSonarQubeEnv('SonarQube') {
@@ -52,7 +52,7 @@ pipeline {
 	    }  
 	stage('Dependency Check') {
       when {
-				branch 'feature/fitxer-secrets'
+				branch 'integracio'
 			}
       steps {
         sh '/opt/dependency-check/bin/dependency-check.sh --data ${CVE_DATA_DIR} \
@@ -70,7 +70,7 @@ pipeline {
     }
 	stage('Docker') {
 	  when {
-				branch 'feature/fitxer-secrets'
+				branch 'integracio'
 			}
 		steps {
 			echo 'Starting to build docker image'
@@ -85,7 +85,7 @@ pipeline {
   
 	stage('Kubernetes') {
 					when {
-						branch 'feature/fitxer-secrets'
+						branch 'integracio'
 					}
           steps {
               echo 'Stage Kubernetes: creant el pod'
@@ -98,7 +98,7 @@ pipeline {
       }
 	stage('Post-deploy') {
          when {
-			branch 'feature/fitxer-secrets'
+			branch 'integracio'
 		}		  
 		  steps {
               echo 'Stage Post-deploy: comprovem si deploy OK'
