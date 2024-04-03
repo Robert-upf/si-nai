@@ -51,51 +51,11 @@ spec:
               secretKeyRef:
                 name: nai-secret
                 key: dbclau
-          - name: ENVSAU_USUARI
-            valueFrom:
-              secretKeyRef:
-                name: nai-secret
-                key: sau_usuari
-          - name: ENVSAU_CLAU
-            valueFrom:
-              secretKeyRef:
-                name: nai-secret
-                key: sau_clau
-          - name: ENVCODIS_USUARI
-            valueFrom:
-              secretKeyRef:
-                name: nai-secret
-                key: codis_usuari
-          - name: ENVCODIS_CLAU
-            valueFrom:
-              secretKeyRef:
-                name: nai-secret
-                key: codis_clau
           - name: ENVREDISCLAU
             valueFrom:
               secretKeyRef:
                 name: nai-secret
-                key: redisclau
-          - name: ENVMAILUSUARI
-            valueFrom:
-              secretKeyRef:
-                name: nai-secret
-                key: mailusuari
-          - name: ENVMAILCLAU
-            valueFrom:
-              secretKeyRef:
-                name: nai-secret
-                key: mailclau
-          - name: ENVGOOGLE_RECAPTCHA_SITE
-            valueFrom:
-              secretKeyRef:
-                name: nai-secret
-                key: google_recaptcha_site
-          - name: ENVGOOGLE_RECAPTCHA_SECRET
-            valueFrom:
-              secretKeyRef:
-                name: nai-secret
-                key: google_recaptcha_secret
+                key: redisclau          
           - name: JAVA_OPTS
             value: -Djava.security.egd=file:/dev/./urandom -Dspring.profiles.active=INT --add-opens java.base/jdk.internal.misc=ALL-UNNAMED -Dio.netty.tryReflectionSetAccessible=true
         readinessProbe:

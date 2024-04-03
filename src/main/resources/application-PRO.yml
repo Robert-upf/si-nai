@@ -1,11 +1,11 @@
 server:
   servlet.contextPath: /nai
-  
+
 cas:
-  loginUrl: https://sso.upf.edu/CAS/index.php/login
-  validateUrl: xxx
-  returnUrl: https://sso.upf.edu/CAS/index.php
-  logoutUrl: https://sso.upf.edu/CAS/index.php/logout
+    loginUrl: https://autenticacio.upf.edu/sso/CAS/login
+    validateUrl: https://apps.upf.edu/nai/login/cas
+    returnUrl: https://autenticacio.upf.edu/sso/CAS/
+    logoutUrl: https://autenticacio.upf.edu/sso/CAS/logout 
   
 spring:
     redis:
@@ -17,7 +17,7 @@ spring:
     datasource:
       driver-class-name: org.postgresql.Driver
       jdbc-url: jdbc:postgresql://pre-aurora-pg.cluster-crydberte7np.eu-west-1.rds.amazonaws.com:5432/preavaldoval
-      username: pronai
-      password:
+      username: ${ENVDBUSUARI}
+      password: ${ENVDBCLAU}
       hikari:
         maximumPoolSize: 5
