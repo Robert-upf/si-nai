@@ -12,6 +12,7 @@ import javax.persistence.Table;
 
 import org.springframework.format.annotation.DateTimeFormat;
 
+import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NonNull;
 import lombok.Setter;
@@ -20,7 +21,7 @@ import lombok.Setter;
 @Table(name="EDIFICI")
 @Getter
 @Setter
-
+@EqualsAndHashCode(of="codEdifici")
 @SequenceGenerator(name = "codEdificiSeq", sequenceName = "seq_edifici", allocationSize=1, initialValue=1)
 public class Edifici {
 	
