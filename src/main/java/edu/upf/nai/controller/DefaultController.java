@@ -10,7 +10,9 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.ModelAndView;
 
+import edu.upf.nai.model.Curs;
 import edu.upf.nai.model.Edifici;
+import edu.upf.nai.service.interfaces.CursService;
 import edu.upf.nai.service.interfaces.EdificiService;
 import lombok.extern.slf4j.Slf4j;
  
@@ -24,6 +26,9 @@ public class DefaultController {
 	
 	@Autowired
 	private EdificiService edificiService;
+	
+	@Autowired
+	private CursService cursService;
 	
     @RequestMapping()
     public ModelAndView inici() {
@@ -39,6 +44,21 @@ public class DefaultController {
     		log.info("Prova connexió a base de dades i query: edifici = " + oEdifici.getDescEdifici());
     	}
     	
+    	
+    	Curs oCurs = cursService.cercarCursPerCodCurs(1);
+        log.info("*********************** PROVA *************************");
+        if(oCurs != null) {
+            log.info("Curs amb cod_curs 1 = " + oCurs.getCursAcademic());
+        };
+        log.info("*******************************************************");
+        
+    	Curs oCursDefecte = cursService.getCursDefecte("S");
+        log.info("*********************** PROVA *************************");
+        if(oCursDefecte != null) {
+            log.info("Curs per defecte = " + oCursDefecte.getCursAcademic());
+        };
+        log.info("*******************************************************");
+        
     	List<Edifici> lEdificis = edificiService.getEdificisVisibles("S");
     	log.info("************ PROVA ****************");
     	if (lEdificis != null) {
@@ -47,7 +67,7 @@ public class DefaultController {
     			log.info("  -->  " + edifici.getDescEdifici());
     		}
     	}
-    	
+ 
         return new ModelAndView("inici");
  
     }
