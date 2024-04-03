@@ -22,4 +22,10 @@ public class Edifici {
 	@Column(name = "desc_edifici")
 	private String descEdifici;
 	
+	@Column(name = "correu")
+	private String correu;
+	
+	@Column(name = "visible_SN")
+	private String visibleSN;
+	
 }

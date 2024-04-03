@@ -1,9 +1,12 @@
 package edu.upf.nai.service.interfaces;
  
+import java.util.List;
+
 import edu.upf.nai.model.Edifici;
  
 public interface EdificiService {
-     
+ 
+	public List<Edifici> cercarEdificis();
     public Edifici cercarEdificiPerCod(Integer codEdifici);
  
 }

@@ -1,5 +1,7 @@
 package edu.upf.nai.service;
  
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
  
@@ -21,6 +23,10 @@ public class EdificiServiceImpl implements EdificiService {
     @Autowired
     EdificiRepository edificiRepository; 
      
+    public List<Edifici> cercarEdificis() {
+    	return edificiRepository.findAll();
+    }
+    
     public Edifici cercarEdificiPerCod(Integer codEdifici) {   
         Edifici edifici = edificiRepository.findOneByCodEdifici(codEdifici);
         return edifici;
