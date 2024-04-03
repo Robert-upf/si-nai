@@ -36,8 +36,8 @@ public class Curs {
 	@Column(name = "cursacad")
 	private String cursAcademic;
 	
-	@Column(name = "curs_defecte")
-	private String cursDefecte;
+	@Column(name = "curs_defecte_sn")
+	private String cursDefecteSN;
 	
 	@Column(name = "visible_sn")
 	private String visibleSN;

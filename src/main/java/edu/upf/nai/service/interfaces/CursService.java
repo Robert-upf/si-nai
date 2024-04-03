@@ -7,5 +7,5 @@ public interface CursService {
      
     public Curs cercarCursPerCodCurs(Integer codCurs);
  
-    public Curs getCursDefecte(String cursDefecte);
+    public Curs getCursDefecteSN(String cursDefecte);
 }

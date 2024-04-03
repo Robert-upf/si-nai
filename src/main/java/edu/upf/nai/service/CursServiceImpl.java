@@ -30,8 +30,8 @@ public class CursServiceImpl implements CursService {
     }
 
 	@Override
-	public Curs getCursDefecte(String cursDefecte) {
-		return cursRepository.findOneByCursDefecte(cursDefecte);
+	public Curs getCursDefecteSN(String cursDefecte) {
+		return cursRepository.findOneByCursDefecteSN(cursDefecte);
 	}
     
 }
