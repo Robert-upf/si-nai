@@ -9,7 +9,7 @@ import edu.upf.nai.model.Rol;
  
  
 @Repository
-public interface RolRepository extends JpaRepository< Rol, String> {
+public interface RolRepository extends JpaRepository<Rol, String> {
      
     @Transactional(readOnly = true)
 	public Rol findOneById(@Param("id") String id);

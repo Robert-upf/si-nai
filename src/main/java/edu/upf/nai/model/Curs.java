@@ -39,10 +39,10 @@ public class Curs {
 	private String cursAcademic;
 	
 	@Column(name = "curs_defecte_sn")
-	private String cursDefecteSN;
+	private String cursDefecteSn;
 	
 	@Column(name = "visible_sn")
-	private String visibleSN;
+	private String visibleSn;
 	
 	@OneToMany(mappedBy = "curs")
 	private List<SistemaOperatiuCurs> lsistemaOperatiuCurs;

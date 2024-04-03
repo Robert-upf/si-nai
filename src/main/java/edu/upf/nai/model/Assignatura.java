@@ -1,8 +1,10 @@
 package edu.upf.nai.model;
 
+import java.io.Serializable;
 import java.time.LocalDateTime;
 
 import javax.persistence.Column;
+import javax.persistence.Embeddable;
 import javax.persistence.Entity;
 import javax.persistence.Id;
 import javax.persistence.Table;
@@ -19,9 +21,28 @@ import lombok.Setter;
 @Setter
 
 public class Assignatura {
+/*	
+	@Embeddable
+	public static class PkAssignatura implements Serializable{
+		
+		private static final long serialVersionUID = 1L;
+
+		@Column(name = "cod_assignatura")
+		private Integer codAssignatura; 
+		
+		@Column(name = "desc_centre")
+		private String descCentre;
+	}
+	
 	
 	@Id
-    @Column(name = "anyacade")
+	private PkAssignatura pkAssignatura; 
+*/	
+	@Id
+	@Column(name = "cod_assignatura")
+	private Integer codAssignatura;
+	
+	@Column(name = "anyacade")
     private Integer anyAcademic;
 	
 	@Column(name = "cod_centre")
@@ -35,9 +56,6 @@ public class Assignatura {
 	
 	@Column(name = "desc_estudi")
 	private String descEstudi;
-
-	@Column(name = "cod_assignatura")
-	private Integer codAssignatura;
 	
 	@Column(name = "desc_assignatura")
 	private String descAssignatura;
