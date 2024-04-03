@@ -1,12 +1,16 @@
 package edu.upf.nai.model;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
+import javax.persistence.OneToMany;
 import javax.persistence.SequenceGenerator;
 import javax.persistence.Table;
 
@@ -30,14 +34,19 @@ public class SistemaOperatiuCurs {
     @Column(name = "cod_sistema_operatiu_curs")
     private Integer codSistemaOperatiuCurs;
 
-    @Column(name = "cod_curs")
-    private Integer codCurs;
+	@ManyToOne
+    @JoinColumn(name = "cod_curs", referencedColumnName = "cod_curs")
+    private Curs curs;
     
-    @Column(name = "cod_sistema_operatiu")
-    private Integer codSistemaOperatiu;
+    @ManyToOne
+    @JoinColumn(name = "cod_sistema_operatiu", referencedColumnName = "cod_sistema_operatiu")
+    private SistemaOperatiu sistemaOperatiu;
 
     @Column(name = "ordre")
     private Integer ordre;
+    
+	@OneToMany(mappedBy = "sistemaOperatiuCurs")
+	private List<ProgramariSistemaOperatiu> lProgramariSistemaOperatiu;
     
     @NonNull
     @Column(name = "useralta")

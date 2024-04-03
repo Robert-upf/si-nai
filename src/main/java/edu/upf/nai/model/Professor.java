@@ -7,6 +7,8 @@ import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
 import javax.persistence.SequenceGenerator;
 import javax.persistence.Table;
 
@@ -30,8 +32,9 @@ public class Professor {
 	@Column(name = "cod_professor")
 	private Integer codProfessor;
 	
-	@Column(name = "cod_peticio")
-	private Integer codPeticio;
+	@ManyToOne
+    @JoinColumn(name = "cod_peticio", referencedColumnName = "cod_peticio")
+    private Peticio peticio;
 
 	@Column(name = "nis")
 	private Integer nis;	

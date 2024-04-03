@@ -7,6 +7,8 @@ import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
 import javax.persistence.SequenceGenerator;
 import javax.persistence.Table;
 
@@ -30,11 +32,13 @@ public class ProgramariSistemaOperatiu {
 	@Column(name = "cod_programari_sistema_operatiu")
 	private Integer codProgramariSistemaOperatiu;
 	
-	@Column(name = "cod_programari")
-	private Integer codProgramari;
+	@ManyToOne
+	@JoinColumn(name = "cod_programari", referencedColumnName = "cod_programari")
+	private Programari programari;
 
-	@Column(name = "cod_sistema_operatiu_curs")
-	private Integer codSistemaOperatiuCurs;	
+	@ManyToOne
+	@JoinColumn(name = "cod_sistema_operatiu_curs", referencedColumnName = "cod_sistema_operatiu_curs")
+	private SistemaOperatiuCurs sistemaOperatiuCurs;	
 	
 	@NonNull
 	@Column(name = "useralta")

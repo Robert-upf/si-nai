@@ -1,12 +1,14 @@
 package edu.upf.nai.model;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.OneToMany;
 import javax.persistence.SequenceGenerator;
 import javax.persistence.Table;
 
@@ -38,6 +40,9 @@ public class Edifici {
 	
 	@Column(name = "visible_sn")
 	private String visibleSN;
+	
+	@OneToMany(mappedBy = "edifici")
+	private List<Peticio> lPeticio;	
 
 	@NonNull
 	@Column(name = "useralta")

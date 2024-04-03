@@ -1,12 +1,16 @@
 package edu.upf.nai.model;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
+import javax.persistence.OneToMany;
 import javax.persistence.SequenceGenerator;
 import javax.persistence.Table;
 
@@ -30,12 +34,14 @@ public class Peticio {
 	@Column(name = "cod_peticio")
 	private Integer codPeticio;
 	
-	@Column(name = "cod_curs")
-	private Integer codCurs;
+	@ManyToOne
+    @JoinColumn(name = "cod_curs", referencedColumnName = "cod_curs")
+    private Curs curs;
 
-	@Column(name = "cod_edicifi")
-	private Integer codEdifici;
-	
+	@ManyToOne
+    @JoinColumn(name = "cod_edifici", referencedColumnName = "cod_edifici")
+    private Edifici edifici;
+		
 	@Column(name = "cod_estudi")
 	private Integer codEstudi;		
 	
@@ -45,12 +51,18 @@ public class Peticio {
 	@Column(name = "cod_ecentre")
 	private Integer codCentre;		
 	
+	@ManyToOne
+	@JoinColumn(name = "cod_assignatura", referencedColumnName = "cod_assignatura")
+	@JoinColumn(name = "desc_centre", referencedColumnName = "desc_centre")
+	private Assignatura assignatura;
+
+/*
 	@Column(name = "desc_Centre")
 	private String descCentre;
-	
+
 	@Column(name = "cod_assignatura")
 	private Integer codAssignatura;		
-	
+*/	
 	@Column(name = "desc_Assignatura")
 	private String descAssignatura;
 	
@@ -69,6 +81,12 @@ public class Peticio {
 	@Column(name = "altres_requeriments")
 	private String altresRerqueriments;	
 
+	@OneToMany(mappedBy = "peticio")
+	private List<Programari> lProgramari;
+	
+	@OneToMany(mappedBy = "peticio")
+	private List<Professor> lProfessor;
+	
 	@NonNull
 	@Column(name = "useralta")
 	private String useralta;
