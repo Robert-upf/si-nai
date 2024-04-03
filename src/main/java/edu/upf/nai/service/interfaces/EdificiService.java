@@ -8,5 +8,7 @@ public interface EdificiService {
  
 	public List<Edifici> cercarEdificis();
     public Edifici cercarEdificiPerCod(Integer codEdifici);
+    
+    public List<Edifici> getEdificisVisibles(String visibleSN);
  
 }
