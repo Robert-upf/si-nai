@@ -1,5 +1,7 @@
 package edu.upf.nai.controller;
  
+import java.util.List;
+
 import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
 
@@ -10,8 +12,8 @@ import org.springframework.web.servlet.ModelAndView;
 
 import edu.upf.nai.model.Curs;
 import edu.upf.nai.model.Edifici;
-import edu.upf.nai.service.interfaces.EdificiService;
 import edu.upf.nai.service.interfaces.CursService;
+import edu.upf.nai.service.interfaces.EdificiService;
 import lombok.extern.slf4j.Slf4j;
  
 @Slf4j
@@ -56,6 +58,15 @@ public class DefaultController {
             log.info("Curs per defecte = " + oCursDefecte.getCursAcademic());
         };
         log.info("*******************************************************");
+        
+    	List<Edifici> lEdificis = edificiService.getEdificisVisibles("S");
+    	log.info("************ PROVA ****************");
+    	if (lEdificis != null) {
+    		log.info("Edificis Visibles");
+    		for(Edifici edifici : lEdificis) {
+    			log.info("  -->  " + edifici.getDescEdifici());
+    		}
+    	}
  
         return new ModelAndView("inici");
  
