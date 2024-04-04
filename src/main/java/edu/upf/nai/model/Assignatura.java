@@ -20,22 +20,23 @@ import lombok.Setter;
 @Getter
 @Setter
 
-public class Assignatura implements Serializable{
+public class Assignatura{
+//public class Assignatura implements Serializable{
 	
-	private static final long serialVersionUID = 1L;
+	//private static final long serialVersionUID = 1L;
 
-	@Id
+	//@Id
 	@Column(name = "anyacade")
     private Integer anyAcademic;
 	
-	@Id
+	//@Id
 	@Column(name = "cod_centre")
 	private Integer codCentre;
 	
 	@Column(name = "desc_centre")
 	private String descCentre;
 	
-	@Id
+	//@Id
 	@Column(name = "cod_estudi")
 	private Integer codEstudi;
 	

@@ -1,4 +1,4 @@
-/*package edu.upf.nai.repository;
+package edu.upf.nai.repository;
  
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.repository.query.Param;
@@ -9,11 +9,8 @@ import edu.upf.nai.model.Assignatura;
  
 
 @Repository
-public interface AssignaturaRepository extends JpaRepository<Assignatura, Assignatura.PkAssignatura> {
+public interface AssignaturaRepository extends JpaRepository<Assignatura, Integer> {
      
     @Transactional(readOnly = true)
-    public Assignatura findOneByPkAssignatura(@Param("codAssignatura") Integer codAssignatura, @Param("descCentre") String descCentre);
-    
-	
+    public Assignatura findOneByCodAssignatura(@Param("codAssignatura") Integer codAssignatura);
 }
-*/
