@@ -35,8 +35,8 @@ public class EdificiServiceImpl implements EdificiService {
     }
     
 	@Override
-	public List<Edifici> getEdificisVisibles(String visibleSN) {
-		return edificiRepository.findByVisibleSN(visibleSN);
+	public List<Edifici> getEdificisVisibles(String visibleSn) {
+		return edificiRepository.findByVisibleSn(visibleSn);
 	}
  
 }

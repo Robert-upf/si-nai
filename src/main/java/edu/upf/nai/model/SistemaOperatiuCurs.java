@@ -34,19 +34,14 @@ public class SistemaOperatiuCurs {
     @Column(name = "cod_sistema_operatiu_curs")
     private Integer codSistemaOperatiuCurs;
 
-	@ManyToOne
-    @JoinColumn(name = "cod_curs", referencedColumnName = "cod_curs")
-    private Curs curs;
-    
-    @ManyToOne
-    @JoinColumn(name = "cod_sistema_operatiu", referencedColumnName = "cod_sistema_operatiu")
-    private SistemaOperatiu sistemaOperatiu;
+    @Column(name = "cod_curs")
+    private Integer codCurs;
+
+    @Column(name = "cod_sistema_operatiu")
+    private Integer codSistemaOperatiu;
 
     @Column(name = "ordre")
     private Integer ordre;
-    
-	@OneToMany(mappedBy = "sistemaOperatiuCurs")
-	private List<ProgramariSistemaOperatiu> lProgramariSistemaOperatiu;
     
     @NonNull
     @Column(name = "useralta")
@@ -63,5 +58,16 @@ public class SistemaOperatiuCurs {
     @Column(name = "datamodi")
     @DateTimeFormat (pattern="yyyy-MM-dd HH:mm") 
     private LocalDateTime datamodi;
+
+	@OneToMany(mappedBy = "sistemaOperatiuCurs")
+	private List<ProgramariSistemaOperatiu> lProgramariSistemaOperatiu;    
+    
+	@ManyToOne
+    @JoinColumn(name = "cod_curs", referencedColumnName = "cod_curs", insertable=false, updatable=false)
+    private Curs curs;
+    
+    @ManyToOne
+    @JoinColumn(name = "cod_sistema_operatiu", referencedColumnName = "cod_sistema_operatiu", insertable=false, updatable=false)
+    private SistemaOperatiu sistemaOperatiu;
 	
 }

@@ -31,10 +31,9 @@ public class Professor {
 	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "codProfessor")
 	@Column(name = "cod_professor")
 	private Integer codProfessor;
-	
-	@ManyToOne
-    @JoinColumn(name = "cod_peticio", referencedColumnName = "cod_peticio")
-    private Peticio peticio;
+
+	@Column(name = "cod_peticio")
+	private Integer codPeticio;
 
 	@Column(name = "nis")
 	private Integer nis;	
@@ -71,5 +70,10 @@ public class Professor {
 
     @Column(name = "datamodi")
     @DateTimeFormat (pattern="yyyy-MM-dd HH:mm")
-    private LocalDateTime datamodi;	
+    private LocalDateTime datamodi;
+
+	@ManyToOne
+    @JoinColumn(name = "cod_peticio", referencedColumnName = "cod_peticio", insertable=false, updatable=false)
+    private Peticio peticio;
+
 }

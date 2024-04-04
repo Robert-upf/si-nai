@@ -31,14 +31,12 @@ public class ProgramariSistemaOperatiu {
 	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "codProgramariSistemaOperatiuSeq")
 	@Column(name = "cod_programari_sistema_operatiu")
 	private Integer codProgramariSistemaOperatiu;
-	
-	@ManyToOne
-	@JoinColumn(name = "cod_programari", referencedColumnName = "cod_programari")
-	private Programari programari;
 
-	@ManyToOne
-	@JoinColumn(name = "cod_sistema_operatiu_curs", referencedColumnName = "cod_sistema_operatiu_curs")
-	private SistemaOperatiuCurs sistemaOperatiuCurs;	
+	@Column(name = "cod_programari")
+	private Integer codProgramari;
+	
+	@Column(name = "cod_sistema_operatiu_curs")
+	private Integer codSistemaOperatiuCurs;
 	
 	@NonNull
 	@Column(name = "useralta")
@@ -54,5 +52,13 @@ public class ProgramariSistemaOperatiu {
 
     @Column(name = "datamodi")
     @DateTimeFormat (pattern="yyyy-MM-dd HH:mm")
-    private LocalDateTime datamodi;	
+    private LocalDateTime datamodi;
+    
+	@ManyToOne
+	@JoinColumn(name = "cod_programari", referencedColumnName = "cod_programari", insertable=false, updatable=false)
+	private Programari programari;
+
+	@ManyToOne
+	@JoinColumn(name = "cod_sistema_operatiu_curs", referencedColumnName = "cod_sistema_operatiu_curs", insertable=false, updatable=false)
+	private SistemaOperatiuCurs sistemaOperatiuCurs;    
 }

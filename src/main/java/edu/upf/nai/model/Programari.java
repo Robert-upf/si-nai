@@ -34,13 +34,11 @@ public class Programari {
 	@Column(name = "cod_programari")
 	private Integer codProgramari;
 	
-	@ManyToOne
-    @JoinColumn(name = "cod_curs", referencedColumnName = "cod_curs")
-    private Curs curs;
+	@Column(name = "cod_curs")
+	private Integer codCurs;
 
-	@ManyToOne
-	@JoinColumn(name = "cod_peticio", referencedColumnName = "cod_peticio")
-	private Peticio peticio;	
+	@Column(name = "cod_peticio")
+	private Integer codPeticio;
 	
 	@Column(name = "desc_programari")
 	private String descProgramari;	
@@ -53,9 +51,6 @@ public class Programari {
 	
 	@Column(name = "trimestre3_sn")
 	private String trimestre3Sn;
-	
-	@OneToMany(mappedBy = "programari")
-	private List<ProgramariSistemaOperatiu> lProgramariSistemaOperatiu;	
 
 	@NonNull
 	@Column(name = "useralta")
@@ -71,5 +66,16 @@ public class Programari {
 
     @Column(name = "datamodi")
     @DateTimeFormat (pattern="yyyy-MM-dd HH:mm")
-    private LocalDateTime datamodi;	
+    private LocalDateTime datamodi;
+	
+	@OneToMany(mappedBy = "programari")
+	private List<ProgramariSistemaOperatiu> lProgramariSistemaOperatiu;	
+	
+	@ManyToOne
+    @JoinColumn(name = "cod_curs", referencedColumnName = "cod_curs", insertable=false, updatable=false)
+    private Curs curs;
+
+	@ManyToOne
+	@JoinColumn(name = "cod_peticio", referencedColumnName = "cod_peticio", insertable=false, updatable=false)
+	private Peticio peticio;	
 }

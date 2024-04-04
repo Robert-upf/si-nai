@@ -24,6 +24,6 @@ public interface EdificiRepository extends JpaRepository< Edifici, Integer> {
     public Edifici findOneByCodEdifici(@Param("codEdifici") Integer codEdifici);
     
     @Transactional(readOnly = true)
-    public List<Edifici> findByVisibleSN(@Param("visibleSN") String visibleSN);
+    public List<Edifici> findByVisibleSn(@Param("visibleSn") String visibleSn);
      
 }

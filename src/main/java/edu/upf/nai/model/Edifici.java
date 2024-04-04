@@ -39,11 +39,8 @@ public class Edifici {
 	private String correu;	
 	
 	@Column(name = "visible_sn")
-	private String visibleSN;
+	private String visibleSn;
 	
-	@OneToMany(mappedBy = "edifici")
-	private List<Peticio> lPeticio;	
-
 	@NonNull
 	@Column(name = "useralta")
 	private String useralta;
@@ -58,5 +55,8 @@ public class Edifici {
 
     @Column(name = "datamodi")
     @DateTimeFormat (pattern="yyyy-MM-dd HH:mm")
-    private LocalDateTime datamodi;	
+    private LocalDateTime datamodi;
+    
+	@OneToMany(mappedBy = "edifici")
+	private List<Peticio> lPeticio;	
 }

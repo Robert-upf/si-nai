@@ -34,11 +34,8 @@ public class SistemaOperatiu {
 
 	@Column(name = "desc_sistema_operatiu")
 	private String descSistemaOperatiu;
-	
-	@OneToMany(mappedBy = "sistemaOperatiu")
-	private List<SistemaOperatiuCurs> lSistemaOperatiuCurs;
-	
-    @NonNull
+
+	@NonNull
     @Column(name = "useralta")
     private String useralta;
     
@@ -53,5 +50,7 @@ public class SistemaOperatiu {
     @Column(name = "datamodi")
     @DateTimeFormat (pattern="yyyy-MM-dd HH:mm") 
     private LocalDateTime datamodi;
-	
+
+	@OneToMany(mappedBy = "sistemaOperatiu")
+	private List<SistemaOperatiuCurs> lSistemaOperatiuCurs;
 }

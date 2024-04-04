@@ -44,15 +44,6 @@ public class Curs {
 	@Column(name = "visible_sn")
 	private String visibleSn;
 	
-	@OneToMany(mappedBy = "curs")
-	private List<SistemaOperatiuCurs> lsistemaOperatiuCurs;
-	
-	@OneToMany(mappedBy = "curs")
-	private List<Programari> lProgramari;
-	
-	@OneToMany(mappedBy = "curs")
-	private List<Peticio> lPeticio;
-	
     @NonNull
     @Column(name = "useralta")
     private String useralta;
@@ -68,5 +59,14 @@ public class Curs {
     @Column(name = "datamodi")
     @DateTimeFormat (pattern="yyyy-MM-dd HH:mm") 
     private LocalDateTime datamodi;
+    
+	@OneToMany(mappedBy = "curs")
+	private List<SistemaOperatiuCurs> lSistemaOperatiuCurs;
+	
+	@OneToMany(mappedBy = "curs")
+	private List<Programari> lProgramari;
+	
+	@OneToMany(mappedBy = "curs")
+	private List<Peticio> lPeticio;
 	
 }
