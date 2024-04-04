@@ -1,0 +1,18 @@
+package edu.upf.nai.repository;
+ 
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+import edu.upf.nai.model.ProgramariSistemaOperatiu;
+
+ 
+
+@Repository
+public interface ProgramariSistemaOperatiuRepository extends JpaRepository<ProgramariSistemaOperatiu, Integer> {
+     
+    @Transactional(readOnly = true)
+    public ProgramariSistemaOperatiu findOneByCodProgramariSistemaOperatiu(@Param("codProgramariSistemaOperatiu") Integer codProgramariSistemaOperatiu);
+	
+}

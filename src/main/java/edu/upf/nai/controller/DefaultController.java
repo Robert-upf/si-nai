@@ -52,7 +52,7 @@ public class DefaultController {
         };
         log.info("*******************************************************");
         
-    	Curs oCursDefecte = cursService.getCursDefecteSN("S");
+    	Curs oCursDefecte = cursService.getCursDefecteSn("S");
         log.info("*********************** PROVA *************************");
         if(oCursDefecte != null) {
             log.info("Curs per defecte = " + oCursDefecte.getCursAcademic());

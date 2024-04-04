@@ -1,12 +1,14 @@
 package edu.upf.nai.model;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.OneToMany;
 import javax.persistence.SequenceGenerator;
 import javax.persistence.Table;
 
@@ -37,10 +39,10 @@ public class Curs {
 	private String cursAcademic;
 	
 	@Column(name = "curs_defecte_sn")
-	private String cursDefecteSN;
+	private String cursDefecteSn;
 	
 	@Column(name = "visible_sn")
-	private String visibleSN;
+	private String visibleSn;
 	
     @NonNull
     @Column(name = "useralta")
@@ -57,5 +59,14 @@ public class Curs {
     @Column(name = "datamodi")
     @DateTimeFormat (pattern="yyyy-MM-dd HH:mm") 
     private LocalDateTime datamodi;
+    
+	@OneToMany(mappedBy = "curs")
+	private List<SistemaOperatiuCurs> lSistemaOperatiuCurs;
+	
+	@OneToMany(mappedBy = "curs")
+	private List<Programari> lProgramari;
+	
+	@OneToMany(mappedBy = "curs")
+	private List<Peticio> lPeticio;
 	
 }
