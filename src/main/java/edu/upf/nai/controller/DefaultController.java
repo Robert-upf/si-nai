@@ -146,12 +146,23 @@ public class DefaultController {
         };
         log.info("*******************************************************");   
         
-        Assignatura oAssignatura = assignaturaService.cercarAssignaturaPerCodAssignatura(20001);
-    	log.info("*********************** PROVA ASSIGNATURA  *************************");
+        List<Assignatura> lAssignatures = assignaturaService.cercarAssignaturesPerCodAssignatura(20853);
+    	log.info("*********************** PROVA ASSIGNATURA 1 *************************");
+        if(lAssignatures != null) {
+        	log.info("Assignatures amb cod_assignatura 20853"); 
+        	for(Assignatura oAssignatura : lAssignatures) {
+        		log.info(oAssignatura.getDescAssignatura() + ", " + oAssignatura.getDescEstudi() + ", " + oAssignatura.getDescCentre());
+        	}
+        };
+        log.info("*******************************************************");  
+        
+        
+        Assignatura oAssignatura = assignaturaService.cercarAssignatura(2023, 335, 3353, 20027);
+    	log.info("*********************** PROVA ASSIGNATURA 2 *************************");
         if(oAssignatura != null) {
             log.info("Assignatura amb cod_assignatura 20001 = " + oAssignatura.getDescAssignatura() + ", " + oAssignatura.getDescEstudi());
         };
-        log.info("*******************************************************");  
+        log.info("*******************************************************");
         
         return new ModelAndView("inici");
  
