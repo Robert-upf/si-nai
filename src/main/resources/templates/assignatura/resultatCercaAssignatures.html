@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+ 
+<html lang="ca" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+	<headh></headh>
+	<body>
+		<span id="total-assignatures" data-th-text="${numAssignatures}"></span>
+		<p id="lAssignatures" class="d-none" data-th-text="${lAssignatures}"></p>
+		<th:block th:each="assignatura : ${lAssignatures}">
+		<div id="assig">
+			<span class="cod-assignatura" data-th-text="${assignatura.codAssignatura}"></span>
+			<span class="desc-assignatura" data-th-text="${assignatura.descAssignatura}"></span>
+			<span class="centre-assignatura" data-th-text="${assignatura.descCentre}"></span>
+			<span class="estudi-assignatura" data-th-text="${assignatura.descEstudi}"></span>
+		</div>
+		</th:block>
+	</body>       
+</html>
