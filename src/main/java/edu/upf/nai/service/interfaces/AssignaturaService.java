@@ -9,5 +9,6 @@ public interface AssignaturaService {
      
 	public Assignatura cercarAssignatura(Integer anyAcademic, Integer codCentre, Integer codEstudi, Integer codAssignatura);
     public List<Assignatura> cercarAssignaturesPerCodAssignatura(Integer codAssignatura);
+    public List<Assignatura> cercarAssignaturesPerCodiODescripcio(Integer codAssignatura, String descAssignatura);
 
 }

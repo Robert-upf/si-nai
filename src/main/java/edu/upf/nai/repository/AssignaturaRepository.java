@@ -18,5 +18,9 @@ public interface AssignaturaRepository extends JpaRepository<Assignatura, Assign
     public Assignatura findOneByAnyAcademicAndCodCentreAndCodEstudiAndCodAssignatura(@Param("anyAcademic") Integer anyAcademic, @Param("codCentre") Integer codCentre, @Param("codEstudi") Integer codEstudi, @Param("codAssignatura") Integer codAssignatura);
     
     @Transactional(readOnly = true)
-    public List<Assignatura> findByCodAssignatura(@Param("codAssignatura") Integer codAssignatura);    
+    public List<Assignatura> findByCodAssignatura(@Param("codAssignatura") Integer codAssignatura);
+    
+    @Transactional(readOnly = true)
+    public List<Assignatura> findByCodAssignaturaOrDescAssignaturaIgnoreCaseContaining(@Param("codAssignatura") Integer codAssignatura,@Param("descAssignatura") String descdAssignatura);
+    
 }

@@ -35,5 +35,10 @@ public class AssignaturaServiceImpl implements AssignaturaService {
     public List<Assignatura> cercarAssignaturesPerCodAssignatura(Integer codAssignatura) {   
     	return assignaturaRepository.findByCodAssignatura(codAssignatura);
     }
+
+	@Override
+	public List<Assignatura> cercarAssignaturesPerCodiODescripcio(Integer codAssignatura, String descAssignatura) {
+		return assignaturaRepository.findByCodAssignaturaOrDescAssignaturaIgnoreCaseContaining(codAssignatura, descAssignatura);
+	}
     
 }

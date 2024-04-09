@@ -20,64 +20,61 @@
 	   			</div>
 	   			
 				<form id="formFormulariAlta" data-th-action="@{/formulariNai/alta}"  data-th-object="${formulariNaiAltaForm}" data-th-method="post" >
-		             
+<!-- ASSIGNATURA i EDIFICI -->		             
 		            <div class="card">
 		                <h5 class="card-header" data-th-text="#{formulari.titol.assig.edifici}"></h5>
 		                <div class="card-body">
-							<div class="row g-3 align-items-center">
+							<div class="row">
 							  <div class="col-auto">
 							    <label for="assignaturaSearch" class="col-form-label" data-th-text="#{formulari.label.cerca.assig}"></label>
 							  </div>
 							  <div class="col-auto">
-							    <input type="text" class="form-control" id="assignaturaSearch" th:field="*{codAssignatura}">
+							    <input id="assignaturaSearch" type="text" class="form-control" tabindex="1">
 							  </div>
 							  <div class="col-auto">
-							  	<i id="cercaAssig" class="fas fa-search"></i>
-					  		    <!-- Button trigger modal -->
-								<button id="modal-cerca-assig-button" type="button" class="btn btn-primary btn-lg d-none" data-toggle="modal" data-target="#modalCercaAssig">
-									Cercar Assignatures
-								</button>
+							  	<button id="cercaAssigBtn" class="btn btn-success" tabindex="2" data-th-text="#{formulari.cerca.assignatura.button}"></button>
 							  </div>
 							</div>
-							<div class="row g-3 align-items-center">
-							  <div class="col-auto">
-							    <label for="assignatura" class="col-form-label" data-th-text="#{formulari.label.assig} + ': '"></label>
+							<div class="row">
+							  <div class="col-2">
+							    <label for="assignatura" class="col-form-label font-weight-bold" data-th-text="#{formulari.label.assig} + ': '"></label>
 							  </div>
 							  <div class="col-auto">
-							    <span id="desc-assignatura">s'omplirà automàticament</span>
+							    <span id="desc-assignatura"></span>
 							  </div>
 							</div>
-							<div class="row g-3 align-items-center">
-							  <div class="col-auto">
-							    <label for="assignatura" class="col-form-label" data-th-text="#{formulari.label.assig} + ': '"></label>
+							<div id="codAssignatura" class="row">
+							  <div class="col-2">
+							    <label for="cod-assignatura" class="col-form-label font-weight-bold" data-th-text="#{formulari.label.codi} + ': '"></label>
 							  </div>
 							  <div class="col-auto">
-							  	<input type="text" class="form-control" id="assignatura" th:field="*{codAssignatura}" readonly hidden>
-							    <span id="cod-assignatura">s'omplirà automàticament</span>
+							  	<input type="text" class="form-control" id="assignatura" name="codAssignatura" th:field="*{codAssignatura}" readonly hidden>
+							    <span></span>
 							  </div>
 							</div>									
-							<div class="row g-3 align-items-center">
-							  <div class="col-auto">
-							    <label class="col-form-label" data-th-text="#{formulari.label.centre} + ': '"></label>
+							<div class="row">
+							  <div class="col-2">
+							    <label class="col-form-label font-weight-bold" data-th-text="#{formulari.label.centre} + ': '"></label>
 							  </div>
 							  <div class="col-auto">
-							    <span id="centre-assignatura">això s'omplirà quan es rebi informació de la erca</span>
+							    <span id="centre-assignatura"></span>
 							  </div>
 							</div>
-							<div class="row g-3 align-items-center">
-							  <div class="col-auto">
-							    <label class="col-form-label" data-th-text="#{formulari.label.estudi} + ': '"></label>
+							<div class="row">
+							  <div class="col-2">
+							    <label class="col-form-label font-weight-bold" data-th-text="#{formulari.label.estudi} + ': '"></label>
 							  </div>
 							  <div class="col-auto">
-							    <span id="estudi-assignatura">això s'omplirà quan es rebi informació de la erca</span>
+							    <span id="estudi-assignatura"></span>
 							  </div>
 							</div>
 							<div class="row g-3 align-items-center">
 								<div class="col-auto">
-							    	<label for="edificiAssig" class="col-form-label" data-th-text="#{formulari.label.edificiAssig} + ': '"></label>
+							    	<label for="edificiAssig" class="col-form-label font-weight-bold" data-th-text="#{formulari.label.edificiAssig} + ': '"></label>
 							  	</div>
 							  	<div class="col-auto">
 							    	<select id="edificiAssig" class="form-control" th:field="*{codEdificiAssig}">
+										<option value="0" data-th-text="#{formulari.selecciona.edifici}"></option>
 										<th:block th:each="edifici : ${edificis}">
 											<option th:value="${edifici.codEdifici}" th:text="${edifici.descEdifici}"></option>
 										</th:block>
@@ -87,18 +84,34 @@
 		                </div>
 		    		</div>
 					<br>
+<!-- PROFESSORS -->
 		    		<div class="card">
 		                <h5 class="card-header" data-th-text="#{formulari.titol.professors}"></h5>
-		                <div class="card-body">
-							<span data-th-text="#{formulari.professors.missatge}"></span>
-							<div class="row g-3 align-items-center">
-							  <div class="col-auto">
-								<button type="submit" class="btn btn-primary" data-th-text="#{formulari.label.cerca.professor}"></button>
-							  </div>
-		            		</div>
+		                <div id="professors" class="card-body">
+							<div class="row professor-head font-weight-bold">
+								<div class="col-3 nom-professor" data-th-text="#{formulari.label.nom.professor}"></div>
+								<div class="col-1 nis-professor" data-th-text="#{formulari.label.nis.professor}"></div>
+								<div class="col-2 telefon-professor" data-th-text="#{formulari.label.telefon.professor}"></div>
+								<div class="col-2 despatx-professor" data-th-text="#{formulari.label.despatx.professor}"></div>
+								<div class="col-3 email-professor" data-th-text="#{formulari.label.email.professor}"></div>
+							</div>
+							<div class="row professor">
+								<div class="col-3 nom-professor" data-th-text="${usuariLogat.nomComplet}"></div>
+								<div class="col-1 nis-professor"><span data-th-text="${usuariLogat.idUsuari}"></span><input name="nisProfessor" type="text" class="form-control d-none" data-th-value="${usuariLogat.idUsuari}"></div>
+								<div class="col-2 telefon-professor"><input name="telefonProfessor" type="text" class="form-control"></div>
+								<div class="col-2 despatx-professor"><input name="despatxProfessor" type="text" class="form-control"></div>
+								<div class="col-3 email-professor"><input name="emailProfessor" type="text" class="form-control"></div>
+								<div class="col-1 nis-professor"><button class="btn btn-success canviarProfessorBtn" tabindex="0" data-th-text="#{formulari.canviar.professor.button}"></button></div>
+							</div>
 		    			</div>
+						<div class="row">
+							<div class="col-auto">
+								<button id="afegirProfessorBtn" class="btn btn-success" data-th-text="#{formulari.label.afegir.professor.button}"></button>
+							</div>
+	            		</div>
 	    			</div>
 	    			<br>
+<!-- PROGRAMARI -->	    			
 	    			<div class="card">
 		                <h5 class="card-header" data-th-text="#{formulari.titol.programari}"></h5>
 		                <div class="card-body">
@@ -135,7 +148,7 @@
 			    <div class="modal-content">
 			      <div class="modal-header">
 			        <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
-			        <h4 class="modal-title" id="myModalLabel">Modal title</h4>
+			        <h4 class="modal-title" id="myModalLabel" data-th-text="#{formulari.titol.modal.cerca.assignatures}"></h4>
 			      </div>
 			      <div class="modal-body">
 			        ...

@@ -30,8 +30,15 @@ public class AssignaturaController {
 	
 		
     @GetMapping("/cerca")
-    public ModelAndView inici(@RequestParam int criteriCerca) {
-        List<Assignatura> lAssignatures = assignaturaService.cercarAssignaturesPerCodAssignatura(criteriCerca);
+    public ModelAndView inici(@RequestParam String criteriCerca) {
+        //List<Assignatura> lAssignatures = assignaturaService.cercarAssignaturesPerCodAssignatura(criteriCerca);
+    	Integer codAssignatura;
+    	try {
+    		codAssignatura = Integer.valueOf(criteriCerca);
+    	}catch(NumberFormatException e) {
+    		codAssignatura = 0;
+    	}
+    	List<Assignatura> lAssignatures = assignaturaService.cercarAssignaturesPerCodiODescripcio(codAssignatura, criteriCerca);
 
     	ModelAndView vista = new ModelAndView(AssignaturaEnum.CERCA.getView());
     	vista.addObject("numAssignatures", lAssignatures.size());
