@@ -22,3 +22,20 @@ spring:
     password: j2CCV51>P
     hikari:
       maximumPoolSize: 5
+      
+apiawsprofessors:
+  clientID: 2g2qq0cddmae2efs7qtqkhaau8
+  secretID: 1b3furj6s90m6pqf01l3nm87ibbtmpnkuges61fmemeci2hf8g1   
+
+# -----------------
+# Crides contra AWS 
+# -----------------
+Oauth:
+  clientID: 27gkc6743up0kr0d367k5oacoa
+  secretID: 408qot8403ht816np7pba01in2t34ifcs1u9sstvoqa08tho6a3
+  scope: api-directori
+  tokenUri: https://apps-pre-user-pool.auth.eu-west-1.amazoncognito.com/oauth2/token
+
+UriDirectori: https://e1dkkj7r21.execute-api.eu-west-1.amazonaws.com/pre/persones/dadesdirectori/
+UriCercaPerNom: https://gh9ovrye7l.execute-api.eu-west-1.amazonaws.com/pre/persones/pandora/cercapernom
+UriCercaPerNis: https://gh9ovrye7l.execute-api.eu-west-1.amazonaws.com/pre/persones/pandora/cercapernis 

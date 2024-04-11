@@ -19,6 +19,7 @@ import edu.upf.nai.enums.FormulariNaiEnum;
 import edu.upf.nai.form.FormulariNaiAltaForm;
 import edu.upf.nai.model.Curs;
 import edu.upf.nai.model.Edifici;
+import edu.upf.nai.model.utils.DadesProfessorDirectori;
 import edu.upf.nai.security.UserDetailsImpl;
 import edu.upf.nai.service.interfaces.CursService;
 import edu.upf.nai.service.interfaces.EdificiService;
@@ -50,15 +51,20 @@ public class FormulariNaiController {
     	// Obtenim el formulari de petició
     	FormulariNaiAltaForm formulariNaiAltaForm = new FormulariNaiAltaForm();
     	
-    	// Obtenim usuari logat
+    	// Obtenim usuari logat (nom i nis)
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         UserDetailsImpl usuariLogat = (UserDetailsImpl) auth.getPrincipal();
+        
+        // Obtenim dades que falten de l'usuari logat (telèfon, despatx i email)
+        CercadorProfessorsRestController cercadorProf = new CercadorProfessorsRestController();
+        DadesProfessorDirectori dadesUsuariLogat =  cercadorProf.cercaDirectori(Integer.toString(usuariLogat.getNis()));
     	
     	ModelAndView vista = new ModelAndView(FormulariNaiEnum.ALTA.getView());
     	vista.addObject("formulariNaiAltaForm", formulariNaiAltaForm);
     	vista.addObject("cursAcademic", oCursDefecte);
     	vista.addObject("edificis", lEdificis);
     	vista.addObject("usuariLogat", usuariLogat);
+    	vista.addObject("dadesUsuariLogat", dadesUsuariLogat);
         return vista;
  
     }
