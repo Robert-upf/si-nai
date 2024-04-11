@@ -55,7 +55,17 @@ spec:
             valueFrom:
               secretKeyRef:
                 name: nai-secret
-                key: redisclau          
+                key: redisclau 
+          - name: OAUTHCLIENTID
+            valueFrom:
+              secretKeyRef:
+                name: nai-secret
+                key: oauthclientid
+          - name: OAUTHCLIENTSECRET
+            valueFrom:
+              secretKeyRef:
+                name: nai-secret
+                key: oauthclientsecret                
           - name: JAVA_OPTS
             value: -Djava.security.egd=file:/dev/./urandom -Dspring.profiles.active=INT --add-opens java.base/jdk.internal.misc=ALL-UNNAMED -Dio.netty.tryReflectionSetAccessible=true
         readinessProbe:
