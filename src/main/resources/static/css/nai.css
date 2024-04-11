@@ -350,11 +350,39 @@ button.btn.btn-success:focus {
     border-color: #1e7e34;
 }
 
-.assignatura-seleccionable:hover{
-	cursor: pointer;
-	background-color: lightgray;
+.info-form{
+	color: red;
+	font-size: smaller;
 }
+/* DatTable Assignatures en modal */
+
+#lAssignaturesTable_wrapper{
+	font-size: smaller;
+}
+
+#lAssignaturesTable td:hover{
+	cursor: pointer;
+}
+
+/* Amplada del modal de la llista d'assignatures */
+@media (min-width: 576px){
+	#modalCercaAssig .modal-dialog {
+	    max-width: 800px;
+	}
+}
+
 .modal-title{
 	position:fixed;
 	
+}
+
+/* Efecte per veure que s'ha afegit informació */ 
+.appear {
+  animation-name: appear;
+  animation-duration: 1.5s;
+}
+
+@keyframes appear {
+  from {background-color: white;}
+  to {background-color: rgb(255, 255, 0);}
 }

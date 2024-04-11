@@ -21,17 +21,22 @@ $("#cercaAssigBtn").on({
 		$.get(url, function(data){
 			var numResultats = $(data).filter("#total-assignatures").text();
 			if (numResultats == "1"){
-				$("#codAssignatura span").text($(data).find(".cod-assignatura").text());
-				$("#codAssignatura input").attr("value",$(data).find(".cod-assignatura").text());
-				$("#desc-assignatura").text($(data).find(".desc-assignatura").text());
-				$("#centre-assignatura").text($(data).find(".centre-assignatura").text());
-				$("#estudi-assignatura").text($(data).find(".estudi-assignatura").text());
+				// Omplim la ionformació per pantalla
+				omplirDadesAssignatura(data);
+				$(".info-cerca-assig").attr("hidden","hidden");
+				// Buidem el camp de cerca
+				$("#assignaturaSearch").val("");
+			}else if(numResultats == 0){
+				$(".info-cerca-assig").removeAttr("hidden");	
 			}else{
 				$("#modalCercaAssig .modal-body").html($(data).filter("#lAssignatures").html());
+				$("#lAssignaturesTable").DataTable();
+				$(".info-cerca-assig").attr("hidden","hidden");
 				$("#modalCercaAssig").modal("toggle");
+				// Buidem el camp de cerca
+				$("#assignaturaSearch").val("");
 			}
-			// Buidem el camp de cerca
-			$("#assignaturaSearch").val("");
+			
 		});
 	}
 });
@@ -41,13 +46,25 @@ $("body").on("click",".assignatura-seleccionable",
 	function(){
 		var id = $(this).attr("id");
 		var selector = "#modalCercaAssig .modal-body #" + id;
-		$("#codAssignatura span").text($(selector).find(".cod-assignatura").text());
-		$("#codAssignatura input").attr("value",$(selector).find(".cod-assignatura").text());
-		$("#desc-assignatura").text($(selector).find(".desc-assignatura").text());
-		$("#centre-assignatura").text($(selector).find(".centre-assignatura").text());
-		$("#estudi-assignatura").text($(selector).find(".estudi-assignatura").text());
+		omplirDadesAssignatura(selector);
 		$("#modalCercaAssig").modal("toggle");
 });
+
+function omplirDadesAssignatura(selector){
+	// Omplim dades que es veuen per pantalla
+	$("#cod-assignatura").text($(selector).find(".cod-assignatura").text()).removeClass("appear").addClass("appear");
+	$("#desc-assignatura").text($(selector).find(".desc-assignatura").text()).removeClass("appear").addClass("appear");
+	$("#centre-assignatura").text($(selector).find(".centre-assignatura").text()).removeClass("appear").addClass("appear");
+	$("#estudi-assignatura").text($(selector).find(".estudi-assignatura").text()).removeClass("appear").addClass("appear");
+	
+	// Els camps hidden que hem de recuperar després
+	$("#codAssignatura").attr("value",$(selector).find(".cod-assignatura").text());
+	$("#descAssignatura").attr("value",$(selector).find(".desc-assignatura").text());
+	$("#descCentre").attr("value",$(selector).find(".centre-assignatura").text());
+	$("#codCentre").attr("value",$(selector).find(".cod-centre").text());
+	$("#descEstudi").attr("value",$(selector).find(".estudi-assignatura").text());
+	$("#codEstudi").attr("value",$(selector).find(".cod-estudi").text());
+}
 
 // En fer clic en afegir un nou professor s'accedeix a la cerca i després s'afegeixen les dades en el formulari
 $("#afegirProfessorBtn").on({
@@ -61,15 +78,23 @@ $("#afegirProfessorBtn").on({
 		var telefon = "93 555 55 55";
 		var despatx = "80.001";
 		var email = "nom.cognom1@upf.edu";
-		var nouProfessor = $("#professors .professor").first().clone();
+		var nouProfessor = $('<div class="row professor">'+
+								'<div class="col-3 nom-professor"></div>'+
+								'<div class="col-1 nis-professor"><span></span><input name="nisProfessor" type="text" class="form-control d-none" value=""></div>'+
+								'<div class="col-2 telefon-professor"><input name="telefonProfessor" type="text" class="form-control"></div>'+
+								'<div class="col-2 despatx-professor"><input name="despatxProfessor" type="text" class="form-control"></div>'+
+								'<div class="col-3 email-professor"><input name="emailProfessor" type="text" class="form-control"></div>'+
+								'<div class="col-1 nis-professor"><button class="btn btn-primary eliminarProfessorBtn">Eliminar</button></div>'+
+							'</div>');
+
 		$(nouProfessor).find(".nom-professor").text(nom);
 		$(nouProfessor).find(".nis-professor span").text(nis);
 		$(nouProfessor).find(".nis-professor input").attr("value",nis)
 		$(nouProfessor).find(".telefon-professor input").attr("value",telefon).val(telefon)
 		$(nouProfessor).find(".despatx-professor input").attr("value",despatx).val(despatx)
 		$(nouProfessor).find(".email-professor input").attr("value",email).val(email)
-		$(nouProfessor).find(".canviarProfessorBtn").removeClass("canviarProfessorBtn").removeClass("btn-success").addClass("btn-primary").addClass("eliminarProfessorBtn").text("Eliminar")
-		$(nouProfessor).appendTo("#professors");
+		//$(nouProfessor).find(".canviarProfessorBtn").removeClass("canviarProfessorBtn").removeClass("btn-success").addClass("btn-primary").addClass("eliminarProfessorBtn").text("Eliminar")
+		$(nouProfessor).appendTo("#professors").addClass("appear");
 	}
 });
 

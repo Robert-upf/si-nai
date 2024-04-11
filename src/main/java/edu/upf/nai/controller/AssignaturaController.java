@@ -15,9 +15,7 @@ import org.springframework.web.servlet.ModelAndView;
 import edu.upf.nai.enums.AssignaturaEnum;
 import edu.upf.nai.model.Assignatura;
 import edu.upf.nai.service.interfaces.AssignaturaService;
-import lombok.extern.slf4j.Slf4j;
 
-@Slf4j
 @Controller
 @RequestMapping(value = {"/assignatura"})
 public class AssignaturaController {

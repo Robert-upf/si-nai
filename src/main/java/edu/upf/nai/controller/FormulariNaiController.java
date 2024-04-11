@@ -44,11 +44,7 @@ public class FormulariNaiController {
     	log.info("Control·lador Formulari NAI");
     	
     	// Obtenim el curs per defecte
-    	String cursDefecte ="";
     	Curs oCursDefecte = cursService.getCursDefecteSn("S");
-        if(oCursDefecte != null) {
-        	cursDefecte = oCursDefecte.getCursAcademic();
-        };
     	
         // Obtenim els edificis visibles
     	List<Edifici> lEdificis = edificiService.getEdificisVisibles("S");
@@ -62,7 +58,7 @@ public class FormulariNaiController {
     	
     	ModelAndView vista = new ModelAndView(FormulariNaiEnum.ALTA.getView());
     	vista.addObject("formulariNaiAltaForm", formulariNaiAltaForm);
-    	vista.addObject("cursDefecte", cursDefecte);
+    	vista.addObject("cursAcademic", oCursDefecte);
     	vista.addObject("edificis", lEdificis);
     	vista.addObject("usuariLogat", usuariLogat);
         return vista;
