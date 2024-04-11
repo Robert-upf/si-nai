@@ -2,7 +2,8 @@ package edu.upf.nai.enums;
 
 public enum FormulariNaiEnum {
 
-    ALTA("formulariNai/altaFormulariNai");
+    ALTA("formulariNai/altaFormulariNai"),
+	DESAR_PETICIO("formulariNai/desarPeticio");
     
     private String pagina;
      

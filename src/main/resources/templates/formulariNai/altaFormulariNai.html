@@ -19,7 +19,7 @@
 	   				</div>
 	   			</div>
 	   			
-				<form id="formFormulariAlta" data-th-action="@{/formulariNai/alta}"  data-th-object="${formulariNaiAltaForm}" data-th-method="post" >
+				<form id="formFormulariAlta" data-th-action="@{/formNai/alta}"  data-th-object="${formulariNaiAltaForm}" data-th-method="post" >
 <!-- ASSIGNATURA i EDIFICI -->		             
 		            <div class="card">
 		                <h5 class="card-header" data-th-text="#{formulari.titol.assig.edifici}"></h5>
@@ -104,11 +104,11 @@
 								<div class="col-3 email-professor" data-th-text="#{formulari.label.email.professor}"></div>
 							</div>
 							<div class="row professor">
-								<div class="col-3 nom-professor" data-th-text="${usuariLogat.nomComplet}"></div>
-								<div class="col-1 nis-professor"><span data-th-text="${usuariLogat.idUsuari}"></span><input name="nisProfessor" type="text" class="form-control d-none" data-th-value="${usuariLogat.idUsuari}"></div>
-								<div class="col-2 telefon-professor"><input name="telefonProfessor" type="text" class="form-control"></div>
-								<div class="col-2 despatx-professor"><input name="despatxProfessor" type="text" class="form-control"></div>
-								<div class="col-3 email-professor"><input name="emailProfessor" type="text" class="form-control"></div>
+								<div class="col-3 nom-professor"><span data-th-text="${usuariLogat.nomComplet}"></span><input name="lNomProfessor" type="text" class="form-control d-none" data-th-value="${usuariLogat.nomComplet}"></div>
+								<div class="col-1 nis-professor"><span data-th-text="${usuariLogat.idUsuari}"></span><input name="lNisProfessor" type="text" class="form-control d-none" data-th-value="${usuariLogat.idUsuari}"></div>
+								<div class="col-2 telefon-professor"><input name="lTelefonProfessor" type="text" class="form-control"></div>
+								<div class="col-2 despatx-professor"><input name="lDespatxProfessor" type="text" class="form-control"></div>
+								<div class="col-3 email-professor"><input name="lEmailProfessor" type="text" class="form-control"></div>
 								<div class="col-1 nis-professor"><button class="btn btn-primary eliminarProfessorBtn" data-th-text="#{formulari.eliminar.professor.button}"></button></div>
 							</div>
 		    			</div>

@@ -79,15 +79,16 @@ $("#afegirProfessorBtn").on({
 		var despatx = "80.001";
 		var email = "nom.cognom1@upf.edu";
 		var nouProfessor = $('<div class="row professor">'+
-								'<div class="col-3 nom-professor"></div>'+
-								'<div class="col-1 nis-professor"><span></span><input name="nisProfessor" type="text" class="form-control d-none" value=""></div>'+
-								'<div class="col-2 telefon-professor"><input name="telefonProfessor" type="text" class="form-control"></div>'+
-								'<div class="col-2 despatx-professor"><input name="despatxProfessor" type="text" class="form-control"></div>'+
-								'<div class="col-3 email-professor"><input name="emailProfessor" type="text" class="form-control"></div>'+
+								'<div class="col-3 nom-professor"><span></span><input name="lNomProfessor" type="text" class="form-control d-none" value=""></div>'+
+								'<div class="col-1 nis-professor"><span></span><input name="lNisProfessor" type="text" class="form-control d-none" value=""></div>'+
+								'<div class="col-2 telefon-professor"><input name="lTelefonProfessor" type="text" class="form-control"></div>'+
+								'<div class="col-2 despatx-professor"><input name="lDespatxProfessor" type="text" class="form-control"></div>'+
+								'<div class="col-3 email-professor"><input name="lEmailProfessor" type="text" class="form-control"></div>'+
 								'<div class="col-1 nis-professor"><button class="btn btn-primary eliminarProfessorBtn">Eliminar</button></div>'+
 							'</div>');
 
-		$(nouProfessor).find(".nom-professor").text(nom);
+		$(nouProfessor).find(".nom-professor span").text(nom);
+		$(nouProfessor).find(".nom-professor input").attr("value",nom)
 		$(nouProfessor).find(".nis-professor span").text(nis);
 		$(nouProfessor).find(".nis-professor input").attr("value",nis)
 		$(nouProfessor).find(".telefon-professor input").attr("value",telefon).val(telefon)

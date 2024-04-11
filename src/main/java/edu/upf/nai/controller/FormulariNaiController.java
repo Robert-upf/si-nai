@@ -11,6 +11,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.ModelAndView;
 
@@ -40,9 +41,6 @@ public class FormulariNaiController {
     @GetMapping("")
     public ModelAndView inici(HttpServletRequest request) {
     	
-    	
-    	log.info("Control·lador Formulari NAI");
-    	
     	// Obtenim el curs per defecte
     	Curs oCursDefecte = cursService.getCursDefecteSn("S");
     	
@@ -63,5 +61,61 @@ public class FormulariNaiController {
     	vista.addObject("usuariLogat", usuariLogat);
         return vista;
  
+    }
+    
+    @PostMapping("/alta")
+    public ModelAndView alta(FormulariNaiAltaForm formulariNaiAltaForm) {
+    	
+    	
+    	String missatge = "";
+    	missatge += "CodCurs: " + formulariNaiAltaForm.getCodCurs() + " ----- ";
+    	missatge += "CodAssignatura: " + formulariNaiAltaForm.getCodAssignatura() + " ----- ";
+    	missatge += "DescAssignatura: " + formulariNaiAltaForm.getDescAssignatura() + " ----- ";
+    	missatge += "CodCentre: " + formulariNaiAltaForm.getCodCentre() + " ----- ";
+    	missatge += "DescCentre: " + formulariNaiAltaForm.getDescCentre() + " ----- ";
+    	missatge += "CodEstudi: " + formulariNaiAltaForm.getCodEstudi() + " ----- ";
+    	missatge += "DescEstudi: " + formulariNaiAltaForm.getDescEstudi() + " ----- ";
+    	missatge += "CodEdificiAssig: " + formulariNaiAltaForm.getCodEdificiAssig() + " ----- ";
+
+    	log.info("formulariNaiAltaForm.getLNomProfessor().size(): " + formulariNaiAltaForm.getLNomProfessor().size());
+    	log.info("PROF 1: " + formulariNaiAltaForm.getLNomProfessor().get(0));
+    	log.info("PROF 2: " + formulariNaiAltaForm.getLNomProfessor().get(1));
+    	log.info("formulariNaiAltaForm.getLNisProfessor().size(): " + formulariNaiAltaForm.getLNisProfessor().size());
+    	log.info("NIS 1: " + formulariNaiAltaForm.getLNisProfessor().get(0));
+    	log.info("formulariNaiAltaForm.getLTelefonProfessor().size(): " + formulariNaiAltaForm.getLTelefonProfessor().size());
+    	log.info("formulariNaiAltaForm.getLDespatxProfessor().size(): " + formulariNaiAltaForm.getLDespatxProfessor().size());
+    	log.info("formulariNaiAltaForm.getLEmailProfessor().size(): " + formulariNaiAltaForm.getLEmailProfessor().size());
+
+    	if (formulariNaiAltaForm.getLNisProfessor().size() == 1) {
+    		missatge += "PROFESSOR: " + formulariNaiAltaForm.getLNomProfessor().get(0) + ", " + formulariNaiAltaForm.getLNomProfessor().get(1) + 
+					", " + formulariNaiAltaForm.getLNisProfessor().get(0);
+    		if(formulariNaiAltaForm.getLTelefonProfessor().size() == 0) {
+    			missatge += ", telbuit" + " ----- "; 
+    		}else {
+    			missatge += ", " + formulariNaiAltaForm.getLTelefonProfessor().get(0);
+    		}
+    		if(formulariNaiAltaForm.getLDespatxProfessor().size() == 0) {
+    			missatge += ", despatxbuit" + " ----- "; 
+    		}else {
+    			missatge += ", " + formulariNaiAltaForm.getLDespatxProfessor().get(0);
+    		}
+    		if(formulariNaiAltaForm.getLEmailProfessor().size() == 0) {
+    			missatge += ", emailbuit" + " ----- "; 
+    		}else {
+    			missatge += ", " + formulariNaiAltaForm.getLEmailProfessor().get(0);
+    		}
+    	}else {
+	    	for(Integer i=0; i<formulariNaiAltaForm.getLNomProfessor().size(); i++) {
+	    		missatge += "PROFESSOR: " + formulariNaiAltaForm.getLNomProfessor().get(i) +
+	    					", " + formulariNaiAltaForm.getLNisProfessor().get(i) + 
+	    					", " + formulariNaiAltaForm.getLTelefonProfessor().get(i) +
+	    					", " + formulariNaiAltaForm.getLDespatxProfessor().get(i) +
+	    					", " + formulariNaiAltaForm.getLEmailProfessor().get(i) + " ----- ";
+	    	}
+    	}
+    	
+    	ModelAndView vista = new ModelAndView(FormulariNaiEnum.DESAR_PETICIO.getView(),"missatge", missatge);
+
+        return vista;
     }
 }
