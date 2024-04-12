@@ -376,6 +376,40 @@ button.btn.btn-success:focus {
 	
 }
 
+
+/* Títol programari vertical-align */
+
+.titol-programari{
+	height: 50px;
+	line-height: 50px;
+}
+.titol-programari span{
+	display: inline-block;
+	vertical-align: middle;
+}
+
+/* Checkbox per triar trimestre en formulari */
+.trimestres-programari input{
+	display: inline;
+	width: 33%;
+}
+
+/* Checkbox per triar sistema operatiu en formulari */
+.sos-programari input{
+	display: inline;
+	width: 50%;
+}
+
+.text-col-trimestre{
+	display: inline-block;
+	width:30%;
+	font-size: smaller;
+}
+
+.text-mes-petit{
+	font-size:smaller;
+}
+
 /* Efecte per veure que s'ha afegit informació */ 
 .appear {
   animation-name: appear;
@@ -384,5 +418,5 @@ button.btn.btn-success:focus {
 
 @keyframes appear {
   from {background-color: white;}
-  to {background-color: rgb(255, 255, 0);}
+  to {background-color: rgb(255, 255, 206);}
 }

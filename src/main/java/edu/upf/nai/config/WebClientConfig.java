@@ -1,6 +1,8 @@
 package edu.upf.nai.config;
 
-import org.springframework.beans.factory.annotation.Value;
+
+
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.oauth2.client.registration.ClientRegistration;
@@ -11,35 +13,32 @@ import org.springframework.security.oauth2.client.web.server.UnAuthenticatedServ
 import org.springframework.security.oauth2.core.AuthorizationGrantType;
 import org.springframework.web.reactive.function.client.WebClient;
 
+import edu.upf.nai.properties.OAuthProperties;
+import lombok.extern.slf4j.Slf4j;
+
+@Slf4j
 @Configuration
 public class WebClientConfig {
 	
-	@Value("${Oauth.clientID}")
-	private String clientID;
-
-	@Value("${Oauth.secretID}")
-	private String secretID;
-	
-	@Value("${Oauth.scope}")
-	private String scope;
-
-	@Value("${Oauth.tokenUri}")
-	private String tokenUri;
+	@Autowired
+	private OAuthProperties oauthProperties;
 	
 	ReactiveClientRegistrationRepository clientRegistrations() {
-		return new InMemoryReactiveClientRegistrationRepository(ClientRegistration.withRegistrationId("si-nai")
+	
+		return new InMemoryReactiveClientRegistrationRepository(ClientRegistration.withRegistrationId(oauthProperties.getClientRegistrationId())
 				.authorizationGrantType(AuthorizationGrantType.CLIENT_CREDENTIALS)
-				.clientId(clientID)
-				.clientSecret(secretID)
-				.scope(scope)
-				.tokenUri(tokenUri).build());
+				.clientId(oauthProperties.getClientID())
+				.clientSecret(oauthProperties.getSecretID())
+				.scope(oauthProperties.getScopeDirectori(), oauthProperties.getScopeIdentitat())
+				.tokenUri(oauthProperties.getTokenUri()).build());
 	}
 
 	@Bean
 	WebClient webClient() {
 		ServerOAuth2AuthorizedClientExchangeFilterFunction oauth = new ServerOAuth2AuthorizedClientExchangeFilterFunction(
 				clientRegistrations(), new UnAuthenticatedServerOAuth2AuthorizedClientRepository());
-		oauth.setDefaultClientRegistrationId("si-nai");
+		oauth.setDefaultClientRegistrationId(oauthProperties.getClientRegistrationId());
+		log.info("OAUTH: " + oauth.toString());
 		return WebClient.builder().filter(oauth).build();
 	}
 }

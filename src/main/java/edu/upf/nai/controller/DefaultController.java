@@ -118,6 +118,7 @@ public class DefaultController {
         };
         log.info("*******************************************************");
         
+        
         SistemaOperatiuCurs oSistemaOperatiuCurs = sistemaOperatiuCursService.cercarSistemaOperatiuCursPerCodSistemaOperatiuCurs(1);
     	log.info("*********************** PROVA SISTEMA OPERATIU CURS *************************");
         if(oSistemaOperatiuCurs != null) {

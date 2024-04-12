@@ -104,11 +104,11 @@
 								<div class="col-3 email-professor" data-th-text="#{formulari.label.email.professor}"></div>
 							</div>
 							<div class="row professor">
-								<div class="col-3 nom-professor"><span data-th-text="${usuariLogat.nomComplet}"></span><input name="lNomProfessor" type="text" class="form-control d-none" data-th-value="${usuariLogat.nomComplet}"></div>
-								<div class="col-1 nis-professor"><span data-th-text="${usuariLogat.idUsuari}"></span><input name="lNisProfessor" type="text" class="form-control d-none" data-th-value="${usuariLogat.idUsuari}"></div>
-								<div class="col-2 telefon-professor"><input name="lTelefonProfessor" type="text" class="form-control"></div>
-								<div class="col-2 despatx-professor"><input name="lDespatxProfessor" type="text" class="form-control"></div>
-								<div class="col-3 email-professor"><input name="lEmailProfessor" type="text" class="form-control"></div>
+								<div class="col-3 nom-professor"><span data-th-text="${dadesUsuariLogat.nomComplet}"></span><input name="lNomProfessor" type="text" class="form-control d-none" data-th-value="${dadesUsuariLogat.nomComplet}"></div>
+								<div class="col-1 nis-professor"><span data-th-text="${dadesUsuariLogat.nis}"></span><input name="lNisProfessor" type="text" class="form-control d-none" data-th-value="${dadesUsuariLogat.nis}"></div>
+								<div class="col-2 telefon-professor"><input name="lTelefonProfessor" type="text" class="form-control" data-th-value="${dadesUsuariLogat.telefon}"></div>
+								<div class="col-2 despatx-professor"><input name="lDespatxProfessor" type="text" class="form-control" data-th-value="${dadesUsuariLogat.despatx}"></div>
+								<div class="col-3 email-professor"><input name="lEmailProfessor" type="text" class="form-control" data-th-value="${dadesUsuariLogat.eMail}"></div>
 								<div class="col-1 nis-professor"><button class="btn btn-primary eliminarProfessorBtn" data-th-text="#{formulari.eliminar.professor.button}"></button></div>
 							</div>
 		    			</div>
@@ -123,7 +123,33 @@
 	    			<div class="card">
 		                <h5 class="card-header" data-th-text="#{formulari.titol.programari}"></h5>
 		                <div class="card-body">
-
+							<div class="row professor-head font-weight-bold">
+								<div class="col-5 titol-programari">
+									<span data-th-text="#{formulari.label.nom.programari}"></span>
+								</div>
+								<div class="col-3 text-center">
+									<span data-th-text="#{formulari.label.trimestres.programari}"></span><br>
+									<span class="text-mes-petit" data-th-text="#{formulari.label.info.trimestres.programari}"></span><br>
+									<span class="text-col-trimestre" data-th-text="#{formulari.label.primer.trimestre.programari}"></span> 
+									<span class="text-col-trimestre" data-th-text="#{formulari.label.segon.trimestre.programari}"></span>
+									<span class="text-col-trimestre" data-th-text="#{formulari.label.tercer.trimestre.programari}"></span>
+								</div>
+								<div class="col-3 sos-programari text-center">
+									<span data-th-text="#{formulari.label.sos.programari}"></span><br>
+									<span class="text-mes-petit" data-th-text="#{formulari.label.info.sos.programari}"></span><br>
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-5 nom-programari"><input name="lProgramari" type="text" class="form-control"></div>
+								<div class="col-3 trimestres-programari"><input name="lTrim1" type="checkbox" class="form-control"><input name="lTrim2" type="checkbox" class="form-control"><input name="lTrim3" type="checkbox" class="form-control"></div>
+								<div class="col-3 sos-programari"><input name="lSO1" type="checkbox" class="form-control"><input name="lSO2" type="checkbox" class="form-control"></div>
+								<div class="col-1 eliminar-programari"><button class="btn btn-primary eliminarProgramariBtn" data-th-text="#{formulari.eliminar.programari.button}"></button></div>
+							</div>
+							<div class="row">
+								<div class="col-auto">
+									<button id="afegirProgramariBtn" class="btn btn-success" data-th-text="#{formulari.label.afegir.programari.button}"></button>
+								</div>
+		            		</div>
 		    			</div>
 	    			</div>
 	    			<br>

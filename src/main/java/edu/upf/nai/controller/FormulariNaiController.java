@@ -9,6 +9,8 @@ import javax.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
+//import org.springframework.security.core.Authentication;
+//import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -19,10 +21,15 @@ import edu.upf.nai.enums.FormulariNaiEnum;
 import edu.upf.nai.form.FormulariNaiAltaForm;
 import edu.upf.nai.model.Curs;
 import edu.upf.nai.model.Edifici;
-import edu.upf.nai.model.utils.DadesProfessorDirectori;
+import edu.upf.nai.model.SistemaOperatiuCurs;
+import edu.upf.nai.model.utils.DadesProfessor;
 import edu.upf.nai.security.UserDetailsImpl;
+//import edu.upf.nai.security.UserDetailsImpl;
 import edu.upf.nai.service.interfaces.CursService;
 import edu.upf.nai.service.interfaces.EdificiService;
+import edu.upf.nai.service.interfaces.SistemaOperatiuCursService;
+import edu.upf.nai.service.interfaces.SistemaOperatiuService;
+import edu.upf.nai.utils.CercaDirectori;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
@@ -38,6 +45,12 @@ public class FormulariNaiController {
 	
 	@Autowired
 	private EdificiService edificiService;
+	
+	@Autowired
+	private SistemaOperatiuCursService sistemaOperatiuCursService;	
+	
+	@Autowired
+	private SistemaOperatiuService sistemaOperatiuService;
 	
     @GetMapping("")
     public ModelAndView inici(HttpServletRequest request) {
@@ -56,14 +69,18 @@ public class FormulariNaiController {
         UserDetailsImpl usuariLogat = (UserDetailsImpl) auth.getPrincipal();
         
         // Obtenim dades que falten de l'usuari logat (telèfon, despatx i email)
-        CercadorProfessorsRestController cercadorProf = new CercadorProfessorsRestController();
-        DadesProfessorDirectori dadesUsuariLogat =  cercadorProf.cercaDirectori(Integer.toString(usuariLogat.getNis()));
+        CercaDirectori cercaDirectori = new CercaDirectori();
+        DadesProfessor dadesUsuariLogat =  cercaDirectori.cercaDirectori(usuariLogat.getNis());
+
+    	// Obtenim els sistemes operatius del curs per defecte
+    	List<SistemaOperatiuCurs> lSistemaOperatiuCurs = sistemaOperatiuCursService.cercarSistemaOperatiuCursPerCodCurs(oCursDefecte.getCodCurs());
+    	//List
     	
     	ModelAndView vista = new ModelAndView(FormulariNaiEnum.ALTA.getView());
     	vista.addObject("formulariNaiAltaForm", formulariNaiAltaForm);
     	vista.addObject("cursAcademic", oCursDefecte);
     	vista.addObject("edificis", lEdificis);
-    	vista.addObject("usuariLogat", usuariLogat);
+//    	vista.addObject("usuariLogat", usuariLogat);
     	vista.addObject("dadesUsuariLogat", dadesUsuariLogat);
         return vista;
  

@@ -1,5 +1,7 @@
 package edu.upf.nai.service;
  
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Configurable;
 import org.springframework.stereotype.Service;
@@ -28,5 +30,10 @@ public class SistemaOperatiuCursServiceImpl implements SistemaOperatiuCursServic
     public SistemaOperatiuCurs cercarSistemaOperatiuCursPerCodSistemaOperatiuCurs(Integer codSistemaOperatiuCurs) {   
     	return sistemaOperatiuCursRepository.findOneByCodSistemaOperatiuCurs(codSistemaOperatiuCurs);
     }
+
+	@Override
+	public List<SistemaOperatiuCurs> cercarSistemaOperatiuCursPerCodCurs(Integer codSistemaOperatiuCurs) {
+		return sistemaOperatiuCursRepository.findByCodCursOrderByOrdreAsc(codSistemaOperatiuCurs);
+	}
     
 }

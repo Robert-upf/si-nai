@@ -66,6 +66,16 @@ function omplirDadesAssignatura(selector){
 	$("#codEstudi").attr("value",$(selector).find(".cod-estudi").text());
 }
 
+
+// En fer clic en afegir un progrmari es crea una nova fila amb els camps de formulari necessaris
+
+$("#afegirProgramariBtn").on({
+	click: function (event){
+		event.preventDefault();
+		var nouProgramari = $('');
+	}
+});
+
 // En fer clic en afegir un nou professor s'accedeix a la cerca i després s'afegeixen les dades en el formulari
 $("#afegirProfessorBtn").on({
 	click: function (event){
