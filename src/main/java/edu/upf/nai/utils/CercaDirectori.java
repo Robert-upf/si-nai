@@ -1,6 +1,8 @@
 package edu.upf.nai.utils;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.web.reactive.function.client.WebClient;
 
 import com.google.gson.JsonObject;
@@ -8,10 +10,10 @@ import com.google.gson.JsonParser;
 
 import edu.upf.nai.model.utils.DadesProfessor;
 import edu.upf.nai.properties.ApiUrlsProperties;
-import edu.upf.nai.properties.OAuthProperties;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
+@ConfigurationPropertiesScan
 public class CercaDirectori {
 	
 	@Autowired

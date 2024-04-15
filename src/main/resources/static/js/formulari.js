@@ -114,3 +114,33 @@ $("body").on("click", ".eliminarProfessorBtn",
 	function(){
 		$(this).parent().parent().remove();
 });
+
+$(document).ready( function(){
+	carregaDadesUsuari($(".professor .nis-professor span").text());
+});
+// Carregar les dades del directori de l'usuari logat
+function carregaDadesUsuari(nis){
+		var url = "cercadorProfessorsRest/cercaDirectori?nis=" + nis;
+		alert(url);
+/*		$.get(url, function(data){
+			var numResultats = $(data).filter("#total-assignatures").text();
+			if (numResultats == "1"){
+				// Omplim la ionformació per pantalla
+				omplirDadesAssignatura(data);
+				$(".info-cerca-assig").attr("hidden","hidden");
+				// Buidem el camp de cerca
+				$("#assignaturaSearch").val("");
+			}else if(numResultats == 0){
+				$(".info-cerca-assig").removeAttr("hidden");	
+			}else{
+				$("#modalCercaAssig .modal-body").html($(data).filter("#lAssignatures").html());
+				$("#lAssignaturesTable").DataTable();
+				$(".info-cerca-assig").attr("hidden","hidden");
+				$("#modalCercaAssig").modal("toggle");
+				// Buidem el camp de cerca
+				$("#assignaturaSearch").val("");
+			}
+			
+		});
+		*/
+	}

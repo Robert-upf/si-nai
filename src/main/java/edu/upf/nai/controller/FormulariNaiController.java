@@ -69,9 +69,19 @@ public class FormulariNaiController {
         UserDetailsImpl usuariLogat = (UserDetailsImpl) auth.getPrincipal();
         
         // Obtenim dades que falten de l'usuari logat (telèfon, despatx i email)
-        CercaDirectori cercaDirectori = new CercaDirectori();
+/*        CercaDirectori cercaDirectori = new CercaDirectori();
         DadesProfessor dadesUsuariLogat =  cercaDirectori.cercaDirectori(usuariLogat.getNis());
 
+        CercadorProfessorsRestController cercaDirectori = new CercadorProfessorsRestController();
+        DadesProfessor dadesProf = cercaDirectori.cercaDirectori(usuariLogat.getNis());
+*/
+        
+        DadesProfessor dadesProf = new DadesProfessor();
+        dadesProf.setNomComplet(usuariLogat.getNomComplet());
+        dadesProf.setNis(usuariLogat.getNis());
+        dadesProf.setTelefon("");
+        dadesProf.setDespatx("");
+        dadesProf.setEMail("");
     	// Obtenim els sistemes operatius del curs per defecte
     	List<SistemaOperatiuCurs> lSistemaOperatiuCurs = sistemaOperatiuCursService.cercarSistemaOperatiuCursPerCodCurs(oCursDefecte.getCodCurs());
     	//List
@@ -80,8 +90,8 @@ public class FormulariNaiController {
     	vista.addObject("formulariNaiAltaForm", formulariNaiAltaForm);
     	vista.addObject("cursAcademic", oCursDefecte);
     	vista.addObject("edificis", lEdificis);
-//    	vista.addObject("usuariLogat", usuariLogat);
-    	vista.addObject("dadesUsuariLogat", dadesUsuariLogat);
+    	vista.addObject("dadesProf", dadesProf);
+    	//vista.addObject("dadesUsuariLogat", dadesUsuariLogat);
         return vista;
  
     }

@@ -3,6 +3,7 @@ package edu.upf.nai.controller;
 
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -29,28 +30,37 @@ public class CercadorProfessorsRestController {
 	WebClient webClient;
 	
 	@GetMapping("cercaDirectori")
-	public DadesProfessor cercaDirectori(@RequestParam Integer criteriCerca) {
+	public DadesProfessor cercaDirectori(@RequestParam Integer nis) {
 		
-		log.info("uriDirectori: " + apiUrlsProperties.getUriDirectori() + criteriCerca);
+		log.info("uriDirectori: " + apiUrlsProperties.getUriDirectori() + nis);
 
-		String respostaDirectori = webClient.get().uri(apiUrlsProperties.getUriDirectori() + criteriCerca).retrieve().bodyToMono(String.class).block();
-		JsonObject jsonResp = JsonParser.parseString(respostaDirectori).getAsJsonObject();
-			
-		JsonObject item = jsonResp.get("Item").getAsJsonObject();
-		String nomComplet = item.get("cognoms") + ", " + item.get("correu");
-//		String eMail = item.get("correu");
-//		Integer nis = item.getAsInt("nis");
-//		String eMail = item.get("correu");
+		String respostaDirectori = webClient.get().uri(apiUrlsProperties.getUriDirectori() + nis).retrieve().bodyToMono(String.class).block();
+
+		return extreuDadesProfessor(respostaDirectori);
+	}
+	
+	private DadesProfessor extreuDadesProfessor(String dadesCridaApi) {
 		
+		JsonObject jsonResp = JsonParser.parseString(dadesCridaApi).getAsJsonObject();
 		
+		JsonObject itemPpal = jsonResp.get("Item").getAsJsonObject();
+
+		String nomComplet = itemPpal.get("cognoms").getAsString() + ", " + itemPpal.get("nom").getAsString();
+		Integer nis = itemPpal.get("nis").getAsInt();
+		String eMail = itemPpal.get("correu").getAsString();
 		
+		//JsonElement itemDirectori = jsonResp.get("directori");
+		JsonObject itemDirectori = (JsonObject) itemPpal.getAsJsonArray("directori").get(0);
+		
+		String telefon = itemDirectori.get("telefon").getAsString();
+		String despatx = itemDirectori.get("edifici").getAsString() + "." +	itemDirectori.get("despatx").getAsString().trim();
 		
 		DadesProfessor dadesProfessor = new DadesProfessor();
 		dadesProfessor.setNomComplet(nomComplet);
-		dadesProfessor.setNis(criteriCerca);
-		dadesProfessor.setTelefon("93 123 45 67");
-		dadesProfessor.setDespatx("80.033");
-		dadesProfessor.setEMail("nom.cognom@upf.edu");
+		dadesProfessor.setNis(nis);
+		dadesProfessor.setTelefon(telefon);
+		dadesProfessor.setDespatx(despatx);
+		dadesProfessor.setEMail(eMail);
 		
 		return dadesProfessor;
 	}
