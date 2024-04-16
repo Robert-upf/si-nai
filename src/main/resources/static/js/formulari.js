@@ -115,32 +115,26 @@ $("body").on("click", ".eliminarProfessorBtn",
 		$(this).parent().parent().remove();
 });
 
-$(document).ready( function(){
-	carregaDadesUsuari($(".professor .nis-professor span").text());
+$(document).ready(function(){
+	carregaDadesUsuari($(".professor .nis-professor span").text(), $("#professors .professor").first());
 });
+
 // Carregar les dades del directori de l'usuari logat
-function carregaDadesUsuari(nis){
+function carregaDadesUsuari(nis, desti){
 		var url = "cercadorProfessorsRest/cercaDirectori?nis=" + nis;
-		alert(url);
-/*		$.get(url, function(data){
-			var numResultats = $(data).filter("#total-assignatures").text();
-			if (numResultats == "1"){
-				// Omplim la ionformació per pantalla
-				omplirDadesAssignatura(data);
-				$(".info-cerca-assig").attr("hidden","hidden");
-				// Buidem el camp de cerca
-				$("#assignaturaSearch").val("");
-			}else if(numResultats == 0){
-				$(".info-cerca-assig").removeAttr("hidden");	
+		$.get(url, function(data){
+			if(typeof data == "object"){
+				var dadesProfessor = $(data)[0];
+				$(desti).find(".nom-professor span").text(dadesProfessor.nomComplet);
+				$(desti).find(".nom-professor input").val(dadesProfessor.nomComplet);
+				$(desti).find(".nis-professor span").text(dadesProfessor.nis);
+				$(desti).find(".nis-professor input").val(dadesProfessor.nis);
+				$(desti).find(".telefon-professor input").val(dadesProfessor.telefon);
+				$(desti).find(".despatx-professor input").val(dadesProfessor.despatx);
+				$(desti).find(".email-professor input").val(dadesProfessor.email);
 			}else{
-				$("#modalCercaAssig .modal-body").html($(data).filter("#lAssignatures").html());
-				$("#lAssignaturesTable").DataTable();
-				$(".info-cerca-assig").attr("hidden","hidden");
-				$("#modalCercaAssig").modal("toggle");
-				// Buidem el camp de cerca
-				$("#assignaturaSearch").val("");
-			}
-			
+				console.info("No usuari amb nis: " + nis);
+			}			
 		});
-		*/
+
 	}

@@ -397,15 +397,20 @@ button.btn.btn-success:focus {
 /* Checkbox per triar sistema operatiu en formulari */
 .sos-programari input{
 	display: inline;
-	width: 50%;
+	width: 48%;
 }
 
 .text-col-trimestre{
 	display: inline-block;
 	width:30%;
-	font-size: smaller;
+	font-size: xx-small;
 }
 
+.text-col-so{
+	display: inline-block;
+	width:48%;
+	font-size: xx-small;	
+}
 .text-mes-petit{
 	font-size:smaller;
 }

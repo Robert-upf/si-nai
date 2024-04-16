@@ -1,5 +1,6 @@
 package edu.upf.nai.controller;
  
+import java.util.HashMap;
 import java.util.List;
 
 import javax.persistence.EntityManager;
@@ -9,8 +10,6 @@ import javax.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
-//import org.springframework.security.core.Authentication;
-//import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -29,7 +28,6 @@ import edu.upf.nai.service.interfaces.CursService;
 import edu.upf.nai.service.interfaces.EdificiService;
 import edu.upf.nai.service.interfaces.SistemaOperatiuCursService;
 import edu.upf.nai.service.interfaces.SistemaOperatiuService;
-import edu.upf.nai.utils.CercaDirectori;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
@@ -84,13 +82,18 @@ public class FormulariNaiController {
         dadesProf.setEMail("");
     	// Obtenim els sistemes operatius del curs per defecte
     	List<SistemaOperatiuCurs> lSistemaOperatiuCurs = sistemaOperatiuCursService.cercarSistemaOperatiuCursPerCodCurs(oCursDefecte.getCodCurs());
-    	//List
+    	HashMap<Integer, String> SODisponibles = new HashMap<>();
+  	
+    	for(SistemaOperatiuCurs SOCurs : lSistemaOperatiuCurs) {
+        	SODisponibles.put(SOCurs.getCodSistemaOperatiuCurs(), SOCurs.getSistemaOperatiu().getDescSistemaOperatiu());
+    	}
     	
     	ModelAndView vista = new ModelAndView(FormulariNaiEnum.ALTA.getView());
     	vista.addObject("formulariNaiAltaForm", formulariNaiAltaForm);
     	vista.addObject("cursAcademic", oCursDefecte);
     	vista.addObject("edificis", lEdificis);
     	vista.addObject("dadesProf", dadesProf);
+    	vista.addObject("SODisponibles", SODisponibles);
     	//vista.addObject("dadesUsuariLogat", dadesUsuariLogat);
         return vista;
  
