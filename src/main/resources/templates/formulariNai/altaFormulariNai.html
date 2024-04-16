@@ -153,12 +153,12 @@
 								</div>
 								<div class="col-1 eliminar-programari"><button class="btn btn-primary eliminarProgramariBtn" data-th-text="#{formulari.eliminar.programari.button}"></button></div>
 							</div>
-							<div class="row">
+		    			</div>
+		    			<div class="row">
 								<div class="col-auto">
 									<button id="afegirProgramariBtn" class="btn btn-success" data-th-text="#{formulari.label.afegir.programari.button}"></button>
 								</div>
-		            		</div>
-		    			</div>
+	            		</div>
 	    			</div>
 	    			<br>
 					<div class="card">
@@ -184,8 +184,8 @@
 	   		</div>
 
 
-			<!-- Modal -->
-			<div class="modal fade" id="modalCercaAssig" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+			<!-- Modal resultat cerca assignatures -->
+			<div class="modal fade" id="modalCercaAssig" tabindex="-1" role="dialog" aria-labelledby="modalCercaAssignatures" aria-hidden="true">
 			  <div class="modal-dialog">
 			    <div class="modal-content">
 			      <div class="modal-header">
@@ -196,7 +196,64 @@
 			      </div>
 			    </div>
 			  </div>
-			</div>	   		
+			</div>
+			
+			<!-- Modal cerca professors -->
+			<div class="modal fade" id="modalCercaProfessors" tabindex="-1" role="dialog" aria-labelledby="modalCercaProfessors" aria-hidden="true">
+			  <div class="modal-dialog">
+			    <div class="modal-content">
+			      <div class="modal-header">
+			        <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+			        <h4 class="modal-title" id="myModalLabel" data-th-text="#{formulari.titol.modal.cerca.professors}"></h4>
+			      </div>
+			      <div class="modal-body">
+					  <div class="row">
+						  <div class="col-auto info-form">
+							  	<span data-th-text="#{formulari.info.modal.cerca.professor}"></span>
+						  </div>
+					  <div>
+					  <div class="row">
+						  <div class="col-4">
+						    <label for="professorSearchNis" class="col-form-label" data-th-text="#{formulari.label.nis.professor}"></label>
+						  </div>
+						  <div class="col-8">
+						    <input id="professorSearchNis" type="text" class="form-control" tabindex="1">
+						  </div>
+					  </div>
+					  <div class="row">
+						  <div class="col-4">
+						    <label for="professorSearchNom" class="col-form-label" data-th-text="#{formulari.label.cerca.professor.nom}"></label>
+						  </div>
+						  <div class="col-8">
+						    <input id="professorSearchNom" type="text" class="form-control" tabindex="1">
+						  </div>
+					  </div>
+					  <div class="row">
+						  <div class="col-4">
+						    <label for="professorSearchCognom1" class="col-form-label" data-th-text="#{formulari.label.cerca.professor.cognom1}"></label>
+						  </div>
+						  <div class="col-8">
+						    <input id="professorSearchCognom1" type="text" class="form-control" tabindex="1">
+						  </div>
+					  </div>
+					  <div class="row">
+						  <div class="col-4">
+						    <label for="professorSearchCognom2" class="col-form-label" data-th-text="#{formulari.label.cerca.professor.cognom2}"></label>
+						  </div>
+						  <div class="col-8">
+						    <input id="professorSearchCognom2" type="text" class="form-control" tabindex="1">
+						  </div>
+					  </div>
+					  <div class="row center">						  
+						  <div class="col-auto">
+						    <span class="info-form info-cerca-professors" data-th-text="#{formulari.no.professors.trobats}" hidden></span>
+						  	<button id="cercaProfeNisBtn" class="btn btn-success" tabindex="2" data-th-text="#{formulari.cerca.professor.button}"></button>
+						  </div>
+					  </div>
+			      </div>
+			    </div>
+			  </div>
+			</div>		   		
   		
 	    </div>
 

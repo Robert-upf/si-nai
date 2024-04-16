@@ -80,7 +80,8 @@ $("#afegirProgramariBtn").on({
 $("#afegirProfessorBtn").on({
 	click: function (event){
 		event.preventDefault();
-		// Implementar modal amb cerca
+		// Obrim modal per fer cerca
+		$("#modalCercaProfessors").modal("toggle");
 		// Omplir dades
 		
 		var nom = "Cognom1 Cognom2, Nom";
@@ -116,10 +117,11 @@ $("body").on("click", ".eliminarProfessorBtn",
 });
 
 $(document).ready(function(){
+	// Carregar les dades del directori de l'usuari logat
 	carregaDadesUsuari($(".professor .nis-professor span").text(), $("#professors .professor").first());
 });
 
-// Carregar les dades del directori de l'usuari logat
+
 function carregaDadesUsuari(nis, desti){
 		var url = "cercadorProfessorsRest/cercaDirectori?nis=" + nis;
 		$.get(url, function(data){
