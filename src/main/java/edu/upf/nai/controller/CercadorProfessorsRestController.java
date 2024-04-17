@@ -41,32 +41,44 @@ public class CercadorProfessorsRestController {
 	}
 	
 	@GetMapping("cercaProfessor")
-	public List<DadesProfessor> cercaProfessorNis(@RequestParam String nis, @RequestParam String nom, @RequestParam String cogNom1, @RequestParam String cogNom2) {
-		Integer iNis;
+	public List<DadesProfessor> cercaProfessor(@RequestParam String nis, @RequestParam String nom, @RequestParam String cogNom1, @RequestParam String cogNom2) {
+
 		List<DadesProfessor> llistaProfessors = new ArrayList<DadesProfessor>();
-		
-		// Mirem primer si fem la crida per cercar per NIS que com a molt retorna un resultat
-		String respostaCercaNis ="";
-    	try {
-    		iNis = Integer.valueOf(nis);
-    		String criteriCerca = "?nis=" + iNis;
-    		respostaCercaNis = webClient.get().uri(apiUrlsProperties.getUriCercaPerNis() + criteriCerca).retrieve().bodyToMono(String.class).block();
-    	}catch(NumberFormatException e) {
-    		log.info("NIS: " + nis);
-    	}
-		
-    	
-    	// Ara mirem si fem la crida per nom i/o cognoms
-    	String respostaCercaNomCognoms ="";
+
+    	// Primer mirem si fem la crida per nom i/o cognoms
     	if(!nom.equals("") || !cogNom1.equals("") || !cogNom2.equals("")) {
     		String criteriCerca = "?nom=" + nom + "&cognom1=" + cogNom1 + "&cognom2=" + cogNom2;
-    		log.info(apiUrlsProperties.getUriCercaPerNom() + criteriCerca);
-    		 respostaCercaNomCognoms = webClient.get().uri(apiUrlsProperties.getUriCercaPerNom() + criteriCerca).retrieve().bodyToMono(String.class).block();
+    		try {
+    			String respostaCercaNomCognoms = webClient.get().uri(apiUrlsProperties.getUriCercaPerNom() + criteriCerca).retrieve().bodyToMono(String.class).block();
+    			llistaProfessors = extreuDadesCercaProfessor(respostaCercaNomCognoms,true);
+    		}catch(Exception e) {
+    			// Un possible error es que el criteri de cerca és molt ampli i retorni més de 100 resultats.
+    			log.error("Crida: " + apiUrlsProperties.getUriCercaPerNom() + criteriCerca);
+    			log.error("Resposta: " + e.getMessage());
+    			log.error("Segurament el criteri de cerca és molt ampli i retorna més de 100 resultats.");
+    		}
+    	}
+		
+		// Ara mirem si fem la crida per cercar per NIS que com a molt retorna un resultat
+    	// Ho fiquem enun try-catch per si falla la conversió del nis i per si retorna null la
+    	// crida a extreureDadesCercaProfessor().get(0);
+    	if(!nis.equals("")){
+    		String criteriCerca = "?nis=" + nis;
+	    	try {
+	    		String respostaCercaNis = webClient.get().uri(apiUrlsProperties.getUriCercaPerNis() + criteriCerca).retrieve().bodyToMono(String.class).block();
+	    		DadesProfessor dadesProfessor = extreuDadesCercaProfessor(respostaCercaNis,false).get(0);
+	    		//Mirem que el professor cercat per NIS no s'hagi afegit amb la cerca per nom per evitar duplicar-lo
+	    		if(!existeixEnLlistat(dadesProfessor.getNis(), llistaProfessors)) {
+	    			llistaProfessors.add(dadesProfessor);
+	    		}
+	    	}catch(Exception e) {
+	    		log.error("Crida: " + apiUrlsProperties.getUriCercaPerNis() + criteriCerca);
+				log.error("Resposta: " + e.getMessage());
+				log.error("Revisar que el NIS sigui numèric o bé que no hi hagin resultats");
+	    	}
     	}
 
-
-    	//return extreuDadesCercaProfessor(respostaCercaNomCognoms,true);
-    	return extreuDadesCercaProfessor(respostaCercaNis,false);
+    	return llistaProfessors;
     	
 	}
 	
@@ -97,21 +109,22 @@ public class CercadorProfessorsRestController {
 	}
 	
 	private List<DadesProfessor> extreuDadesCercaProfessor(String dadesCridaApi, boolean isArray) {
-		
 		List<DadesProfessor> llistaProfessors = new ArrayList<DadesProfessor>();
 		
+
 		if(isArray) {
+			//Tractem els resultats de la crida de cerca per nom i dcognoms que retorna un array
 			JsonArray jsonResp = JsonParser.parseString(dadesCridaApi).getAsJsonArray();
-			log.info("Elements: " + jsonResp.size());
+
 			for(Integer i = 0 ; i<jsonResp.size() ; i++) {
 				DadesProfessor dadesProfessor = objectJsonToDadesProfessor((JsonObject)jsonResp.get(i));
 				if(dadesProfessor != null) {
-					log.info("Element " + i + " not null.");
 					llistaProfessors.add(dadesProfessor);
 				}
 			}
 			return llistaProfessors;
 		}else {
+			// Tractem els resultats de la crida de cerca per nis que només retorna un resultat
 			JsonObject jsonResp = JsonParser.parseString(dadesCridaApi).getAsJsonObject();
 			llistaProfessors.add(objectJsonToDadesProfessor(jsonResp));
 			return llistaProfessors;
@@ -130,11 +143,24 @@ public class CercadorProfessorsRestController {
 		
 			dadesProfessor.setNomComplet(nomComplet);
 			dadesProfessor.setNis(nis);
-			log.info(dadesProfessor.toString());
+
 			return dadesProfessor;
 		}
 		
 		return null;
 	}
-
+	
+	private boolean existeixEnLlistat(Integer nis, List<DadesProfessor> llistaProfessors){
+		boolean existeix = false;
+		log.info("---> " + nis);
+		for(Integer i=0 ; i<llistaProfessors.size() ; i++) {
+			log.info("Count: " + i + " NIS: " + llistaProfessors.get(i).getNis());
+			if(llistaProfessors.get(i).getNis().equals(nis)) {
+				existeix = true;
+				break;
+			}
+		}
+		log.info("EXISTEIX: " + existeix);
+		return existeix;
+	}
 }

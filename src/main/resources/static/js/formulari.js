@@ -41,6 +41,25 @@ $("#cercaAssigBtn").on({
 	}
 });
 
+//--------------------------------------------
+
+$("#cercaProfeNisBtn").on({
+	click: function(event){
+		event.preventDefault();
+		var url = "cercadorProfessorsRest/cercaProfessor?nis=" + $("#professorSearchNis").val() + "&nom=" + $("#professorSearchNom").val() + "&cogNom1=" + $("#professorSearchCognom1").val() + "&cogNom2=" + $("#professorSearchCognom2").val();
+		$.get(url, function(data){
+			var numResultats = $(data).filter("#total-professors").val();
+			if (numResultats == 0){
+				// Mostrem missatge informariu
+			}else{
+				// omplim el modal amb el resultat en format DataTable
+			}
+		});
+	}
+});
+//--------------------------------------------
+
+
 // En fer clic en una assignatura del modal, s'omple automàticament la informació en el formulari i es tanca el modal
 $("body").on("click",".assignatura-seleccionable",
 	function(){
@@ -105,7 +124,6 @@ $("#afegirProfessorBtn").on({
 		$(nouProfessor).find(".telefon-professor input").attr("value",telefon).val(telefon)
 		$(nouProfessor).find(".despatx-professor input").attr("value",despatx).val(despatx)
 		$(nouProfessor).find(".email-professor input").attr("value",email).val(email)
-		//$(nouProfessor).find(".canviarProfessorBtn").removeClass("canviarProfessorBtn").removeClass("btn-success").addClass("btn-primary").addClass("eliminarProfessorBtn").text("Eliminar")
 		$(nouProfessor).appendTo("#professors").addClass("appear");
 	}
 });
