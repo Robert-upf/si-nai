@@ -68,66 +68,6 @@ function omplirDadesAssignatura(selector){
 }
 
 
-//----AFEGIR NOU PROGRAMARI ----
-
-$("#afegirProgramariBtn").on({
-	click: function (event){
-		event.preventDefault();
-		// Si encara no hi ha cap, llavors mostrem la capçalera
-		if($("#programari .programari-head").attr("hidden") == "hidden"){
-			// Mostrem capçalera
-			$("#programari .programari-head").removeAttr("hidden");
-			// Mostrem una primera fila de programari
-			$("#programari .programari").removeAttr("hidden");
-			$("#programari .programari").addClass("appear");
-			// Amaguem missatge informatiu
-			$("#programari .info-llista-programari").attr("hidden","hidden");
-		}else{
-			// Si ja tenim algun, llavors afegim una nova fila de programari buida
-			// 1.- Fem una còpia de l'últim programari introduit
-			var nouProgramari = $('#programari .programari').last().clone();
-			// 2.- Buidem els camps de la còpia
-			buidarDadesProgramari(nouProgramari);
-			//$(nouProgramari).find(".nom-programari input").val("");
-			//$(nouProgramari).find(".trimestres-programari input").prop( "checked", false );
-			//$(nouProgramari).find(".sos-programari input").prop( "checked", false );
-			// 3.- Afegim la fila
-			$(nouProgramari).appendTo("#programari").addClass("appear");
-			
-		}
-	}
-});
-
-// En fer clic en el botó "Eliminar Programari traiem el programari corresponent"
-$("body").on("click", ".eliminarProgramariBtn",
-	function(event){
-		event.preventDefault();
-		// Abans d'eliminar mirem si només hi ha un programari
-		if($(".eliminarProgramariBtn").length == 1){
-			// Si hi ha un, amaguem els labels de les columnes
-			$("#programari .programari-head").attr("hidden","hidden");
-			
-			// Amaguem aquest únic programari
-			$("#programari .programari").attr("hidden","hidden");
-			
-			// Buidem les seves dades
-			buidarDadesProgramari($("#programari .programari"));
-			
-			// I mostrem missatge informatiu
-			$("#programari .info-llista-programari").removeAttr("hidden");
-		}else{
-			// Si tenim més d'un, eliminem el seleccionat
-			$(this).parent().parent().remove();	
-		}
-		
-});
-
-function buidarDadesProgramari(programari){
-	$(programari).find(".nom-programari input").val("");
-	$(programari).find(".trimestres-programari input").prop( "checked", false );
-	$(programari).find(".sos-programari input").prop( "checked", false );
-}
-
 //----AFEGIR NOU PROFESSOR ----
 
 // 1.- Obrim el modal
@@ -240,6 +180,101 @@ $("body").on("click", ".eliminarProfessorBtn",
 		}
 		$(this).parent().parent().remove();
 });
+
+
+//----AFEGIR NOU PROGRAMARI ----
+
+$("#afegirProgramariBtn").on({
+	click: function (event){
+		event.preventDefault();
+		// Si encara no hi ha cap, llavors mostrem la capçalera
+		if($("#programari .programari-head").attr("hidden") == "hidden"){
+			// Mostrem capçalera
+			$("#programari .programari-head").removeAttr("hidden");
+			// Mostrem una primera fila de programari
+			$("#programari .programari").removeAttr("hidden");
+			$("#programari .programari").addClass("appear");
+			// Amaguem missatge informatiu
+			$("#programari .info-llista-programari").attr("hidden","hidden");
+		}else{
+			// Si ja tenim algun, llavors afegim una nova fila de programari buida
+			// 1.- Fem una còpia de l'últim programari introduit
+			var nouProgramari = $('#programari .programari').last().clone();
+			// 2.- Buidem els camps de la còpia
+			buidarDadesProgramari(nouProgramari);
+			//$(nouProgramari).find(".nom-programari input").val("");
+			//$(nouProgramari).find(".trimestres-programari input").prop( "checked", false );
+			//$(nouProgramari).find(".sos-programari input").prop( "checked", false );
+			// 3.- Afegim la fila
+			$(nouProgramari).appendTo("#programari").addClass("appear");
+			
+		}
+	}
+});
+
+// En fer clic en el botó "Eliminar Programari traiem el programari corresponent"
+$("body").on("click", ".eliminarProgramariBtn",
+	function(event){
+		event.preventDefault();
+		// Abans d'eliminar mirem si només hi ha un programari
+		if($(".eliminarProgramariBtn").length == 1){
+			// Si hi ha un, amaguem els labels de les columnes
+			$("#programari .programari-head").attr("hidden","hidden");
+			
+			// Amaguem aquest únic programari
+			$("#programari .programari").attr("hidden","hidden");
+			
+			// Buidem les seves dades
+			buidarDadesProgramari($("#programari .programari"));
+			
+			// I mostrem missatge informatiu
+			$("#programari .info-llista-programari").removeAttr("hidden");
+		}else{
+			// Si tenim més d'un, eliminem el seleccionat
+			$(this).parent().parent().remove();	
+		}
+		
+});
+
+// Quan modifiqeum el trimrestre d'una assignatura modifiqeum l'input ocult que té la informació
+$("body").on("change", ".trimestres-programari input",
+	function(){
+		var valorTrimestres = $(this).parent().find("input[name=lTrim]");				
+		$(valorTrimestres).attr("value","");
+		var nouValor = ""; 
+		if($(this).parent().find("input[name=lTrim1]").is(":checked")){
+			nouValor += "1";
+		}else{
+			nouValor += "0";
+		}
+		if($(this).parent().find("input[name=lTrim2]").is(":checked")){
+			nouValor += "1";
+		}else{
+			nouValor += "0";
+		}
+		if($(this).parent().find("input[name=lTrim3]").is(":checked")){
+			nouValor += "1";
+		}else{
+			nouValor += "0";
+		}
+		
+		$(valorTrimestres).attr("value",nouValor);
+		console.info("$(valorTrimestres).val(): " + $(valorTrimestres).attr("value"));
+});
+	
+	
+
+
+function buidarDadesProgramari(programari){
+	$(programari).find(".nom-programari input").val("");
+	$(programari).find(".trimestres-programari input").prop( "checked", false );
+	$(programari).find(".sos-programari input").prop( "checked", false );
+}
+
+
+
+//------------------------------------------------------
+
 
 $(document).ready(function(){
 	// Carregar les dades del directori de l'usuari logat

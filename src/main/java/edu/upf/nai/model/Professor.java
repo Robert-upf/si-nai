@@ -38,15 +38,6 @@ public class Professor {
 	@Column(name = "nis")
 	private Integer nis;	
 	
-	@Column(name = "nom")
-	private String nom;	
-	
-	@Column(name = "cognom1")
-	private String cognom1;
-	
-	@Column(name = "cognom2")
-	private String cognom2;
-	
 	@Column(name = "nomcomplet")
 	private String nomComplet;
 	

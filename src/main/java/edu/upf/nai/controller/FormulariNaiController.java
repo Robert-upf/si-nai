@@ -66,16 +66,9 @@ public class FormulariNaiController {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         UserDetailsImpl usuariLogat = (UserDetailsImpl) auth.getPrincipal();
         
-        // Obtenim dades que falten de l'usuari logat (telèfon, despatx i email)
-/*        CercaDirectori cercaDirectori = new CercaDirectori();
-        DadesProfessor dadesUsuariLogat =  cercaDirectori.cercaDirectori(usuariLogat.getNis());
-
-        CercadorProfessorsRestController cercaDirectori = new CercadorProfessorsRestController();
-        DadesProfessor dadesProf = cercaDirectori.cercaDirectori(usuariLogat.getNis());
-*/
         
         DadesProfessor dadesProf = new DadesProfessor();
-        dadesProf.setNomComplet(usuariLogat.getNomComplet());
+        dadesProf.setNomComplet("");
         dadesProf.setNis(usuariLogat.getNis());
         dadesProf.setTelefon("");
         dadesProf.setDespatx("");
@@ -149,6 +142,19 @@ public class FormulariNaiController {
 	    					", " + formulariNaiAltaForm.getLEmailProfessor().get(i) + " ----- ";
 	    	}
     	}
+    	
+    	log.info("formulariNaiAltaForm.lProgramari().size(): " + formulariNaiAltaForm.getLProgramari().size());
+    	log.info("PROGR 1: " + formulariNaiAltaForm.getLProgramari().get(0));
+    	log.info("PRGR 2: " + formulariNaiAltaForm.getLProgramari().get(1));
+    	log.info("formulariNaiAltaForm.getLTrim().size(): " + formulariNaiAltaForm.getLTrim().size());
+//    	log.info("formulariNaiAltaForm.getLTrim2().size(): " + formulariNaiAltaForm.getLTrim2().size());
+//    	log.info("formulariNaiAltaForm.getLTrim3().size(): " + formulariNaiAltaForm.getLTrim3().size());
+//    	log.info("formulariNaiAltaForm.getLSO1().size(): " + formulariNaiAltaForm.getLSO1().size());
+//    	log.info("formulariNaiAltaForm.getLSO2().size(): " + formulariNaiAltaForm.getLSO2().size());
+//    	log.info("formulariNaiAltaForm.getLSO3().size(): " + formulariNaiAltaForm.getLSO3().size());
+  
+    	
+
     	
     	ModelAndView vista = new ModelAndView(FormulariNaiEnum.DESAR_PETICIO.getView(),"missatge", missatge);
 

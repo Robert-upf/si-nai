@@ -22,4 +22,7 @@ public class FormulariNaiAltaForm {
 	private List<String> lTelefonProfessor;
 	private List<String> lDespatxProfessor;
 	private List<String> lEmailProfessor;
+	private List<String> lProgramari;
+	private List<String> lTrim;
+	private List<String> lSO;
 }

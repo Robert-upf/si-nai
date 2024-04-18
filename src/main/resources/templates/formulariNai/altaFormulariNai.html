@@ -143,10 +143,10 @@
 							</div>
 							<div class="row programari" hidden>
 								<div class="col-5 nom-programari align-self-center"><input name="lProgramari" type="text" class="form-control"></div>
-								<div class="col-3 trimestres-programari align-self-center"><input name="lTrim1" type="checkbox" class="form-control"><input name="lTrim2" type="checkbox" class="form-control"><input name="lTrim3" type="checkbox" class="form-control"></div>
+								<div class="col-3 trimestres-programari align-self-center"><input name="lTrim1" type="checkbox" class="form-control" value="1"><input name="lTrim2" type="checkbox" class="form-control" value="2"><input name="lTrim3" type="checkbox" class="form-control" value="3"><input name="lTrim" type="text" hidden value="000"></div>
 								<div class="col-3 sos-programari align-self-center">
 									<th:block  th:each="SODisponible,index : ${SODisponibles}">
-										<span class="text-col-so" data-th-text="${SODisponible['value']}"></span><input th:name="${'so' + index.count}" data-th-value="${SODisponible['key']}" type="checkbox" class="form-control">
+										<span class="text-col-so" data-th-text="${SODisponible['value']}"></span><input th:name="${'lSO' + index.count}" data-th-value="${SODisponible['key']}" type="checkbox" class="form-control">
 									</th:block>									
 								</div>
 								<div class="col-1 eliminar-programari align-self-center"><button class="btn btn-primary eliminarProgramariBtn" data-th-text="#{formulari.eliminar.programari.button}"></button></div>
@@ -160,7 +160,7 @@
 	    			</div>
 	    			<br>
 					<div class="card">
-		                <h5 class="card-header" data-th-text="#{formulari.titol.altres}"></h5>
+		                <h5 class="card-header" data-th-text="#{formulari.titol.requeriments.espai}"></h5>
 		                <div class="card-body">
 
 		    			</div>

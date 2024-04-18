@@ -75,9 +75,6 @@ public class Peticio {
 	
 	@Column(name = "observacions_programari")
 	private String observacionsProgramari;
-		
-	@Column(name = "altres_requeriments")
-	private String altresRerqueriments;	
 	
 	@NonNull
 	@Column(name = "useralta")
