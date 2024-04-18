@@ -47,6 +47,9 @@ public class Professor {
 	@Column(name = "cognom2")
 	private String cognom2;
 	
+	@Column(name = "nomcomplet")
+	private String nomComplet;
+	
 	@Column(name = "telefon")
 	private String telefon;
 	

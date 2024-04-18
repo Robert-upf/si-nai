@@ -70,6 +70,12 @@ public class Peticio {
 	@Column(name = "mb_espai_servidor_est")
 	private Integer mbEspaiServidorEst;
 	
+	@Column(name = "observacions_espai_servidor")
+	private String observacionsEspaiServidor;
+	
+	@Column(name = "observacions_programari")
+	private String observacionsProgramari;
+		
 	@Column(name = "altres_requeriments")
 	private String altresRerqueriments;	
 	
