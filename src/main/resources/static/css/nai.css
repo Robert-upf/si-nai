@@ -340,6 +340,10 @@ input[type="radio"]:checked {
 /**** Formulari ****/
 /*-----------------*/
 
+body, .form-control{
+	font-size: .8rem;
+}
+
 #cercaAssig:hover{
 	cursor:pointer;
 }
@@ -371,9 +375,34 @@ button.btn.btn-success:focus {
 	}
 }
 
+
 .modal-title{
 	position:fixed;
-	
+}
+
+/* DatTable Assignatures en modal */
+
+
+#lProfessorsTable_wrapper{
+	font-size: smaller;
+}
+
+/* Amplada del modal de la llista de professors */
+@media (min-width: 576px){
+	#modalCercaProfessors .modal-dialog {
+	    max-width: 700px;
+	}
+}
+
+#lProfessorsTable td:hover{
+	cursor: pointer;
+}
+
+.div-loading{
+	width: 100%;
+}
+.div-loading img{
+	height: 80px;
 }
 
 
@@ -414,6 +443,10 @@ button.btn.btn-success:focus {
 .text-mes-petit{
 	font-size:smaller;
 }
+
+/* Cebrat en files de programari */
+.programari:nth-child(even) { background:whitesmoke }
+.programari:nth-child(odd) { background:white}
 
 /* Efecte per veure que s'ha afegit informació */ 
 .appear {

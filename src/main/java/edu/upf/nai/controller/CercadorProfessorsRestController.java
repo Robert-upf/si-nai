@@ -11,11 +11,14 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.reactive.function.client.WebClient;
+import org.springframework.web.servlet.ModelAndView;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
+import edu.upf.nai.enums.AssignaturaEnum;
+import edu.upf.nai.enums.CercaProfessorsEnum;
 import edu.upf.nai.model.utils.DadesProfessor;
 import edu.upf.nai.properties.ApiUrlsProperties;
 import lombok.extern.slf4j.Slf4j;
@@ -41,7 +44,7 @@ public class CercadorProfessorsRestController {
 	}
 	
 	@GetMapping("cercaProfessor")
-	public List<DadesProfessor> cercaProfessor(@RequestParam String nis, @RequestParam String nom, @RequestParam String cogNom1, @RequestParam String cogNom2) {
+	public ModelAndView cercaProfessor(@RequestParam String nis, @RequestParam String nom, @RequestParam String cogNom1, @RequestParam String cogNom2) {
 
 		List<DadesProfessor> llistaProfessors = new ArrayList<DadesProfessor>();
 
@@ -78,7 +81,12 @@ public class CercadorProfessorsRestController {
 	    	}
     	}
 
-    	return llistaProfessors;
+    	//return llistaProfessors;
+    	ModelAndView vista = new ModelAndView(CercaProfessorsEnum.CERCA_DIRECTORI.getView());
+    	vista.addObject("numResultats", llistaProfessors.size());
+    	vista.addObject("llistaProfessors", llistaProfessors);
+    	
+    	return vista;
     	
 	}
 	
@@ -90,14 +98,26 @@ public class CercadorProfessorsRestController {
 
 		String nomComplet = itemPpal.get("cognoms").getAsString() + ", " + itemPpal.get("nom").getAsString();
 		Integer nis = itemPpal.get("nis").getAsInt();
-		String eMail = itemPpal.get("correu").getAsString();
 		
-		//JsonElement itemDirectori = jsonResp.get("directori");
-		JsonObject itemDirectori = (JsonObject) itemPpal.getAsJsonArray("directori").get(0);
+		String eMail = "";
+		if (itemPpal.get("correu") != null) {
+			eMail = itemPpal.get("correu").getAsString();
+		}
 		
-		String telefon = itemDirectori.get("telefon").getAsString();
-		String despatx = itemDirectori.get("edifici").getAsString() + "." +	itemDirectori.get("despatx").getAsString().trim();
-		
+		String telefon = "";
+		String despatx = "";
+
+		if(itemPpal.getAsJsonArray("directori").size() != 0) {
+			for (Integer i=0 ; i<itemPpal.getAsJsonArray("directori").size() ; i++) {
+				JsonObject itemDirectori = (JsonObject) itemPpal.getAsJsonArray("directori").get(i);
+				if(itemDirectori.get("principal").getAsBoolean()) {
+					telefon = itemDirectori.get("telefon").getAsString();
+					despatx = itemDirectori.get("edifici").getAsString() + "." +	itemDirectori.get("despatx").getAsString().trim();
+					break;
+				}
+			}
+		}
+			
 		DadesProfessor dadesProfessor = new DadesProfessor();
 		dadesProfessor.setNomComplet(nomComplet);
 		dadesProfessor.setNis(nis);
@@ -137,7 +157,7 @@ public class CercadorProfessorsRestController {
 
 		if (objPersona.get("perfil").getAsString().equals("D")) {
 
-			String nomComplet = objPersona.get("cognom1").getAsString() + objPersona.get("cognom1").getAsString() + 
+			String nomComplet = objPersona.get("cognom1").getAsString() + " " + objPersona.get("cognom2").getAsString() + 
 								", " + objPersona.get("nom").getAsString(); 
 			Integer nis = objPersona.get("nis").getAsInt();
 		

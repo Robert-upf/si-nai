@@ -41,24 +41,6 @@ $("#cercaAssigBtn").on({
 	}
 });
 
-//--------------------------------------------
-
-$("#cercaProfeNisBtn").on({
-	click: function(event){
-		event.preventDefault();
-		var url = "cercadorProfessorsRest/cercaProfessor?nis=" + $("#professorSearchNis").val() + "&nom=" + $("#professorSearchNom").val() + "&cogNom1=" + $("#professorSearchCognom1").val() + "&cogNom2=" + $("#professorSearchCognom2").val();
-		$.get(url, function(data){
-			var numResultats = $(data).filter("#total-professors").val();
-			if (numResultats == 0){
-				// Mostrem missatge informariu
-			}else{
-				// omplim el modal amb el resultat en format DataTable
-			}
-		});
-	}
-});
-//--------------------------------------------
-
 
 // En fer clic en una assignatura del modal, s'omple automàticament la informació en el formulari i es tanca el modal
 $("body").on("click",".assignatura-seleccionable",
@@ -86,51 +68,176 @@ function omplirDadesAssignatura(selector){
 }
 
 
-// En fer clic en afegir un progrmari es crea una nova fila amb els camps de formulari necessaris
+//----AFEGIR NOU PROGRAMARI ----
 
 $("#afegirProgramariBtn").on({
 	click: function (event){
 		event.preventDefault();
-		var nouProgramari = $('');
+		// Si encara no hi ha cap, llavors mostrem la capçalera
+		if($("#programari .programari-head").attr("hidden") == "hidden"){
+			// Mostrem capçalera
+			$("#programari .programari-head").removeAttr("hidden");
+			// Mostrem una primera fila de programari
+			$("#programari .programari").removeAttr("hidden");
+			$("#programari .programari").addClass("appear");
+			// Amaguem missatge informatiu
+			$("#programari .info-llista-programari").attr("hidden","hidden");
+		}else{
+			// Si ja tenim algun, llavors afegim una nova fila de programari buida
+			// 1.- Fem una còpia de l'últim programari introduit
+			var nouProgramari = $('#programari .programari').last().clone();
+			// 2.- Buidem els camps de la còpia
+			buidarDadesProgramari(nouProgramari);
+			//$(nouProgramari).find(".nom-programari input").val("");
+			//$(nouProgramari).find(".trimestres-programari input").prop( "checked", false );
+			//$(nouProgramari).find(".sos-programari input").prop( "checked", false );
+			// 3.- Afegim la fila
+			$(nouProgramari).appendTo("#programari").addClass("appear");
+			
+		}
 	}
 });
 
+// En fer clic en el botó "Eliminar Programari traiem el programari corresponent"
+$("body").on("click", ".eliminarProgramariBtn",
+	function(event){
+		event.preventDefault();
+		// Abans d'eliminar mirem si només hi ha un programari
+		if($(".eliminarProgramariBtn").length == 1){
+			// Si hi ha un, amaguem els labels de les columnes
+			$("#programari .programari-head").attr("hidden","hidden");
+			
+			// Amaguem aquest únic programari
+			$("#programari .programari").attr("hidden","hidden");
+			
+			// Buidem les seves dades
+			buidarDadesProgramari($("#programari .programari"));
+			
+			// I mostrem missatge informatiu
+			$("#programari .info-llista-programari").removeAttr("hidden");
+		}else{
+			// Si tenim més d'un, eliminem el seleccionat
+			$(this).parent().parent().remove();	
+		}
+		
+});
+
+function buidarDadesProgramari(programari){
+	$(programari).find(".nom-programari input").val("");
+	$(programari).find(".trimestres-programari input").prop( "checked", false );
+	$(programari).find(".sos-programari input").prop( "checked", false );
+}
+
+//----AFEGIR NOU PROFESSOR ----
+
+// 1.- Obrim el modal
 // En fer clic en afegir un nou professor s'accedeix a la cerca i després s'afegeixen les dades en el formulari
 $("#afegirProfessorBtn").on({
 	click: function (event){
 		event.preventDefault();
 		// Obrim modal per fer cerca
 		$("#modalCercaProfessors").modal("toggle");
-		// Omplir dades
-		
-		var nom = "Cognom1 Cognom2, Nom";
-		var nis = Math.floor(Math.random() * (99999 - 10000 + 1) + 10000);
-		var telefon = "93 555 55 55";
-		var despatx = "80.001";
-		var email = "nom.cognom1@upf.edu";
-		var nouProfessor = $('<div class="row professor">'+
-								'<div class="col-3 nom-professor"><span></span><input name="lNomProfessor" type="text" class="form-control d-none" value=""></div>'+
-								'<div class="col-1 nis-professor"><span></span><input name="lNisProfessor" type="text" class="form-control d-none" value=""></div>'+
-								'<div class="col-2 telefon-professor"><input name="lTelefonProfessor" type="text" class="form-control"></div>'+
-								'<div class="col-2 despatx-professor"><input name="lDespatxProfessor" type="text" class="form-control"></div>'+
-								'<div class="col-3 email-professor"><input name="lEmailProfessor" type="text" class="form-control"></div>'+
-								'<div class="col-1 nis-professor"><button class="btn btn-primary eliminarProfessorBtn">Eliminar</button></div>'+
-							'</div>');
-
-		$(nouProfessor).find(".nom-professor span").text(nom);
-		$(nouProfessor).find(".nom-professor input").attr("value",nom)
-		$(nouProfessor).find(".nis-professor span").text(nis);
-		$(nouProfessor).find(".nis-professor input").attr("value",nis)
-		$(nouProfessor).find(".telefon-professor input").attr("value",telefon).val(telefon)
-		$(nouProfessor).find(".despatx-professor input").attr("value",despatx).val(despatx)
-		$(nouProfessor).find(".email-professor input").attr("value",email).val(email)
-		$(nouProfessor).appendTo("#professors").addClass("appear");
 	}
 });
 
-// En fer clic en el botó "Eliminar Professor treiem el professor corresponent"
+// 2.- Fem la cerca amb les dadse introduides
+$("#cercaProfeNisBtn").on({
+	click: function(event){
+		event.preventDefault();
+		// Posem animació de càrrega de dades
+		$("#modalCercaProfessors .modal-body .resultats-cerca").html('<div class="div-loading text-center"><img src="img/loading.gif"></div>');
+		var url = "cercadorProfessorsRest/cercaProfessor?nis=" + $("#professorSearchNis").val() + "&nom=" + $("#professorSearchNom").val() + "&cogNom1=" + $("#professorSearchCognom1").val() + "&cogNom2=" + $("#professorSearchCognom2").val();
+		$.get(url, function(data){
+			var numResultats = $(data).filter("#total-professors").text();
+			console.info(numResultats);
+			if (numResultats == 0){
+				// Mostrem missatge informariu
+				$(".info-cerca-professors").removeAttr("hidden");
+				// Traiem l'animació de càrrega de dades
+				$("#modalCercaProfessors .modal-body .resultats-cerca").html('');
+			}else{
+				// omplim el modal amb el resultat en format DataTable
+				$(".info-cerca-professors").attr("hidden","hidden");
+				$("#modalCercaProfessors .modal-body .resultats-cerca").html($(data).filter("#lProfessors").html());
+				$("#lProfessorsTable").DataTable();
+			}
+		});
+	}
+});
+
+// 3.- En fer clic en una de les files resultants en el model, cridem l'api del directori per recuperar totes les dades
+// Amb les dades s'omple una nova fila de professors
+$("body").on("click",".professor-seleccionable",
+	function(){
+		var nis = $(this).attr("data-nis");
+		url = "cercadorProfessorsRest/cercaDirectori?nis=" + nis;
+		$.get(url, function(data){
+			if(typeof data == "object"){
+				var dadesProfessor = $(data)[0];
+				
+				// Si no hi havia cap professor, llavors mostrem de nou la capçalera i traiem el missatge informaiu
+				// Abans d'eliminar mirem si només hi ha un professor
+				if($(".eliminarProfessorBtn").length == 0){
+					$("#professors .professor-head").removeAttr("hidden");
+					$(".info-llista-professors").attr("hidden","hidden");
+				}
+				
+				// Afegim les dades del professor
+				afegirProfessor(dadesProfessor);
+				
+				// Buidem els camps de cerca
+				$("#professorSearchNis").val("");
+				$("#professorSearchNom").val("");
+				$("#professorSearchCognom1").val("");
+				$("#professorSearchCognom2").val("");
+				
+				// Eliminem els resultats de cerca
+				$("#modalCercaProfessors .modal-body .resultats-cerca").html("");
+				
+				// Tanquem el modal
+				$("#modalCercaProfessors").modal("toggle");
+				}	
+		})
+});
+
+
+// 4.- Funció per afegir les dades
+function afegirProfessor(dadesProfessor){
+	var nom = dadesProfessor.nomComplet;
+	var nis = dadesProfessor.nis;
+	var telefon = dadesProfessor.telefon;
+	var despatx = dadesProfessor.despatx;
+	var email = dadesProfessor.email;
+	var nouProfessor = $('<div class="row professor">'+
+							'<div class="col-3 nom-professor align-self-center"><span></span><input name="lNomProfessor" type="text" class="form-control d-none" value=""></div>'+
+							'<div class="col-1 nis-professor align-self-center"><span></span><input name="lNisProfessor" type="text" class="form-control d-none" value=""></div>'+
+							'<div class="col-2 telefon-professor align-self-center"><input name="lTelefonProfessor" type="text" class="form-control"></div>'+
+							'<div class="col-2 despatx-professor align-self-center"><input name="lDespatxProfessor" type="text" class="form-control"></div>'+
+							'<div class="col-3 email-professor align-self-center"><input name="lEmailProfessor" type="text" class="form-control"></div>'+
+							'<div class="col-1 nis-professor align-self-center"><button class="btn btn-primary eliminarProfessorBtn">Eliminar</button></div>'+
+						'</div>');
+
+	$(nouProfessor).find(".nom-professor span").text(nom);
+	$(nouProfessor).find(".nom-professor input").attr("value",nom)
+	$(nouProfessor).find(".nis-professor span").text(nis);
+	$(nouProfessor).find(".nis-professor input").attr("value",nis)
+	$(nouProfessor).find(".telefon-professor input").attr("value",telefon).val(telefon)
+	$(nouProfessor).find(".despatx-professor input").attr("value",despatx).val(despatx)
+	$(nouProfessor).find(".email-professor input").attr("value",email).val(email)
+	$(nouProfessor).appendTo("#professors").addClass("appear");
+
+}
+
+// En fer clic en el botó "Eliminar Professor traiem el professor corresponent"
 $("body").on("click", ".eliminarProfessorBtn",
 	function(){
+		// Abans d'eliminar mirem si només hi ha un professor
+		if($(".eliminarProfessorBtn").length == 1){
+			// Si hi ha un, amaguem els labels de les columnes
+			$("#professors .professor-head").attr("hidden","hidden");
+			// I mostrem missatge informatiu
+			$(".info-llista-professors").removeAttr("hidden");
+		}
 		$(this).parent().parent().remove();
 });
 

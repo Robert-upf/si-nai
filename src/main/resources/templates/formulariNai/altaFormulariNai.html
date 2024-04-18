@@ -96,6 +96,7 @@
 		    		<div class="card">
 		                <h5 class="card-header" data-th-text="#{formulari.titol.professors}"></h5>
 		                <div id="professors" class="card-body">
+				  			<span class="info-form info-llista-professors" data-th-text="#{formulari.no.professors.afegits}" hidden></span>
 							<div class="row professor-head font-weight-bold">
 								<div class="col-3 nom-professor" data-th-text="#{formulari.label.nom.professor}"></div>
 								<div class="col-1 nis-professor" data-th-text="#{formulari.label.nis.professor}"></div>
@@ -104,16 +105,16 @@
 								<div class="col-3 email-professor" data-th-text="#{formulari.label.email.professor}"></div>
 							</div>
 							<div class="row professor">
-								<div class="col-3 nom-professor"><span data-th-text="${dadesProf.nomComplet}"></span><input name="lNomProfessor" type="text" class="form-control d-none" data-th-value="${dadesProf.nomComplet}"></div>
-								<div class="col-1 nis-professor"><span data-th-text="${dadesProf.nis}"></span><input name="lNisProfessor" type="text" class="form-control d-none" data-th-value="${dadesProf.nis}"></div>
-								<div class="col-2 telefon-professor"><input name="lTelefonProfessor" type="text" class="form-control" data-th-value="${dadesProf.telefon}"></div>
-								<div class="col-2 despatx-professor"><input name="lDespatxProfessor" type="text" class="form-control" data-th-value="${dadesProf.despatx}"></div>
-								<div class="col-3 email-professor"><input name="lEmailProfessor" type="text" class="form-control" data-th-value="${dadesProf.eMail}"></div>
-								<div class="col-1 nis-professor"><button class="btn btn-primary eliminarProfessorBtn" data-th-text="#{formulari.eliminar.professor.button}"></button></div>
+								<div class="col-3 nom-professor align-self-center"><span data-th-text="${dadesProf.nomComplet}"></span><input name="lNomProfessor" type="text" class="form-control d-none" data-th-value="${dadesProf.nomComplet}"></div>
+								<div class="col-1 nis-professor align-self-center"><span data-th-text="${dadesProf.nis}"></span><input name="lNisProfessor" type="text" class="form-control d-none" data-th-value="${dadesProf.nis}"></div>
+								<div class="col-2 telefon-professor align-self-center"><input name="lTelefonProfessor" type="text" class="form-control" data-th-value="${dadesProf.telefon}"></div>
+								<div class="col-2 despatx-professor align-self-center"><input name="lDespatxProfessor" type="text" class="form-control" data-th-value="${dadesProf.despatx}"></div>
+								<div class="col-3 email-professor align-self-center"><input name="lEmailProfessor" type="text" class="form-control" data-th-value="${dadesProf.eMail}"></div>
+								<div class="col-1 nis-professor align-self-center"><button class="btn btn-primary eliminarProfessorBtn" data-th-text="#{formulari.eliminar.professor.button}"></button></div>
 							</div>
 		    			</div>
 						<div class="row">
-							<div class="col-auto">
+							<div class="col-auto align-self-center">
 								<button id="afegirProfessorBtn" class="btn btn-success" data-th-text="#{formulari.label.afegir.professor.button}"></button>
 							</div>
 	            		</div>
@@ -122,40 +123,37 @@
 <!-- PROGRAMARI -->	    			
 	    			<div class="card">
 		                <h5 class="card-header" data-th-text="#{formulari.titol.programari}"></h5>
-		                <div class="card-body">
-							<div class="row professor-head font-weight-bold">
-								<div class="col-5 titol-programari">
+		                <div id="programari" class="card-body">
+							<span class="info-form info-llista-programari" data-th-text="#{formulari.no.programari.afegit}"></span>
+							<div class="row programari-head font-weight-bold" hidden>
+								<div class="col-5 titol-programari align-self-center">
 									<span data-th-text="#{formulari.label.nom.programari}"></span>
 								</div>
-								<div class="col-3 text-center">
+								<div class="col-3 text-center align-self-center">
 									<span data-th-text="#{formulari.label.trimestres.programari}"></span><br>
 									<span class="text-mes-petit" data-th-text="#{formulari.label.info.trimestres.programari}"></span><br>
 									<span class="text-col-trimestre" data-th-text="#{formulari.label.primer.trimestre.programari}"></span> 
 									<span class="text-col-trimestre" data-th-text="#{formulari.label.segon.trimestre.programari}"></span>
 									<span class="text-col-trimestre" data-th-text="#{formulari.label.tercer.trimestre.programari}"></span>
 								</div>
-								<div class="col-3 sos-programari text-center">
+								<div class="col-3 sos-programari text-center align-self-center">
 									<span data-th-text="#{formulari.label.sos.programari}"></span><br>
 									<span class="text-mes-petit" data-th-text="#{formulari.label.info.sos.programari}"></span><br>
-									<th:block  th:each="SODisponible : ${SODisponibles}">
-										<span class="text-col-so" data-th-text="${SODisponible['value']}"></span>
-									</th:block>
 								</div>
 							</div>
-							<div class="row">
-								<div class="col-5 nom-programari"><input name="lProgramari" type="text" class="form-control"></div>
-								<div class="col-3 trimestres-programari"><input name="lTrim1" type="checkbox" class="form-control"><input name="lTrim2" type="checkbox" class="form-control"><input name="lTrim3" type="checkbox" class="form-control"></div>
-								<div class="col-3 sos-programari">
+							<div class="row programari" hidden>
+								<div class="col-5 nom-programari align-self-center"><input name="lProgramari" type="text" class="form-control"></div>
+								<div class="col-3 trimestres-programari align-self-center"><input name="lTrim1" type="checkbox" class="form-control"><input name="lTrim2" type="checkbox" class="form-control"><input name="lTrim3" type="checkbox" class="form-control"></div>
+								<div class="col-3 sos-programari align-self-center">
 									<th:block  th:each="SODisponible,index : ${SODisponibles}">
-										<input th:name="${'so' + index.count}" data-th-value="${SODisponible['key']}" type="checkbox" class="form-control">
-									</th:block>
-<!--									<input name="lSO1" type="checkbox" class="form-control"><input name="lSO2" type="checkbox" class="form-control">-->
+										<span class="text-col-so" data-th-text="${SODisponible['value']}"></span><input th:name="${'so' + index.count}" data-th-value="${SODisponible['key']}" type="checkbox" class="form-control">
+									</th:block>									
 								</div>
-								<div class="col-1 eliminar-programari"><button class="btn btn-primary eliminarProgramariBtn" data-th-text="#{formulari.eliminar.programari.button}"></button></div>
+								<div class="col-1 eliminar-programari align-self-center"><button class="btn btn-primary eliminarProgramariBtn" data-th-text="#{formulari.eliminar.programari.button}"></button></div>
 							</div>
 		    			</div>
 		    			<div class="row">
-								<div class="col-auto">
+								<div class="col-auto align-self-center">
 									<button id="afegirProgramariBtn" class="btn btn-success" data-th-text="#{formulari.label.afegir.programari.button}"></button>
 								</div>
 	            		</div>
@@ -176,7 +174,7 @@
 	    			</div>
 					<br>
 					<div class="row g-3 align-items-center">
-					  <div class="col-auto">
+					  <div class="col-auto align-self-center align-self-center">
 						<button type="submit" class="btn btn-primary">Desar</button>
 					  </div>
 					</div>  
@@ -208,48 +206,50 @@
 			      </div>
 			      <div class="modal-body">
 					  <div class="row">
-						  <div class="col-auto info-form">
+						  <div class="col-auto info-form align-self-center">
 							  	<span data-th-text="#{formulari.info.modal.cerca.professor}"></span>
 						  </div>
-					  <div>
+					  </div>
 					  <div class="row">
-						  <div class="col-4">
+						  <div class="col-4 align-self-center">
 						    <label for="professorSearchNis" class="col-form-label" data-th-text="#{formulari.label.nis.professor}"></label>
 						  </div>
-						  <div class="col-8">
+						  <div class="col-8 align-self-center">
 						    <input id="professorSearchNis" type="text" class="form-control" tabindex="1">
 						  </div>
 					  </div>
 					  <div class="row">
-						  <div class="col-4">
+						  <div class="col-4 align-self-center">
 						    <label for="professorSearchNom" class="col-form-label" data-th-text="#{formulari.label.cerca.professor.nom}"></label>
 						  </div>
-						  <div class="col-8">
+						  <div class="col-8 align-self-center">
 						    <input id="professorSearchNom" type="text" class="form-control" tabindex="1">
 						  </div>
 					  </div>
 					  <div class="row">
-						  <div class="col-4">
+						  <div class="col-4 align-self-center">
 						    <label for="professorSearchCognom1" class="col-form-label" data-th-text="#{formulari.label.cerca.professor.cognom1}"></label>
 						  </div>
-						  <div class="col-8">
+						  <div class="col-8 align-self-center">
 						    <input id="professorSearchCognom1" type="text" class="form-control" tabindex="1">
 						  </div>
 					  </div>
 					  <div class="row">
-						  <div class="col-4">
+						  <div class="col-4 align-self-center">
 						    <label for="professorSearchCognom2" class="col-form-label" data-th-text="#{formulari.label.cerca.professor.cognom2}"></label>
 						  </div>
-						  <div class="col-8">
+						  <div class="col-8 align-self-center">
 						    <input id="professorSearchCognom2" type="text" class="form-control" tabindex="1">
 						  </div>
 					  </div>
 					  <div class="row center">						  
-						  <div class="col-auto">
-						    <span class="info-form info-cerca-professors" data-th-text="#{formulari.no.professors.trobats}" hidden></span>
+						  <div class="col-auto align-self-center">
 						  	<button id="cercaProfeNisBtn" class="btn btn-success" tabindex="2" data-th-text="#{formulari.cerca.professor.button}"></button>
+						  	<br>
+						  	<span class="info-form info-cerca-professors" data-th-text="#{formulari.no.professors.trobats}" hidden></span>
 						  </div>
 					  </div>
+					  <div class="row resultats-cerca"></div>
 			      </div>
 			    </div>
 			  </div>

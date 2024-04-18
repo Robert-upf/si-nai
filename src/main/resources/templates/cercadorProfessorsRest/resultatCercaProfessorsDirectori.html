@@ -3,30 +3,24 @@
 <html lang="ca" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
 	<headh></headh>
 	<body>
-		<span id="total-assignatures" data-th-text="${numAssignatures}"></span>
-		<!--<p id="lAssignatures" class="d-none" data-th-text="${lAssignatures}"></p>-->
-		<div id="lAssignatures">
-			<table id="lAssignaturesTable" class="display" style="width:100%">
+		<span id="total-professors" data-th-text="${numResultats}"></span>
+		<span class="info-form info-cerca-professors" data-th-text="#{formulari.no.professors.trobats}" hidden></span>
+		<!--<p id="lAssignatures" class="d-none" data-th-text="${llistaProfessors}"></p>-->
+		<div id="lProfessors">
+			<table id="lProfessorsTable" class="display" style="width:100%">
 				<thead>
 					<tr>
-						<th data-th-text="#{formulari.label.assig}"></th>
-						<th data-th-text="#{formulari.label.codi}"></th>
-						<th data-th-text="#{formulari.label.centre}"></th>
-						<th data-th-text="#{formulari.label.estudi}"></th>
+						<th data-th-text="#{formulari.resultats.cerca.professors.cognoms.nom}"></th>
+						<th data-th-text="#{formulari.label.nis.professor}"></th>
 					</tr>
 				</thead>
 				<tbody>
-				<th:block th:each="assignatura,index : ${lAssignatures}">
-				<tr th:id="${'assig-' + index.count}" class="assignatura-seleccionable">
-					<td class="cod-assignatura" data-th-text="${assignatura.codAssignatura}"></td>
-					<td class="desc-assignatura" data-th-text="${assignatura.descAssignatura}"></td>
+				<th:block th:each="professor,index : ${llistaProfessors}">
+				<tr th:id="${'professor-' + index.count}" class="professor-seleccionable" th:data-nis="${professor.nis}">
+					<td  data-th-text="${professor.nomComplet}"></td>
 					<td>
-						<span class="centre-assignatura" data-th-text="${assignatura.descCentre}">
-						</span><span class="cod-centre" hidden data-th-text="${assignatura.codCentre}"></span>
-					</td>
-					<td>
-						<span class="estudi-assignatura" data-th-text="${assignatura.descEstudi}"></span>
-						<span class="cod-estudi" hidden data-th-text="${assignatura.codEstudi}"></span>
+						<span data-th-text="${professor.nis}">
+						</span><span class="nis-professor"  hidden data-th-text="${professor.nis}"></span>
 					</td>
 				</tr>
 				</th:block>
