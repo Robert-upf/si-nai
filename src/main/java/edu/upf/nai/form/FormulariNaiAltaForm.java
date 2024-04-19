@@ -25,4 +25,13 @@ public class FormulariNaiAltaForm {
 	private List<String> lProgramari;
 	private List<String> lTrim;
 	private List<String> lSO;
+	private String observacionsProgr;
+	private String espaiServidorProfSN;
+	private String espaiServidorEstSN;
+	private Integer mBEespaiServidorProf;
+	private Integer mBEespaiServidorEst;
+	private String trimEspaiDisc1SN;
+	private String trimEspaiDisc2SN;
+	private String trimEspaiDisc3SN;
+	private String observacionsEspai;
 }

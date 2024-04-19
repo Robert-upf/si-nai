@@ -109,7 +109,7 @@
 								<div class="col-1 nis-professor align-self-center"><span data-th-text="${dadesProf.nis}"></span><input name="lNisProfessor" type="text" class="form-control d-none" data-th-value="${dadesProf.nis}"></div>
 								<div class="col-2 telefon-professor align-self-center"><input name="lTelefonProfessor" type="text" class="form-control" data-th-value="${dadesProf.telefon}"></div>
 								<div class="col-2 despatx-professor align-self-center"><input name="lDespatxProfessor" type="text" class="form-control" data-th-value="${dadesProf.despatx}"></div>
-								<div class="col-3 email-professor align-self-center"><input name="lEmailProfessor" type="text" class="form-control" data-th-value="${dadesProf.eMail}"></div>
+								<div class="col-3 email-professor align-self-center"><input name="lEmailProfessor" type="email" class="form-control" data-th-value="${dadesProf.eMail}"></div>
 								<div class="col-1 nis-professor align-self-center"><button class="btn btn-primary eliminarProfessorBtn" data-th-text="#{formulari.eliminar.professor.button}"></button></div>
 							</div>
 		    			</div>
@@ -141,35 +141,96 @@
 									<span class="text-mes-petit" data-th-text="#{formulari.label.info.sos.programari}"></span><br>
 								</div>
 							</div>
-							<div class="row programari" hidden>
+							<div class="row programari programari-zebrat" hidden>
 								<div class="col-5 nom-programari align-self-center"><input name="lProgramari" type="text" class="form-control"></div>
-								<div class="col-3 trimestres-programari align-self-center"><input name="lTrim1" type="checkbox" class="form-control" value="1"><input name="lTrim2" type="checkbox" class="form-control" value="2"><input name="lTrim3" type="checkbox" class="form-control" value="3"><input name="lTrim" type="text" hidden value="000"></div>
+								<div class="col-3 trimestres-programari align-self-center">
+									<input name="lTrim1" type="checkbox" class="form-control" value="1">
+									<input name="lTrim2" type="checkbox" class="form-control" value="2">
+									<input name="lTrim3" type="checkbox" class="form-control" value="3">
+									<input name="lTrim" type="text" hidden value="000">
+								</div>
 								<div class="col-3 sos-programari align-self-center">
 									<th:block  th:each="SODisponible,index : ${SODisponibles}">
-										<span class="text-col-so" data-th-text="${SODisponible['value']}"></span><input th:name="${'lSO' + index.count}" data-th-value="${SODisponible['key']}" type="checkbox" class="form-control">
-									</th:block>									
+										<span class="text-col-so" data-th-text="${SODisponible['value']}"></span>
+										<input name="lSO" data-th-value="${SODisponible['key']}" type="checkbox" class="form-control">
+									</th:block>
+									<input name="lSOs" type="text" hidden value="">									
 								</div>
 								<div class="col-1 eliminar-programari align-self-center"><button class="btn btn-primary eliminarProgramariBtn" data-th-text="#{formulari.eliminar.programari.button}"></button></div>
 							</div>
+			         		<div class="row programari-zebrat observacions-progr" hidden>
+								<div class="col-2 align-self-center">
+									<label class="col-form-label font-weight-bold" data-th-text="#{formulari.label.observacions} + ': '"></label>
+		            			</div>
+								<div class="col-10 align-self-center">
+									<textarea id="observacionsProgr" name="observacionsProgr"></textarea>
+								</div>
+		            		</div>
 		    			</div>
 		    			<div class="row">
 								<div class="col-auto align-self-center">
 									<button id="afegirProgramariBtn" class="btn btn-success" data-th-text="#{formulari.label.afegir.programari.button}"></button>
 								</div>
 	            		</div>
+	   
 	    			</div>
 	    			<br>
 					<div class="card">
 		                <h5 class="card-header" data-th-text="#{formulari.titol.requeriments.espai}"></h5>
 		                <div class="card-body">
-
-		    			</div>
-	    			</div>
-					<br>
-					<div class="card">
-		                <h5 class="card-header" data-th-text="#{formulari.titol.altres2}"></h5>
-		                <div class="card-body">
-
+							<div class="row espai-head font-weight-bold">
+								<div class="col-2 text-center align-self-center">
+								</div>
+								<div class="col-1 text-center align-self-center">
+									<span class="" data-th-text="#{formulari.label.si}"></span>
+								</div>
+								<div class="col-1 text-center align-self-center">
+									<span class="" data-th-text="#{formulari.label.no}"></span>
+								</div>
+								<div class="col-2 text-center align-self-center">
+									<span data-th-text="#{formulari.label.quantitat.espai}"></span>
+								</div>
+								<div class="col-3 text-center align-self-center">
+									<span data-th-text="#{formulari.label.trimestres.programari}"></span><br>
+									<span class="text-mes-petit" data-th-text="#{formulari.label.info.trimestres.programari}"></span><br>
+									<span class="text-col-trimestre" data-th-text="#{formulari.label.primer.trimestre.programari}"></span> 
+									<span class="text-col-trimestre" data-th-text="#{formulari.label.segon.trimestre.programari}"></span>
+									<span class="text-col-trimestre" data-th-text="#{formulari.label.tercer.trimestre.programari}"></span>
+								</div>
+							</div>
+							<div class="row espai font-weight-bold">
+								<div class="col-2 align-self-center">
+									<label class="col-form-label font-weight-bold" data-th-text="#{formulari.label.espai.professor} + ': '"></label><br>
+									<label class="col-form-label font-weight-bold" data-th-text="#{formulari.label.espai.estudiants} + ': '"></label>
+								</div>
+								<div class="col-1 align-self-center text-center">
+									<input type="radio" id="espaiProfessorS" name="espaiServidorProfSN" value="s">
+									<br>
+									<input type="radio" id="espaiEstudiantsS" name="espaiServidorEstSN" value="s">
+								</div>
+								<div class="col-1 align-self-center text-center">
+									<input type="radio" id="espaiProfessorN" name="espaiServidorProfSN" value="n" checked>
+									<br>
+									<input type="radio" id="espaiEstudiantsN" name="espaiServidorEstSN" value="n" checked>
+								</div>
+								<div class="col-2 align-self-center">
+									<input type="number" name="mBEespaiServidorProf" class="form-control espai-disc" value="0" readonly>
+									<input type="number" name="mBEespaiServidorEst" class="form-control espai-disc" value="0" readonly>
+								</div>
+								<div class="col-3 align-self-center trimestres-espai">
+									<input name="trimEspaiDisc1SN" type="checkbox" class="form-control" value="s" disabled>
+									<input name="trimEspaiDisc2SN" type="checkbox" class="form-control" value="s" disabled>
+									<input name="trimEspaiDisc3SN" type="checkbox" class="form-control" value="s" disabled>
+								</div>
+							</div>
+							<div class="row observacions-espai">
+								<div class="col-2 align-self-center">
+									<label class="col-form-label font-weight-bold" data-th-text="#{formulari.label.observacions} + ': '"></label>
+		            			</div>
+								<div class="col-10 align-self-center">
+									<textarea id="observacionsEspai" name="observacionsEspai"></textarea>
+								</div>
+		            		</div>
 		    			</div>
 	    			</div>
 					<br>

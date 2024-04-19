@@ -418,9 +418,9 @@ button.btn.btn-success:focus {
 }
 
 /* Checkbox per triar trimestre en formulari */
-.trimestres-programari input{
+.trimestres-programari input, .trimestres-espai input{
 	display: inline;
-	width: 33%;
+	width: 32%;
 }
 
 /* Checkbox per triar sistema operatiu en formulari */
@@ -444,9 +444,33 @@ button.btn.btn-success:focus {
 	font-size:smaller;
 }
 
+input.espai-disc{
+	text-align: right;	
+} 
+/* ------ Trure les fletxes dels inputs tipus text ------- */
+/* Chrome, Safari, Edge, Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type=number] {
+  -moz-appearance: textfield;
+}
+/* --------------------------------------------------------*/
+
+
+textarea#observacionsProgr, textarea#observacionsEspai{
+	width: 100%;
+	height: 85px;
+	border-color: rgb(206,212,218);
+}
+
 /* Cebrat en files de programari */
-.programari:nth-child(even) { background:whitesmoke }
-.programari:nth-child(odd) { background:white}
+.programari-zebrat:nth-child(even) { background:whitesmoke }
+.programari-zebrat:nth-child(odd) { background:white}
 
 /* Efecte per veure que s'ha afegit informació */ 
 .appear {

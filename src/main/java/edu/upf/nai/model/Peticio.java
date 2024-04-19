@@ -59,16 +59,25 @@ public class Peticio {
 	private String descAssignatura;
 	
 	@Column(name = "espai_servidor_prof_sn")
-	private String espaiServidorProfSn;
+	private String espaiServidorProfSN;
 	
 	@Column(name = "mb_espai_servidor_prof")
-	private Integer mbEspaiServidorProf;
+	private Integer mBEspaiServidorProf;
 	
 	@Column(name = "espai_servidor_est_sn")
-	private String espaiServidorEstSn;
+	private String espaiServidorEstSN;
 	
 	@Column(name = "mb_espai_servidor_est")
-	private Integer mbEspaiServidorEst;
+	private Integer mBEspaiServidorEst;
+
+	@Column(name = "espai_servidor_trimestre1_sn")
+	private String espaiServidorTrimestre1SN;
+	
+	@Column(name = "espai_servidor_trimestre2_sn")
+	private String espaiServidorTrimestre2SN;
+	
+	@Column(name = "espai_servidor_trimestre3_sn")
+	private String espaiServidorTrimestre3SN;
 	
 	@Column(name = "observacions_espai_servidor")
 	private String observacionsEspaiServidor;

@@ -191,9 +191,15 @@ $("#afegirProgramariBtn").on({
 		if($("#programari .programari-head").attr("hidden") == "hidden"){
 			// Mostrem capçalera
 			$("#programari .programari-head").removeAttr("hidden");
+			
 			// Mostrem una primera fila de programari
 			$("#programari .programari").removeAttr("hidden");
 			$("#programari .programari").addClass("appear");
+			
+			// Mostyrem les observacions del programari
+			$("#programari .observacions-progr").removeAttr("hidden");
+			$("#programari .observacions-progr").addClass("appear");
+			
 			// Amaguem missatge informatiu
 			$("#programari .info-llista-programari").attr("hidden","hidden");
 		}else{
@@ -202,11 +208,8 @@ $("#afegirProgramariBtn").on({
 			var nouProgramari = $('#programari .programari').last().clone();
 			// 2.- Buidem els camps de la còpia
 			buidarDadesProgramari(nouProgramari);
-			//$(nouProgramari).find(".nom-programari input").val("");
-			//$(nouProgramari).find(".trimestres-programari input").prop( "checked", false );
-			//$(nouProgramari).find(".sos-programari input").prop( "checked", false );
 			// 3.- Afegim la fila
-			$(nouProgramari).appendTo("#programari").addClass("appear");
+			$(nouProgramari).insertAfter($('#programari .programari').last()).addClass("appear");
 			
 		}
 	}
@@ -224,8 +227,13 @@ $("body").on("click", ".eliminarProgramariBtn",
 			// Amaguem aquest únic programari
 			$("#programari .programari").attr("hidden","hidden");
 			
+			// Amaguem les observacions
+			$("#programari .observacions-progr").attr("hidden","hidden");
+						
 			// Buidem les seves dades
 			buidarDadesProgramari($("#programari .programari"));
+			$("#observacionsProgr").val("");
+			
 			
 			// I mostrem missatge informatiu
 			$("#programari .info-llista-programari").removeAttr("hidden");
@@ -236,7 +244,7 @@ $("body").on("click", ".eliminarProgramariBtn",
 		
 });
 
-// Quan modifiqeum el trimrestre d'una assignatura modifiqeum l'input ocult que té la informació
+// Quan modifiqeum el trimrestre d'un programari modifiqeum l'input ocult que té la informació
 $("body").on("change", ".trimestres-programari input",
 	function(){
 		var valorTrimestres = $(this).parent().find("input[name=lTrim]");				
@@ -261,7 +269,23 @@ $("body").on("change", ".trimestres-programari input",
 		$(valorTrimestres).attr("value",nouValor);
 		console.info("$(valorTrimestres).val(): " + $(valorTrimestres).attr("value"));
 });
-	
+
+// Quan modifiqeum el sistema operatiu d'un programari modifiqeum l'input ocult que té la informació
+$("body").on("change", ".sos-programari input",
+	function(){
+		var valorSOs = $(this).parent().find("input[name=lSOs]");				
+		$(valorSOs).attr("value","");
+		var nouValor = "";
+		 
+		$(this).parent().find("input[name=lSO]").each(function(){
+			if($(this).is(":checked")){
+				nouValor += $(this).attr("value") + "-"
+			}
+		}); 
+		
+		$(valorSOs).attr("value",nouValor);
+		console.info("$(valorSOs).val(): " + $(valorSOs).attr("value"));
+});
 	
 
 
@@ -275,6 +299,38 @@ function buidarDadesProgramari(programari){
 
 //------------------------------------------------------
 
+
+// ------- ESPAI DE DISC --------
+
+// Si fem clic en SÍ volem espai de disc llavors activem el camp d'espai i de trimestre
+$("#espaiProfessorS").on("click", function(){
+	$("input[name=mBEespaiServidorProf]").attr("readonly",false);
+	$(".trimestres-espai input").attr("disabled",false);
+});
+$("#espaiEstudiantsS").on("click", function(){
+	$("input[name=mBEespaiServidorEst]").attr("readonly",false);
+	$(".trimestres-espai input").attr("disabled",false);
+});
+
+// Si fem clic en NO volem espai de disc llavors desactivem el camp d'espai
+// corresponent i el de trimestre sempre i quan no tinguem SÍ en l'altre radio
+$("#espaiProfessorN").on("click", function(){
+	$("input[name=mBEespaiServidorProf]").attr("readonly",true);
+	$("input[name=mBEespaiServidorProf]").val(0);
+	
+	if(!$("#espaiEstudiantsS").is(":checked")){
+		$(".trimestres-espai input").attr("disabled",true).prop("checked",false);
+	}
+});
+$("#espaiEstudiantsN").on("click", function(){
+	$("input[name=mBEespaiServidorEst]").attr("readonly",true);
+	$("input[name=mBEespaiServidorEst]").val(0);
+	
+	if(!$("#espaiProfessorS").is(":checked")){
+		$(".trimestres-espai input").attr("disabled",true).prop("checked",false);
+	};
+});
+// ----------------------
 
 $(document).ready(function(){
 	// Carregar les dades del directori de l'usuari logat

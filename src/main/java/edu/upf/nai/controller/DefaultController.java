@@ -106,7 +106,7 @@ public class DefaultController {
        	Professor oProfessor = professorService.cercarProfessorPerCodProfessor(1);
     	log.info("*********************** PROVA PROFESSOR *************************");
         if(oProfessor != null) {
-            log.info("Professor amb cod_professor 1 = " + oProfessor.getNom() + " " + oProfessor.getCognom1() + " " + oProfessor.getCognom2());
+            log.info("Professor amb cod_professor 1 = " + oProfessor.getNomComplet());
         };
         log.info("*******************************************************");
 
