@@ -17,29 +17,36 @@ $("#assignaturaSearch").on({
 $("#cercaAssigBtn").on({
 	click: function(event){
 		event.preventDefault();
-		var url = "assignatura/cerca?criteriCerca=" + $("#assignaturaSearch").val();
-		$.get(url, function(data){
-			var numResultats = $(data).filter("#total-assignatures").text();
-			if (numResultats == "1"){
-				// Omplim la ionformació per pantalla
-				omplirDadesAssignatura(data);
-				$(".info-cerca-assig").attr("hidden","hidden");
-				// Buidem el camp de cerca
-				$("#assignaturaSearch").val("");
-			}else if(numResultats == 0){
-				$(".info-cerca-assig").removeAttr("hidden");	
-			}else{
-				$("#modalCercaAssig .modal-body").html($(data).filter("#lAssignatures").html());
-				$("#lAssignaturesTable").DataTable();
-				$(".info-cerca-assig").attr("hidden","hidden");
-				$("#modalCercaAssig").modal("toggle");
-				// Buidem el camp de cerca
-				$("#assignaturaSearch").val("");
-			}
-			
-		});
+		var criteriCerca = $("#assignaturaSearch").val();
+		if (criteriCerca.length > 2){
+			$(".info-criteri-cerca-assig-curt").attr("hidden","hidden");
+			var url = "assignatura/cerca?criteriCerca=" + criteriCerca; 
+			$.get(url, function(data){
+				var numResultats = $(data).filter("#total-assignatures").text();
+				if (numResultats == "1"){
+					// Omplim la ionformació per pantalla
+					omplirDadesAssignatura(data);
+					$(".info-cerca-assig").attr("hidden","hidden");
+					// Buidem el camp de cerca
+					$("#assignaturaSearch").val("");
+				}else if(numResultats == 0){
+					$(".info-cerca-assig").removeAttr("hidden");	
+				}else{
+					$("#modalCercaAssig .modal-body").html($(data).filter("#lAssignatures").html());
+					$("#lAssignaturesTable").DataTable();
+					$(".info-cerca-assig").attr("hidden","hidden");
+					$("#modalCercaAssig").modal("toggle");
+					// Buidem el camp de cerca
+					$("#assignaturaSearch").val("");
+				}
+				
+			});
+		}else{
+			$(".info-criteri-cerca-assig-curt").removeAttr("hidden");
+		}
 	}
 });
+
 
 
 // En fer clic en una assignatura del modal, s'omple automàticament la informació en el formulari i es tanca el modal
@@ -50,6 +57,88 @@ $("body").on("click",".assignatura-seleccionable",
 		omplirDadesAssignatura(selector);
 		$("#modalCercaAssig").modal("toggle");
 });
+
+
+/* --- SUBMIT DEL FORMULARI ---*/
+// Fem validació dels camps
+$("#formFormulariAlta").on("submit",function(event){
+	event.preventDefault();
+	var errors = false
+	
+	// Traiem tots els missatges d'error que s'estan mostran i validem de nou
+	$(this).find(".info-form-error").attr("hidden","hidden");
+	$(this).find(".input-error").removeClass("input-error");
+	$(this).find(".card-error").removeClass("card-error");
+	
+	// Validem assignatura seleccionada
+	if($("#codAssignatura").val() == ""){
+		$(".info-assig-requerit").removeAttr("hidden");
+		$("#assignaturaSearch").addClass("input-error");
+		$("#cardAssignatura .card-body").addClass("card-error");
+		
+		errors = true;
+	}
+	
+	// Validem edifici
+	if($("#edificiAssig").val() == 0){
+		$(".info-edifici-requerit").removeAttr("hidden");
+		$("#edificiAssig").addClass("input-error");
+		$("#cardAssignatura .card-body").addClass("card-error");
+		
+		errors = true;
+	}
+	
+	// Validem edifici
+	if($(".professor").length == 0){
+		$(".info-llista-professors").removeAttr("hidden");
+		$("#cardProfessors .card-body").addClass("card-error");
+		errors = true;
+	}
+	
+	// Validem programari
+	$(".programari").each(function(){
+		if($(this).find(".nom-programari input").val() != ""){
+			if($(this).find("input[name=lTrim]").val() == "nnn"){
+				$(".info-programari-demanat").removeAttr("hidden");
+				$("#cardProgramari .card-body").addClass("card-error");
+				errors = true;
+			}
+			if($(this).find("input[name=lSOs]").val() == ""){
+				$(".info-programari-demanat").removeAttr("hidden");
+				$("#cardProgramari .card-body").addClass("card-error");
+				errors = true;
+			}
+		}
+	});
+		
+	// Validació d'espai
+	if($("#espaiProfessorS").is(":checked") || $("#espaiEstudiantsS").is(":checked")){
+		if(!$("input[name=trimEspaiDisc1SN]").is(":checked") &&
+		   !$("input[name=trimEspaiDisc2SN]").is(":checked") &&
+		   !$("input[name=trimEspaiDisc3SN]").is(":checked")){
+			   
+			$(".info-espi-demanat").removeAttr("hidden");
+			$("#cardEspai .card-body").addClass("card-error");
+			errors = true;
+		}
+	}	
+	
+	if(!errors){
+		$("#formFormulariAlta")[0].submit();
+	}else{
+		// scroll up i missatge informatiu
+		$(window).scrollTop(0);
+	}
+});
+
+// Traiem la class appear-error quan fem clic en una card
+// d'aquesta forma si li hem de tornar a assignar farà l'edefte.
+$("#formFormulariAlta .card").on("click", function(){
+	$(this).find(".appear-error").removeClass("appear-error");
+});
+
+/* --------------------------- */
+
 
 function omplirDadesAssignatura(selector){
 	// Omplim dades que es veuen per pantalla
@@ -251,19 +340,19 @@ $("body").on("change", ".trimestres-programari input",
 		$(valorTrimestres).attr("value","");
 		var nouValor = ""; 
 		if($(this).parent().find("input[name=lTrim1]").is(":checked")){
-			nouValor += "1";
+			nouValor += "s";
 		}else{
-			nouValor += "0";
+			nouValor += "n";
 		}
 		if($(this).parent().find("input[name=lTrim2]").is(":checked")){
-			nouValor += "1";
+			nouValor += "s";
 		}else{
-			nouValor += "0";
+			nouValor += "n";
 		}
 		if($(this).parent().find("input[name=lTrim3]").is(":checked")){
-			nouValor += "1";
+			nouValor += "s";
 		}else{
-			nouValor += "0";
+			nouValor += "n";
 		}
 		
 		$(valorTrimestres).attr("value",nouValor);
@@ -292,7 +381,9 @@ $("body").on("change", ".sos-programari input",
 function buidarDadesProgramari(programari){
 	$(programari).find(".nom-programari input").val("");
 	$(programari).find(".trimestres-programari input").prop( "checked", false );
+	$(programari).find("input[name=lTrim]").attr("value","nnn");
 	$(programari).find(".sos-programari input").prop( "checked", false );
+	$(programari).find("input[name=lSOs]").attr("value","");
 }
 
 

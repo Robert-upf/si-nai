@@ -25,6 +25,8 @@ import edu.upf.nai.model.Curs;
 import edu.upf.nai.model.Edifici;
 import edu.upf.nai.model.Peticio;
 import edu.upf.nai.model.Professor;
+import edu.upf.nai.model.Programari;
+import edu.upf.nai.model.ProgramariSistemaOperatiu;
 import edu.upf.nai.model.SistemaOperatiuCurs;
 import edu.upf.nai.model.utils.DadesProfessor;
 import edu.upf.nai.security.UserDetailsImpl;
@@ -103,49 +105,17 @@ public class FormulariNaiController {
     	// Amb les dades rebudes hem de crear diferents entitats
     	// 1.- Petició
     	// 2.- Programari(s) + Professor(s) S'ha de crear abans la petició per  aobtenir el codi de la mateixa
+    	// 3.- ProgramarisistemaOperatiu(s) Fa falta haver creat primer el programari
     
     	
     	// Crreem la petició
-    	Peticio peticio = new Peticio();
-    	peticio.setCodCurs(formulariNaiAltaForm.getCodCurs());
-    	peticio.setCodEdifici(formulariNaiAltaForm.getCodEdificiAssig());
-    	peticio.setCodCentre(formulariNaiAltaForm.getCodCentre());
-    	peticio.setDescCentre(formulariNaiAltaForm.getDescCentre());
-    	peticio.setCodEstudi(formulariNaiAltaForm.getCodEstudi());
-    	peticio.setDescEstudi(formulariNaiAltaForm.getDescEstudi());
-    	peticio.setCodAssignatura(formulariNaiAltaForm.getCodAssignatura());
-    	peticio.setDescAssignatura(formulariNaiAltaForm.getDescAssignatura());
-    	peticio.setObservacionsProgramari(formulariNaiAltaForm.getObservacionsProgr());    	
-    	peticio.setEspaiServidorProfSN(formulariNaiAltaForm.getEspaiServidorProfSN());
-    	peticio.setMBEspaiServidorProf(formulariNaiAltaForm.getMBEespaiServidorProf());
-    	peticio.setEspaiServidorEstSN(formulariNaiAltaForm.getEspaiServidorEstSN());
-    	peticio.setMBEspaiServidorEst(formulariNaiAltaForm.getMBEespaiServidorEst());
-    	peticio.setEspaiServidorTrimestre1SN(formulariNaiAltaForm.getTrimEspaiDisc1SN());
-    	peticio.setEspaiServidorTrimestre2SN(formulariNaiAltaForm.getTrimEspaiDisc2SN());
-    	peticio.setEspaiServidorTrimestre3SN(formulariNaiAltaForm.getTrimEspaiDisc3SN());
-    	peticio.setObservacionsEspaiServidor(formulariNaiAltaForm.getObservacionsEspai());
+    	Integer cod_peticio = crearPeticio(formulariNaiAltaForm);
 
-    	
-    	Gson gsonObj = new Gson();
-    	log.info("PETICIÓ:");
-    	log.info(gsonObj.toJson(peticio));
-    	
-    	// Un cop creada la petició ja podem fer servir el seu cod per crear els
-    	// professors i els programaris
-    	Integer cod_peticio = peticio.getCodPeticio();
-    	cod_peticio = 1;
-    	
     	// Creem els professors
-    	for(Integer i=0 ; i<formulariNaiAltaForm.getLNomProfessor().size() ; i++) {
-    		Professor professor = new Professor();
-    		professor.setCodPeticio(cod_peticio);
-    		professor.setNis(Integer.getInteger(formulariNaiAltaForm.getLNisProfessor().get(i)));
-    		professor.setNomComplet(formulariNaiAltaForm.getLNomProfessor().get(i));
-    		professor.setTelefon(formulariNaiAltaForm.getLTelefonProfessor().get(i));
-    		professor.setDespatx(formulariNaiAltaForm.getLDespatxProfessor().get(i));
-    		professor.setCorreu(formulariNaiAltaForm.getLEmailProfessor().get(i));
-    		log.info(gsonObj.toJson(professor));
-    	}
+    	crearProfessor(formulariNaiAltaForm, cod_peticio);
+    	
+    	// Creem els programaris
+    	crearProgramaris(formulariNaiAltaForm, cod_peticio);
     	
     	
     	
@@ -158,43 +128,7 @@ public class FormulariNaiController {
     	missatge += "CodEstudi: " + formulariNaiAltaForm.getCodEstudi() + " ----- ";
     	missatge += "DescEstudi: " + formulariNaiAltaForm.getDescEstudi() + " ----- ";
     	missatge += "CodEdificiAssig: " + formulariNaiAltaForm.getCodEdificiAssig() + " ----- ";
-/*
-    	log.info("formulariNaiAltaForm.getLNomProfessor().size(): " + formulariNaiAltaForm.getLNomProfessor().size());
-    	log.info("PROF 1: " + formulariNaiAltaForm.getLNomProfessor().get(0));
-    	log.info("PROF 2: " + formulariNaiAltaForm.getLNomProfessor().get(1));
-    	log.info("formulariNaiAltaForm.getLNisProfessor().size(): " + formulariNaiAltaForm.getLNisProfessor().size());
-    	log.info("NIS 1: " + formulariNaiAltaForm.getLNisProfessor().get(0));
-    	log.info("formulariNaiAltaForm.getLTelefonProfessor().size(): " + formulariNaiAltaForm.getLTelefonProfessor().size());
-    	log.info("formulariNaiAltaForm.getLDespatxProfessor().size(): " + formulariNaiAltaForm.getLDespatxProfessor().size());
-    	log.info("formulariNaiAltaForm.getLEmailProfessor().size(): " + formulariNaiAltaForm.getLEmailProfessor().size());
-*/
-    	if (formulariNaiAltaForm.getLNisProfessor().size() == 1) {
-    		missatge += "PROFESSOR: " + formulariNaiAltaForm.getLNomProfessor().get(0) + ", " + formulariNaiAltaForm.getLNomProfessor().get(1) + 
-					", " + formulariNaiAltaForm.getLNisProfessor().get(0);
-    		if(formulariNaiAltaForm.getLTelefonProfessor().size() == 0) {
-    			missatge += ", telbuit" + " ----- "; 
-    		}else {
-    			missatge += ", " + formulariNaiAltaForm.getLTelefonProfessor().get(0);
-    		}
-    		if(formulariNaiAltaForm.getLDespatxProfessor().size() == 0) {
-    			missatge += ", despatxbuit" + " ----- "; 
-    		}else {
-    			missatge += ", " + formulariNaiAltaForm.getLDespatxProfessor().get(0);
-    		}
-    		if(formulariNaiAltaForm.getLEmailProfessor().size() == 0) {
-    			missatge += ", emailbuit" + " ----- "; 
-    		}else {
-    			missatge += ", " + formulariNaiAltaForm.getLEmailProfessor().get(0);
-    		}
-    	}else {
-	    	for(Integer i=0; i<formulariNaiAltaForm.getLNomProfessor().size(); i++) {
-	    		missatge += "PROFESSOR: " + formulariNaiAltaForm.getLNomProfessor().get(i) +
-	    					", " + formulariNaiAltaForm.getLNisProfessor().get(i) + 
-	    					", " + formulariNaiAltaForm.getLTelefonProfessor().get(i) +
-	    					", " + formulariNaiAltaForm.getLDespatxProfessor().get(i) +
-	    					", " + formulariNaiAltaForm.getLEmailProfessor().get(i) + " ----- ";
-	    	}
-    	}
+
 /*    	
     	log.info("formulariNaiAltaForm.lProgramari().size(): " + formulariNaiAltaForm.getLProgramari().size());
     	log.info("PROGR 1: " + formulariNaiAltaForm.getLProgramari().get(0));
@@ -213,5 +147,133 @@ public class FormulariNaiController {
     	ModelAndView vista = new ModelAndView(FormulariNaiEnum.DESAR_PETICIO.getView(),"missatge", missatge);
 
         return vista;
+    }
+    
+    private Integer crearPeticio(FormulariNaiAltaForm formulariNaiAltaForm) {
+    	
+    	Peticio peticio = new Peticio();
+    	peticio.setCodCurs(formulariNaiAltaForm.getCodCurs());
+    	peticio.setCodEdifici(formulariNaiAltaForm.getCodEdificiAssig());
+    	peticio.setCodCentre(formulariNaiAltaForm.getCodCentre());
+    	peticio.setDescCentre(formulariNaiAltaForm.getDescCentre());
+    	peticio.setCodEstudi(formulariNaiAltaForm.getCodEstudi());
+    	peticio.setDescEstudi(formulariNaiAltaForm.getDescEstudi());
+    	peticio.setCodAssignatura(formulariNaiAltaForm.getCodAssignatura());
+    	peticio.setDescAssignatura(formulariNaiAltaForm.getDescAssignatura());
+    	peticio.setObservacionsProgramari(formulariNaiAltaForm.getObservacionsProgr());    	
+    	peticio.setEspaiServidorProfSN(formulariNaiAltaForm.getEspaiServidorProfSN());
+    	peticio.setMBEspaiServidorProf(formulariNaiAltaForm.getMBEespaiServidorProf());
+    	peticio.setEspaiServidorEstSN(formulariNaiAltaForm.getEspaiServidorEstSN());
+    	peticio.setMBEspaiServidorEst(formulariNaiAltaForm.getMBEespaiServidorEst());
+    	peticio.setEspaiServidorTrimestre1SN(formulariNaiAltaForm.getTrimEspaiDisc1SN());
+    	peticio.setEspaiServidorTrimestre2SN(formulariNaiAltaForm.getTrimEspaiDisc2SN());
+    	peticio.setEspaiServidorTrimestre3SN(formulariNaiAltaForm.getTrimEspaiDisc3SN());
+    	peticio.setObservacionsEspaiServidor(formulariNaiAltaForm.getObservacionsEspai());
+    	
+    	Integer cod_peticio = peticio.getCodPeticio();
+    	cod_peticio = 1;
+    	
+    	Gson gsonObj = new Gson();
+    	log.info("PETICIÓ:");
+    	log.info(gsonObj.toJson(peticio));
+    	
+    	return cod_peticio;
+    }
+    
+    private void crearProgramaris(FormulariNaiAltaForm formulariNaiAltaForm, Integer cod_peticio) {
+    	
+    	for(Integer i=0 ; i<formulariNaiAltaForm.getLProgramari().size() ; i++) {
+    		Programari programari = new Programari();
+    		programari.setCodCurs(formulariNaiAltaForm.getCodCurs());
+    		programari.setCodPeticio(cod_peticio);
+    		programari.setDescProgramari(formulariNaiAltaForm.getLProgramari().get(i));
+    		programari.setTrimestre1SN(formulariNaiAltaForm.getLTrim().get(i).substring(0,1));
+    		programari.setTrimestre2SN(formulariNaiAltaForm.getLTrim().get(i).substring(1,2));
+    		programari.setTrimestre3SN(formulariNaiAltaForm.getLTrim().get(i).substring(2,3));
+    		
+        	Gson gsonObj = new Gson();
+        	log.info("PROGRAMARI:");
+        	log.info(gsonObj.toJson(programari));
+    		
+        	Integer cod_programari = 1;
+        	
+    		//Ara creem el ProgramaraiSistemaOperatiu
+        	log.info("LSO: " + formulariNaiAltaForm.getLSOs().get(i));
+    		String[] sos = formulariNaiAltaForm.getLSOs().get(i).split("-");
+    		for(Integer j=0 ; j< sos.length ; j++) {
+    			log.info("sos j: " + sos[j]);
+    			crearProgramaraiSistemaOperatiu(cod_programari, Integer.valueOf(sos[j]));
+    		}
+    	}
+    }
+    
+    private void crearProgramaraiSistemaOperatiu(Integer cod_programari, Integer cod_sistema_operatiu_curs) {
+    	
+    	ProgramariSistemaOperatiu programariSistemaOperatiu = new ProgramariSistemaOperatiu();
+    	programariSistemaOperatiu.setCodProgramari(cod_programari);
+    	programariSistemaOperatiu.setCodSistemaOperatiuCurs(cod_sistema_operatiu_curs);
+    	Gson gsonObj = new Gson();
+    	log.info("    PROGRAMARI SO:");
+    	log.info(gsonObj.toJson(programariSistemaOperatiu));
+    	
+    }
+    
+    private void crearProfessor(FormulariNaiAltaForm formulariNaiAltaForm, Integer cod_peticio) {
+    	// Primer mirem si només tenim un professor. El motiu és que en rebre les dades del nom, la coma "," que
+    	// separa els cognoms del nom fa que ho interpreti com dos elements, quan en veritat només en tenim un.
+    	// Si tenim més d'un professor, sí que s'interpreta bé la coma.
+
+    	 // Fem servir el nombre de NIS per saber els professors qeu tenim
+    	Integer numProfessors = formulariNaiAltaForm.getLNisProfessor().size();
+   	
+    	if(numProfessors == 1) {
+    		Professor professor = new Professor();
+    		professor.setCodPeticio(cod_peticio);
+    		professor.setNis(Integer.getInteger(formulariNaiAltaForm.getLNisProfessor().get(0)));
+    		
+    		if(numProfessors == 1) {
+    			professor.setNomComplet(formulariNaiAltaForm.getLNomProfessor().get(0) + ", " +
+    						 			formulariNaiAltaForm.getLNomProfessor().get(1));
+    		}else {
+    			professor.setNomComplet(formulariNaiAltaForm.getLNomProfessor().get(0));
+    		}
+    		
+    		if(formulariNaiAltaForm.getLTelefonProfessor().size() == 1) {
+    			professor.setTelefon(formulariNaiAltaForm.getLTelefonProfessor().get(0));
+    		}else {
+    			professor.setTelefon("");
+    		}
+
+    		if(formulariNaiAltaForm.getLDespatxProfessor().size() == 1) {
+    			professor.setDespatx(formulariNaiAltaForm.getLDespatxProfessor().get(0));
+    		}else {
+    			professor.setDespatx("");
+    		}
+
+    		if(formulariNaiAltaForm.getLEmailProfessor().size() == 1) {
+    			professor.setCorreu(formulariNaiAltaForm.getLEmailProfessor().get(0));
+    		}else {
+    			professor.setCorreu("");
+    		}
+  		
+        	Gson gsonObj = new Gson();
+        	log.info("PROFESSOR: ");
+        	log.info(gsonObj.toJson(professor));
+    	}else {
+	
+	    	for(Integer i=0 ; i<numProfessors ; i++) {
+	    		Professor professor = new Professor();
+	    		professor.setCodPeticio(cod_peticio);
+	    		professor.setNis(Integer.getInteger(formulariNaiAltaForm.getLNisProfessor().get(i)));
+    			professor.setNomComplet(formulariNaiAltaForm.getLNomProfessor().get(i));
+    			professor.setTelefon(formulariNaiAltaForm.getLTelefonProfessor().get(i));
+	    		professor.setDespatx(formulariNaiAltaForm.getLDespatxProfessor().get(i));
+	    		professor.setCorreu(formulariNaiAltaForm.getLEmailProfessor().get(i));
+	    		
+	        	Gson gsonObj = new Gson();
+	        	log.info("PROFESSOR "+ i + ": ");
+	        	log.info(gsonObj.toJson(professor));
+	    	}
+    	}
     }
 }

@@ -21,16 +21,19 @@
 	   			
 				<form id="formFormulariAlta" data-th-action="@{/formNai/alta}"  data-th-object="${formulariNaiAltaForm}" data-th-method="post" >
 <!-- ASSIGNATURA i EDIFICI -->		             
-		            <div class="card">
+		            <div  id="cardAssignatura" class="card">
 		                <h5 class="card-header" data-th-text="#{formulari.titol.assig.edifici}"></h5>
 		                <div class="card-body">
 							<div class="row">
 							  <div class="col-auto">
-							    <label for="assignaturaSearch" class="col-form-label" data-th-text="#{formulari.label.cerca.assig}"></label>
+							    <label for="assignaturaSearch" class="col-form-label is-required" data-th-text="#{formulari.label.cerca.assig}"></label>
 							  </div>
 							  <div class="col-auto">
 							    <input id="assignaturaSearch" type="text" class="form-control" tabindex="1">
-							    <span class="info-form info-cerca-assig" data-th-text="#{formulari.no.assignatures.trobades}" hidden></span>
+							    <span class="info-form-error info-cerca-assig" data-th-text="#{formulari.no.assignatures.trobades}" hidden></span>
+							    <span class="info-form-error info-criteri-cerca-assig-curt" data-th-text="#{formulari.criteri.cerca.assignatures.curt}" hidden></span>
+							    <br>
+							    <span class="info-form-error info-assig-requerit" data-th-text="#{formulari.assignatura.requerida}" hidden></span>
 							  </div>
 							  <div class="col-auto">
 							  	<button id="cercaAssigBtn" class="btn btn-success" tabindex="2" data-th-text="#{formulari.cerca.assignatura.button}"></button>
@@ -38,7 +41,7 @@
 							</div>
 							<div class="row">
 							  <div class="col-2">
-							    <label for="cod-assignatura" class="col-form-label font-weight-bold" data-th-text="#{formulari.label.codi} + ': '"></label>
+							    <label for="cod-assignatura" class="col-form-label font-weight-bold" data-th-text="#{formulari.label.codi}"></label>
 							  </div>
 							  <div class="col-auto">
 							    <span id="cod-assignatura"></span>
@@ -46,7 +49,7 @@
 							</div>
 							<div class="row">
 							  <div class="col-2">
-							    <label for="assignatura" class="col-form-label font-weight-bold" data-th-text="#{formulari.label.assig} + ': '"></label>
+							    <label for="assignatura" class="col-form-label font-weight-bold" data-th-text="#{formulari.label.assig}"></label>
 							  </div>
 							  <div class="col-auto">
 							    <span id="desc-assignatura"></span>
@@ -54,7 +57,7 @@
 							</div>
 							<div class="row">
 							  <div class="col-2">
-							    <label class="col-form-label font-weight-bold" data-th-text="#{formulari.label.centre} + ': '"></label>
+							    <label class="col-form-label font-weight-bold" data-th-text="#{formulari.label.centre}"></label>
 							  </div>
 							  <div class="col-auto">
 							    <span id="centre-assignatura"></span>
@@ -62,7 +65,7 @@
 							</div>
 							<div class="row">
 							  <div class="col-2">
-							    <label class="col-form-label font-weight-bold" data-th-text="#{formulari.label.estudi} + ': '"></label>
+							    <label class="col-form-label font-weight-bold" data-th-text="#{formulari.label.estudi}"></label>
 							  </div>
 							  <div class="col-auto">
 							    <span id="estudi-assignatura"></span>
@@ -70,7 +73,7 @@
 							</div>
 							<div class="row g-3 align-items-center">
 								<div class="col-auto">
-							    	<label for="edificiAssig" class="col-form-label font-weight-bold" data-th-text="#{formulari.label.edificiAssig} + ': '"></label>
+							    	<label for="edificiAssig" class="col-form-label font-weight-bold is-required" data-th-text="#{formulari.label.edificiAssig}"></label>
 							  	</div>
 							  	<div class="col-auto">
 									<!-- afegim aquí els camps que necessitem recuperar com a hidden --> 
@@ -87,16 +90,17 @@
 											<option th:value="${edifici.codEdifici}" th:text="${edifici.descEdifici}"></option>
 										</th:block>
 									</select>
+									<span class="info-form-error info-edifici-requerit" data-th-text="#{formulari.edifici.requerit}" hidden></span>
 							  	</div>
 							</div>
 		                </div>
 		    		</div>
 					<br>
 <!-- PROFESSORS -->
-		    		<div class="card">
+		    		<div id="cardProfessors" class="card">
 		                <h5 class="card-header" data-th-text="#{formulari.titol.professors}"></h5>
 		                <div id="professors" class="card-body">
-				  			<span class="info-form info-llista-professors" data-th-text="#{formulari.no.professors.afegits}" hidden></span>
+				  			<span class="info-form-error info-llista-professors" data-th-text="#{formulari.no.professors.afegits}" hidden></span>
 							<div class="row professor-head font-weight-bold">
 								<div class="col-3 nom-professor" data-th-text="#{formulari.label.nom.professor}"></div>
 								<div class="col-1 nis-professor" data-th-text="#{formulari.label.nis.professor}"></div>
@@ -121,7 +125,7 @@
 	    			</div>
 	    			<br>
 <!-- PROGRAMARI -->	    			
-	    			<div class="card">
+	    			<div id="cardProgramari" class="card">
 		                <h5 class="card-header" data-th-text="#{formulari.titol.programari}"></h5>
 		                <div id="programari" class="card-body">
 							<span class="info-form info-llista-programari" data-th-text="#{formulari.no.programari.afegit}"></span>
@@ -147,7 +151,7 @@
 									<input name="lTrim1" type="checkbox" class="form-control" value="1">
 									<input name="lTrim2" type="checkbox" class="form-control" value="2">
 									<input name="lTrim3" type="checkbox" class="form-control" value="3">
-									<input name="lTrim" type="text" hidden value="000">
+									<input name="lTrim" type="text" hidden value="nnn">
 								</div>
 								<div class="col-3 sos-programari align-self-center">
 									<th:block  th:each="SODisponible,index : ${SODisponibles}">
@@ -158,9 +162,11 @@
 								</div>
 								<div class="col-1 eliminar-programari align-self-center"><button class="btn btn-primary eliminarProgramariBtn" data-th-text="#{formulari.eliminar.programari.button}"></button></div>
 							</div>
+							<span class="info-form-error info-programari-demanat" data-th-text="#{formulari.programari.error}" hidden></span>
+			         		<br>
 			         		<div class="row programari-zebrat observacions-progr" hidden>
 								<div class="col-2 align-self-center">
-									<label class="col-form-label font-weight-bold" data-th-text="#{formulari.label.observacions} + ': '"></label>
+									<label class="col-form-label font-weight-bold" data-th-text="#{formulari.label.observacions}"></label>
 		            			</div>
 								<div class="col-10 align-self-center">
 									<textarea id="observacionsProgr" name="observacionsProgr"></textarea>
@@ -175,7 +181,7 @@
 	   
 	    			</div>
 	    			<br>
-					<div class="card">
+					<div id="cardEspai" class="card">
 		                <h5 class="card-header" data-th-text="#{formulari.titol.requeriments.espai}"></h5>
 		                <div class="card-body">
 							<div class="row espai-head font-weight-bold">
@@ -200,8 +206,8 @@
 							</div>
 							<div class="row espai font-weight-bold">
 								<div class="col-2 align-self-center">
-									<label class="col-form-label font-weight-bold" data-th-text="#{formulari.label.espai.professor} + ': '"></label><br>
-									<label class="col-form-label font-weight-bold" data-th-text="#{formulari.label.espai.estudiants} + ': '"></label>
+									<label class="col-form-label font-weight-bold" data-th-text="#{formulari.label.espai.professor}"></label><br>
+									<label class="col-form-label font-weight-bold" data-th-text="#{formulari.label.espai.estudiants}"></label>
 								</div>
 								<div class="col-1 align-self-center text-center">
 									<input type="radio" id="espaiProfessorS" name="espaiServidorProfSN" value="s">
@@ -223,9 +229,11 @@
 									<input name="trimEspaiDisc3SN" type="checkbox" class="form-control" value="s" disabled>
 								</div>
 							</div>
+							<span class="info-form-error info-espi-demanat" data-th-text="#{formulari.espai.error}" hidden></span>
+							<br>
 							<div class="row observacions-espai">
 								<div class="col-2 align-self-center">
-									<label class="col-form-label font-weight-bold" data-th-text="#{formulari.label.observacions} + ': '"></label>
+									<label class="col-form-label font-weight-bold" data-th-text="#{formulari.label.observacions}"></label>
 		            			</div>
 								<div class="col-10 align-self-center">
 									<textarea id="observacionsEspai" name="observacionsEspai"></textarea>
@@ -267,7 +275,7 @@
 			      </div>
 			      <div class="modal-body">
 					  <div class="row">
-						  <div class="col-auto info-form align-self-center">
+						  <div class="col-auto info-form-error align-self-center">
 							  	<span data-th-text="#{formulari.info.modal.cerca.professor}"></span>
 						  </div>
 					  </div>
@@ -307,7 +315,7 @@
 						  <div class="col-auto align-self-center">
 						  	<button id="cercaProfeNisBtn" class="btn btn-success" tabindex="2" data-th-text="#{formulari.cerca.professor.button}"></button>
 						  	<br>
-						  	<span class="info-form info-cerca-professors" data-th-text="#{formulari.no.professors.trobats}" hidden></span>
+						  	<span class="info-form-error info-cerca-professors" data-th-text="#{formulari.no.professors.trobats}" hidden></span>
 						  </div>
 					  </div>
 					  <div class="row resultats-cerca"></div>

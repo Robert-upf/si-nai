@@ -44,13 +44,13 @@ public class Programari {
 	private String descProgramari;	
 	
 	@Column(name = "trimestre1_sn")
-	private String trimestre1Sn;
+	private String trimestre1SN;
 	
 	@Column(name = "trimestre2_sn")
-	private String trimestre2Sn;
+	private String trimestre2SN;
 	
 	@Column(name = "trimestre3_sn")
-	private String trimestre3Sn;
+	private String trimestre3SN;
 
 	@NonNull
 	@Column(name = "useralta")

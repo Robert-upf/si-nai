@@ -355,9 +355,25 @@ button.btn.btn-success:focus {
 }
 
 .info-form{
+	font-size: smaller;
+}
+.info-form-error{
 	color: red;
 	font-size: smaller;
 }
+
+/* Etiquetes de camps obligatoris */
+.is-required:after {
+  content: '(*)';
+  margin-left: 2px;
+  color: red;
+}
+
+/* Inputs obligatoris */
+.input-error{
+	border-color: red;
+}
+
 /* DatTable Assignatures en modal */
 
 #lAssignaturesTable_wrapper{
@@ -481,4 +497,9 @@ textarea#observacionsProgr, textarea#observacionsEspai{
 @keyframes appear {
   from {background-color: white;}
   to {background-color: rgb(255, 255, 206);}
+}
+
+
+.card-error{
+	background-color: #f4e2e2;
 }
