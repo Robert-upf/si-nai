@@ -98,7 +98,7 @@ $("#formFormulariAlta").on("submit",function(event){
 	// Validem programari
 	$(".programari").each(function(){
 		if($(this).find(".nom-programari input").val() != ""){
-			if($(this).find("input[name=lTrim]").val() == "nnn"){
+			if($(this).find("input[name=lTrim]").val() == "NNN"){
 				$(".info-programari-demanat").removeAttr("hidden");
 				$("#cardProgramari .card-body").addClass("card-error");
 				errors = true;
@@ -340,19 +340,19 @@ $("body").on("change", ".trimestres-programari input",
 		$(valorTrimestres).attr("value","");
 		var nouValor = ""; 
 		if($(this).parent().find("input[name=lTrim1]").is(":checked")){
-			nouValor += "s";
+			nouValor += "S";
 		}else{
-			nouValor += "n";
+			nouValor += "N";
 		}
 		if($(this).parent().find("input[name=lTrim2]").is(":checked")){
-			nouValor += "s";
+			nouValor += "S";
 		}else{
-			nouValor += "n";
+			nouValor += "N";
 		}
 		if($(this).parent().find("input[name=lTrim3]").is(":checked")){
-			nouValor += "s";
+			nouValor += "S";
 		}else{
-			nouValor += "n";
+			nouValor += "N";
 		}
 		
 		$(valorTrimestres).attr("value",nouValor);
@@ -381,7 +381,7 @@ $("body").on("change", ".sos-programari input",
 function buidarDadesProgramari(programari){
 	$(programari).find(".nom-programari input").val("");
 	$(programari).find(".trimestres-programari input").prop( "checked", false );
-	$(programari).find("input[name=lTrim]").attr("value","nnn");
+	$(programari).find("input[name=lTrim]").attr("value","NNN");
 	$(programari).find(".sos-programari input").prop( "checked", false );
 	$(programari).find("input[name=lSOs]").attr("value","");
 }

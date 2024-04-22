@@ -29,6 +29,7 @@ import edu.upf.nai.model.Programari;
 import edu.upf.nai.model.ProgramariSistemaOperatiu;
 import edu.upf.nai.model.SistemaOperatiuCurs;
 import edu.upf.nai.model.utils.DadesProfessor;
+import edu.upf.nai.repository.PeticioRepository;
 import edu.upf.nai.security.UserDetailsImpl;
 //import edu.upf.nai.security.UserDetailsImpl;
 import edu.upf.nai.service.interfaces.CursService;
@@ -56,6 +57,9 @@ public class FormulariNaiController {
 	
 	@Autowired
 	private SistemaOperatiuService sistemaOperatiuService;
+	
+	@Autowired
+	private PeticioRepository peticioRepository;
 	
     @GetMapping("")
     public ModelAndView inici(HttpServletRequest request) {
@@ -165,14 +169,28 @@ public class FormulariNaiController {
     	peticio.setMBEspaiServidorProf(formulariNaiAltaForm.getMBEespaiServidorProf());
     	peticio.setEspaiServidorEstSN(formulariNaiAltaForm.getEspaiServidorEstSN());
     	peticio.setMBEspaiServidorEst(formulariNaiAltaForm.getMBEespaiServidorEst());
-    	peticio.setEspaiServidorTrimestre1SN(formulariNaiAltaForm.getTrimEspaiDisc1SN());
-    	peticio.setEspaiServidorTrimestre2SN(formulariNaiAltaForm.getTrimEspaiDisc2SN());
-    	peticio.setEspaiServidorTrimestre3SN(formulariNaiAltaForm.getTrimEspaiDisc3SN());
+    	if(formulariNaiAltaForm.getTrimEspaiDisc1SN() == null) {
+    		peticio.setEspaiServidorTrimestre1SN("n");
+    	}else {
+    		peticio.setEspaiServidorTrimestre1SN(formulariNaiAltaForm.getTrimEspaiDisc1SN());
+    	}
+    	if(formulariNaiAltaForm.getTrimEspaiDisc2SN() == null) {
+    		peticio.setEspaiServidorTrimestre2SN("n");
+    	}else {
+    		peticio.setEspaiServidorTrimestre2SN(formulariNaiAltaForm.getTrimEspaiDisc2SN());
+    	}
+    	if(formulariNaiAltaForm.getTrimEspaiDisc3SN() == null) {
+    		peticio.setEspaiServidorTrimestre3SN("n");
+    	}else {
+    		peticio.setEspaiServidorTrimestre3SN(formulariNaiAltaForm.getTrimEspaiDisc3SN());
+    	}
     	peticio.setObservacionsEspaiServidor(formulariNaiAltaForm.getObservacionsEspai());
     	
-    	Integer cod_peticio = peticio.getCodPeticio();
-    	cod_peticio = 1;
     	
+    	// Guardem la petició i obtenim el seu cod_peticio
+    	// per donar després d'alta la resta d'entitats
+    	Integer cod_peticio = peticioRepository.save(peticio).getCodPeticio();
+    	//Integer cod_peticio = 1;
     	Gson gsonObj = new Gson();
     	log.info("PETICIÓ:");
     	log.info(gsonObj.toJson(peticio));
