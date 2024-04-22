@@ -1,7 +1,6 @@
 package edu.upf.nai.controller;
  
 import java.util.HashMap;
-
 import java.util.List;
 
 import javax.persistence.EntityManager;
@@ -30,6 +29,9 @@ import edu.upf.nai.model.ProgramariSistemaOperatiu;
 import edu.upf.nai.model.SistemaOperatiuCurs;
 import edu.upf.nai.model.utils.DadesProfessor;
 import edu.upf.nai.repository.PeticioRepository;
+import edu.upf.nai.repository.ProfessorRepository;
+import edu.upf.nai.repository.ProgramariRepository;
+import edu.upf.nai.repository.ProgramariSistemaOperatiuRepository;
 import edu.upf.nai.security.UserDetailsImpl;
 //import edu.upf.nai.security.UserDetailsImpl;
 import edu.upf.nai.service.interfaces.CursService;
@@ -60,6 +62,16 @@ public class FormulariNaiController {
 	
 	@Autowired
 	private PeticioRepository peticioRepository;
+	
+	@Autowired
+	private ProfessorRepository professorRepository;
+	
+	@Autowired
+	private ProgramariRepository programariRepository;
+	
+	@Autowired
+	private ProgramariSistemaOperatiuRepository programariSistemaOperatiuRepository;
+	
 	
     @GetMapping("")
     public ModelAndView inici(HttpServletRequest request) {
@@ -132,22 +144,7 @@ public class FormulariNaiController {
     	missatge += "CodEstudi: " + formulariNaiAltaForm.getCodEstudi() + " ----- ";
     	missatge += "DescEstudi: " + formulariNaiAltaForm.getDescEstudi() + " ----- ";
     	missatge += "CodEdificiAssig: " + formulariNaiAltaForm.getCodEdificiAssig() + " ----- ";
-
-/*    	
-    	log.info("formulariNaiAltaForm.lProgramari().size(): " + formulariNaiAltaForm.getLProgramari().size());
-    	log.info("PROGR 1: " + formulariNaiAltaForm.getLProgramari().get(0));
-    	log.info("PRGR 2: " + formulariNaiAltaForm.getLProgramari().get(1));
-    	log.info("formulariNaiAltaForm.getLTrim().size(): " + formulariNaiAltaForm.getLTrim().size());
-*/    	
-//    	log.info("formulariNaiAltaForm.getLTrim2().size(): " + formulariNaiAltaForm.getLTrim2().size());
-//    	log.info("formulariNaiAltaForm.getLTrim3().size(): " + formulariNaiAltaForm.getLTrim3().size());
-//    	log.info("formulariNaiAltaForm.getLSO1().size(): " + formulariNaiAltaForm.getLSO1().size());
-//    	log.info("formulariNaiAltaForm.getLSO2().size(): " + formulariNaiAltaForm.getLSO2().size());
-//    	log.info("formulariNaiAltaForm.getLSO3().size(): " + formulariNaiAltaForm.getLSO3().size());
-  
-    	
-
-    	
+  	
     	ModelAndView vista = new ModelAndView(FormulariNaiEnum.DESAR_PETICIO.getView(),"missatge", missatge);
 
         return vista;
@@ -190,7 +187,7 @@ public class FormulariNaiController {
     	// Guardem la petició i obtenim el seu cod_peticio
     	// per donar després d'alta la resta d'entitats
     	Integer cod_peticio = peticioRepository.save(peticio).getCodPeticio();
-    	//Integer cod_peticio = 1;
+
     	Gson gsonObj = new Gson();
     	log.info("PETICIÓ:");
     	log.info(gsonObj.toJson(peticio));
@@ -209,17 +206,17 @@ public class FormulariNaiController {
     		programari.setTrimestre2SN(formulariNaiAltaForm.getLTrim().get(i).substring(1,2));
     		programari.setTrimestre3SN(formulariNaiAltaForm.getLTrim().get(i).substring(2,3));
     		
+    		// Guardem el programari i recuperem el cod_programari
+    		// per poder crrear els programariSistemaOperatius
+    		Integer cod_programari = programariRepository.save(programari).getCodProgramari();
+    		
         	Gson gsonObj = new Gson();
         	log.info("PROGRAMARI:");
         	log.info(gsonObj.toJson(programari));
-    		
-        	Integer cod_programari = 1;
         	
-    		//Ara creem el ProgramaraiSistemaOperatiu
-        	log.info("LSO: " + formulariNaiAltaForm.getLSOs().get(i));
+    		//Ara creem els ProgramaraiSistemaOperatiu
     		String[] sos = formulariNaiAltaForm.getLSOs().get(i).split("-");
     		for(Integer j=0 ; j< sos.length ; j++) {
-    			log.info("sos j: " + sos[j]);
     			crearProgramaraiSistemaOperatiu(cod_programari, Integer.valueOf(sos[j]));
     		}
     	}
@@ -230,6 +227,10 @@ public class FormulariNaiController {
     	ProgramariSistemaOperatiu programariSistemaOperatiu = new ProgramariSistemaOperatiu();
     	programariSistemaOperatiu.setCodProgramari(cod_programari);
     	programariSistemaOperatiu.setCodSistemaOperatiuCurs(cod_sistema_operatiu_curs);
+    	
+    	// Guardem el programariSistemaOperatiu
+    	programariSistemaOperatiuRepository.save(programariSistemaOperatiu);
+    	
     	Gson gsonObj = new Gson();
     	log.info("    PROGRAMARI SO:");
     	log.info(gsonObj.toJson(programariSistemaOperatiu));
@@ -247,7 +248,7 @@ public class FormulariNaiController {
     	if(numProfessors == 1) {
     		Professor professor = new Professor();
     		professor.setCodPeticio(cod_peticio);
-    		professor.setNis(Integer.getInteger(formulariNaiAltaForm.getLNisProfessor().get(0)));
+    		professor.setNis(Integer.valueOf(formulariNaiAltaForm.getLNisProfessor().get(0)));
     		
     		if(numProfessors == 1) {
     			professor.setNomComplet(formulariNaiAltaForm.getLNomProfessor().get(0) + ", " +
@@ -274,6 +275,9 @@ public class FormulariNaiController {
     			professor.setCorreu("");
     		}
   		
+    		// Guardem el professor
+    		professorRepository.save(professor);
+    		
         	Gson gsonObj = new Gson();
         	log.info("PROFESSOR: ");
         	log.info(gsonObj.toJson(professor));
@@ -282,11 +286,14 @@ public class FormulariNaiController {
 	    	for(Integer i=0 ; i<numProfessors ; i++) {
 	    		Professor professor = new Professor();
 	    		professor.setCodPeticio(cod_peticio);
-	    		professor.setNis(Integer.getInteger(formulariNaiAltaForm.getLNisProfessor().get(i)));
+	    		professor.setNis(Integer.valueOf(formulariNaiAltaForm.getLNisProfessor().get(i)));
     			professor.setNomComplet(formulariNaiAltaForm.getLNomProfessor().get(i));
     			professor.setTelefon(formulariNaiAltaForm.getLTelefonProfessor().get(i));
 	    		professor.setDespatx(formulariNaiAltaForm.getLDespatxProfessor().get(i));
 	    		professor.setCorreu(formulariNaiAltaForm.getLEmailProfessor().get(i));
+	    		
+	    		// Guardem el professor
+	    		professorRepository.save(professor);
 	    		
 	        	Gson gsonObj = new Gson();
 	        	log.info("PROFESSOR "+ i + ": ");
