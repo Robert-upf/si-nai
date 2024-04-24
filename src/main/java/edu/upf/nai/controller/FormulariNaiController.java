@@ -1,5 +1,6 @@
 package edu.upf.nai.controller;
  
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
@@ -8,6 +9,7 @@ import javax.persistence.PersistenceContext;
 import javax.servlet.http.HttpServletRequest;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.autoconfigure.web.ServerProperties;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
@@ -15,6 +17,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.ModelAndView;
+import org.springframework.web.servlet.view.RedirectView;
 
 import com.google.gson.Gson;
 
@@ -36,17 +39,22 @@ import edu.upf.nai.security.UserDetailsImpl;
 //import edu.upf.nai.security.UserDetailsImpl;
 import edu.upf.nai.service.interfaces.CursService;
 import edu.upf.nai.service.interfaces.EdificiService;
+import edu.upf.nai.service.interfaces.ProfessorService;
+import edu.upf.nai.service.interfaces.ProgramariService;
+import edu.upf.nai.service.interfaces.ProgramariSistemaOperatiuService;
 import edu.upf.nai.service.interfaces.SistemaOperatiuCursService;
-import edu.upf.nai.service.interfaces.SistemaOperatiuService;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
 @Controller
 @RequestMapping(value = {"/formNai"})
 public class FormulariNaiController {
-    
+    	
 	@PersistenceContext
     private EntityManager entityManager;
+	
+	@Autowired
+	private ServerProperties serverProperties;
 	
 	@Autowired
 	private CursService cursService;
@@ -55,10 +63,16 @@ public class FormulariNaiController {
 	private EdificiService edificiService;
 	
 	@Autowired
-	private SistemaOperatiuCursService sistemaOperatiuCursService;	
+	private ProfessorService professorService;
 	
 	@Autowired
-	private SistemaOperatiuService sistemaOperatiuService;
+	private ProgramariService programariService;
+	
+	@Autowired
+	private ProgramariSistemaOperatiuService programariSistemaOperatiuiService;
+	
+	@Autowired
+	private SistemaOperatiuCursService sistemaOperatiuCursService;	
 	
 	@Autowired
 	private PeticioRepository peticioRepository;
@@ -75,6 +89,9 @@ public class FormulariNaiController {
 	
     @GetMapping("")
     public ModelAndView inici(HttpServletRequest request) {
+    	
+    	// Obtenim el paràmetre nova per saber si ja s'ha fet una petició i no mostrar de nou el missatge informatiu
+    	String nova = request.getParameter("nova");
     	
     	// Obtenim el curs per defecte
     	Curs oCursDefecte = cursService.getCursDefecteSn("S");
@@ -110,6 +127,8 @@ public class FormulariNaiController {
     	vista.addObject("edificis", lEdificis);
     	vista.addObject("dadesProf", dadesProf);
     	vista.addObject("SODisponibles", SODisponibles);
+    	vista.addObject("novaPeticio", nova);
+    	
     	//vista.addObject("dadesUsuariLogat", dadesUsuariLogat);
         return vista;
  
@@ -117,31 +136,40 @@ public class FormulariNaiController {
     
     @PostMapping("/alta")
     public ModelAndView alta(FormulariNaiAltaForm formulariNaiAltaForm) {
-    	
     	// Amb les dades rebudes hem de crear diferents entitats
     	// 1.- Petició
     	// 2.- Programari(s) + Professor(s) S'ha de crear abans la petició per  aobtenir el codi de la mateixa
     	// 3.- ProgramarisistemaOperatiu(s) Fa falta haver creat primer el programari
     
+    	// Hem de controlar que es donin d'alta correctament totes les entitats
+    	// En cas contrari haurem d'eliminar les que s'hagin creat prèviament
+    	// A més haurem d'informar si no s'ha pogut processar la petició
+    	
+    	// La variable novaPeticio la passem en el redirect
+    	// Si té valor "s" és que ha anat bé
+    	// Si té valor "e" és que hi ha hagut un error
+    	String novaPeticio = "s";
     	
     	// Crreem la petició
     	Integer cod_peticio = crearPeticio(formulariNaiAltaForm);
 
-    	// Creem els professors
-    	crearProfessor(formulariNaiAltaForm, cod_peticio);
+    	try {
+        	// Creem els professors
+    		crearProfessor(formulariNaiAltaForm, cod_peticio);
+        	// Creem els programaris
+    		crearProgramaris(formulariNaiAltaForm, cod_peticio);
+    	}catch(Exception e) {
+    		novaPeticio = "e";
+    		eliminarEntitats(cod_peticio);
+    	}
     	
-    	// Creem els programaris
-    	crearProgramaris(formulariNaiAltaForm, cod_peticio);
+    	String urlToRedirect = serverProperties.getServlet().getContextPath() + "/formNai";
     	
-    	
-    	
-    	String missatge = "Petició guardada correctament";
-
-  	
-    	ModelAndView vista = new ModelAndView(FormulariNaiEnum.DESAR_PETICIO.getView(),"missatge", missatge);
+    	ModelAndView vista = new ModelAndView(new RedirectView(urlToRedirect),"nova",novaPeticio);
 
         return vista;
     }
+            
     
     private Integer crearPeticio(FormulariNaiAltaForm formulariNaiAltaForm) {
     	
@@ -240,7 +268,7 @@ public class FormulariNaiController {
 
     	 // Fem servir el nombre de NIS per saber els professors qeu tenim
     	Integer numProfessors = formulariNaiAltaForm.getLNisProfessor().size();
-   	
+   
     	if(numProfessors == 1) {
     		Professor professor = new Professor();
     		professor.setCodPeticio(cod_peticio);
@@ -296,5 +324,34 @@ public class FormulariNaiController {
 	        	log.info(gsonObj.toJson(professor));
 	    	}
     	}
+    }
+    
+    private void eliminarEntitats(Integer codPeticio) {
+    	// Eliminem la petició
+		log.info("Eliminant petició: " + codPeticio);
+		peticioRepository.deleteById(codPeticio);
+		
+		// Eliminem els professors creats
+		for(Professor professor : professorService.cercarProfessorPerCodPeticio(codPeticio)) {
+			log.info("Eliminant professor: " + professor.getCodProfessor());
+			professorRepository.delete(professor);
+		}
+		
+		// Eliminem els programaris, anirem guardant una llista amb els cod_programaris eliminats
+		// que ens farà falta per a eliminar els ProgramariSistemaOperatiu
+		List<Integer> lCodProgramaris = new ArrayList<Integer>();
+		for (Programari programari : programariService.cercarProgramariPerCodPeticio(codPeticio)) {
+			log.info("Eliminant programari: " + programari.getCodProgramari());
+			lCodProgramaris.add(programari.getCodProgramari());
+			programariRepository.delete(programari);
+		}
+		
+		// Eliminem els ProgramariSistemaOperatiu
+		for(Integer codProgramari : lCodProgramaris) {
+			for(ProgramariSistemaOperatiu progrSisOper : programariSistemaOperatiuiService.cercarProgramariSistemaOperatiuPerCodProgramari(codProgramari)) {
+    			log.info("Eliminant programari sis oper: " + progrSisOper.getCodProgramariSistemaOperatiu());
+				programariSistemaOperatiuRepository.delete(progrSisOper);
+			}
+		}   	
     }
 }

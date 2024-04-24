@@ -8,7 +8,7 @@ import lombok.Setter;
 @Getter
 @Setter
 public class FormulariNaiAltaForm {
-
+	
 	private Integer codCurs;
 	private Integer codAssignatura;
 	private String descAssignatura;

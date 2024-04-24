@@ -1,5 +1,7 @@
 package edu.upf.nai.service;
  
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Configurable;
 import org.springframework.stereotype.Service;
@@ -28,5 +30,10 @@ public class ProgramariServiceImpl implements ProgramariService {
     public Programari cercarProgramariPerCodProgramari(Integer codProgramari) {   
     	return programariRepository.findOneByCodProgramari(codProgramari);
     }
+
+	@Override
+	public List<Programari> cercarProgramariPerCodPeticio(Integer codPeticio) {
+		return programariRepository.findByCodPeticio(codPeticio);
+	}
     
 }
