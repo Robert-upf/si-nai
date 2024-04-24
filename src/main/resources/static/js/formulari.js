@@ -426,7 +426,12 @@ $("#espaiEstudiantsN").on("click", function(){
 $(document).ready(function(){
 	// Carregar les dades del directori de l'usuari logat
 	carregaDadesUsuari($(".professor .nis-professor span").text(), $("#professors .professor").first());
+	
+	// Mostrar missatge informatiu en obrir el formulari
 	$("#modalMissatgeInformatiu").modal("toggle");
+	
+	// DataTable del llistat de programari
+	$("#lProgramariTable").DataTable();
 });
 
 

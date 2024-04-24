@@ -35,5 +35,10 @@ public class ProgramariServiceImpl implements ProgramariService {
 	public List<Programari> cercarProgramariPerCodPeticio(Integer codPeticio) {
 		return programariRepository.findByCodPeticio(codPeticio);
 	}
+
+	@Override
+	public List<Programari> cercarProgramariPerCodCurs(Integer codCurs) {
+		return programariRepository.findByCodCurs(codCurs);
+	}
     
 }

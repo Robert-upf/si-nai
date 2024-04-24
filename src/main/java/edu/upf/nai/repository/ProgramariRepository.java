@@ -19,5 +19,8 @@ public interface ProgramariRepository extends JpaRepository<Programari, Integer>
     
     @Transactional(readOnly = true)
     public List<Programari> findByCodPeticio(@Param("codPeticio") Integer codPeticio);
+    
+    @Transactional(readOnly = true)
+    public List<Programari> findByCodCurs(@Param("codCurs") Integer codCurs);
 	
 }
