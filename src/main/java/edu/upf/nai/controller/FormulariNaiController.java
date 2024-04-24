@@ -135,15 +135,8 @@ public class FormulariNaiController {
     	
     	
     	
-    	String missatge = "";
-    	missatge += "CodCurs: " + formulariNaiAltaForm.getCodCurs() + " ----- ";
-    	missatge += "CodAssignatura: " + formulariNaiAltaForm.getCodAssignatura() + " ----- ";
-    	missatge += "DescAssignatura: " + formulariNaiAltaForm.getDescAssignatura() + " ----- ";
-    	missatge += "CodCentre: " + formulariNaiAltaForm.getCodCentre() + " ----- ";
-    	missatge += "DescCentre: " + formulariNaiAltaForm.getDescCentre() + " ----- ";
-    	missatge += "CodEstudi: " + formulariNaiAltaForm.getCodEstudi() + " ----- ";
-    	missatge += "DescEstudi: " + formulariNaiAltaForm.getDescEstudi() + " ----- ";
-    	missatge += "CodEdificiAssig: " + formulariNaiAltaForm.getCodEdificiAssig() + " ----- ";
+    	String missatge = "Petició guardada correctament";
+
   	
     	ModelAndView vista = new ModelAndView(FormulariNaiEnum.DESAR_PETICIO.getView(),"missatge", missatge);
 
@@ -198,26 +191,29 @@ public class FormulariNaiController {
     private void crearProgramaris(FormulariNaiAltaForm formulariNaiAltaForm, Integer cod_peticio) {
     	
     	for(Integer i=0 ; i<formulariNaiAltaForm.getLProgramari().size() ; i++) {
-    		Programari programari = new Programari();
-    		programari.setCodCurs(formulariNaiAltaForm.getCodCurs());
-    		programari.setCodPeticio(cod_peticio);
-    		programari.setDescProgramari(formulariNaiAltaForm.getLProgramari().get(i));
-    		programari.setTrimestre1SN(formulariNaiAltaForm.getLTrim().get(i).substring(0,1));
-    		programari.setTrimestre2SN(formulariNaiAltaForm.getLTrim().get(i).substring(1,2));
-    		programari.setTrimestre3SN(formulariNaiAltaForm.getLTrim().get(i).substring(2,3));
-    		
-    		// Guardem el programari i recuperem el cod_programari
-    		// per poder crrear els programariSistemaOperatius
-    		Integer cod_programari = programariRepository.save(programari).getCodProgramari();
-    		
-        	Gson gsonObj = new Gson();
-        	log.info("PROGRAMARI:");
-        	log.info(gsonObj.toJson(programari));
-        	
-    		//Ara creem els ProgramaraiSistemaOperatiu
-    		String[] sos = formulariNaiAltaForm.getLSOs().get(i).split("-");
-    		for(Integer j=0 ; j< sos.length ; j++) {
-    			crearProgramaraiSistemaOperatiu(cod_programari, Integer.valueOf(sos[j]));
+    		// Validem que el programari tingui nom
+    		if(formulariNaiAltaForm.getLProgramari().get(i) != "") {
+	    		Programari programari = new Programari();
+	    		programari.setCodCurs(formulariNaiAltaForm.getCodCurs());
+	    		programari.setCodPeticio(cod_peticio);
+	    		programari.setDescProgramari(formulariNaiAltaForm.getLProgramari().get(i));
+	    		programari.setTrimestre1SN(formulariNaiAltaForm.getLTrim().get(i).substring(0,1));
+	    		programari.setTrimestre2SN(formulariNaiAltaForm.getLTrim().get(i).substring(1,2));
+	    		programari.setTrimestre3SN(formulariNaiAltaForm.getLTrim().get(i).substring(2,3));
+	    		
+	    		// Guardem el programari i recuperem el cod_programari
+	    		// per poder crrear els programariSistemaOperatius
+	    		Integer cod_programari = programariRepository.save(programari).getCodProgramari();
+	    		
+	        	Gson gsonObj = new Gson();
+	        	log.info("PROGRAMARI:");
+	        	log.info(gsonObj.toJson(programari));
+	        	
+	    		//Ara creem els ProgramaraiSistemaOperatiu
+	    		String[] sos = formulariNaiAltaForm.getLSOs().get(i).split("-");
+	    		for(Integer j=0 ; j< sos.length ; j++) {
+	    			crearProgramaraiSistemaOperatiu(cod_programari, Integer.valueOf(sos[j]));
+	    		}
     		}
     	}
     }

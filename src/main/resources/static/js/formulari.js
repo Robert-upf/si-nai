@@ -426,6 +426,7 @@ $("#espaiEstudiantsN").on("click", function(){
 $(document).ready(function(){
 	// Carregar les dades del directori de l'usuari logat
 	carregaDadesUsuari($(".professor .nis-professor span").text(), $("#professors .professor").first());
+	$("#modalMissatgeInformatiu").modal("toggle");
 });
 
 
