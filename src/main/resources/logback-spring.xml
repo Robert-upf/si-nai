@@ -37,7 +37,7 @@
     <!-- 3.1 Nivell de log per classes org.hibernate.type (per veure en local els paràmetres de les queries) -->
     <logger name="org.hibernate.type">
         <springProfile name="DES">
-            <level value="trace" /> <!--info-->
+            <level value="info" /> <!--trace-->
         </springProfile>
         <springProfile name="!DES">
             <level value="info" />

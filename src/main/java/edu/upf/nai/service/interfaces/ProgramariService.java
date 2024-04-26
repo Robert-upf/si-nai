@@ -12,5 +12,7 @@ public interface ProgramariService {
     public List<Programari> cercarProgramariPerCodPeticio(Integer codPeticio);
     
     public List<Programari> cercarProgramariPerCodCurs(Integer codCurs);
-
+    
+    public List<Programari> filtrarPerCursEdificiTrimestres(Integer codCurs, Integer codEdifici, String trim1, String trim2, String trim3);
+    
 }

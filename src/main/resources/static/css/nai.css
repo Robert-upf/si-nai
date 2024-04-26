@@ -17,7 +17,7 @@
 footer {
 	width: 100%;
 	background-color: #363733;
-	/*position: fixed;*/
+/*	position: fixed;*/
 	left: 0;
 	height: 60px;
 	bottom: 0;
@@ -502,4 +502,15 @@ textarea#observacionsProgr, textarea#observacionsEspai{
 
 .card-error{
 	background-color: #f4e2e2;
+}
+
+
+/* ------------ Llistat Programari -------------*/
+.header-filtre-llistat{
+    padding: 20px 0px;
+    background-color: rgba(0,0,0,.03);
+}
+
+.info-filtre-llistat{
+	
 }

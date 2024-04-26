@@ -2,7 +2,8 @@ package edu.upf.nai.enums;
 
 public enum LlistatEnum {
 
-    LLISTAT_PROGRAMARI("llistat/programari");
+    LLISTAT_PROGRAMARI_INICI("llistat/llistatProgramariInici"),
+	LLISTAT_PROGRAMARI_FILTRAT("llistat/llistatProgramariFiltrat");
     
     private String pagina;
      
