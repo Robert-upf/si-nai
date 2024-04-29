@@ -510,7 +510,20 @@ textarea#observacionsProgr, textarea#observacionsEspai{
     padding: 20px 0px;
     background-color: rgba(0,0,0,.03);
 }
-
-.info-filtre-llistat{
-	
+.hover-pointer:hover{
+	cursor:pointer;
 }
+
+
+/* Amplada del modal del detall de la petició */
+@media (min-width: 576px){
+	#modalDetallPeticio .modal-dialog {
+	    max-width: 980px;
+	}
+}
+
+/* Cebrat en files de professors */
+#modalDetallPeticio .professor:nth-child(even) { background:whitesmoke }
+#modalDetallPeticio .professor:nth-child(odd) { background:white}
+
+/* ------------ Llistat Programari -------------*/

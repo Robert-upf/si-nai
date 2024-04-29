@@ -24,7 +24,9 @@
 						<td data-th-text="${programari.descSistemaOperatiu}"></td>
 						<td th:if="${codEdifici == null}" data-th-text="${programari.descEdifici}"></td>
 						<td data-th-text="${programari.observacionsPeticio}"></td>
-						<td data-th-text="${programari.codPeticio}"></td>
+						<td class="veure-peticio hover-pointer" th:data-url="@{/peticio/veure}"
+							th:data-peticio="${programari.codPeticio}"
+							th:title="#{llistat.programari.helper.veure.peticio}">Veure</td>
 					</tr>
 				</th:block>
 			</tbody>

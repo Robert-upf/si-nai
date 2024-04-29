@@ -461,6 +461,29 @@ $("#formFiltreProgramari").on({
 	}
 });
 
+// --- Veure detall de la petició
+// En fer clic en veure el detall de la petició farem una crida ajax
+// per a obtenir la informació i obrirem un modal per mostrar-la
+
+$("body").on("click", ".veure-peticio",
+	function() {
+		// Preparem les dades que hem d'enviar
+		var formData = {
+			codPeticio:$(this).attr("data-peticio")
+		};
+		$("#modalDetallPeticio .modal-body").html(loadingImg);
+		$("#modalDetallPeticio").modal("toggle");
+		var url = $(this).attr("data-url");
+		$.get(url, formData)
+			.done(function(data) {
+				$("#modalDetallPeticio .modal-body").html($(data).filter("#detallPeticio").html());
+			})
+			.fail(function(data) {
+				$("#modalDetallPeticio .modal-body").html("ERROR " + $(data));
+			});
+	});
+
+
 
 // --------------------------------------------------------------
 
@@ -477,6 +500,7 @@ $(document).ready(function() {
 
 });
 
+var loadingImg = '<div class="div-loading text-center"><img src="/nai/img/loading.gif"></div>';
 
 function carregaDadesUsuari(nis, desti) {
 	var url = "cercadorProfessorsRest/cercaDirectori?nis=" + nis;

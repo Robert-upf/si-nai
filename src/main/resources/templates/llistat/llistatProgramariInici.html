@@ -57,10 +57,10 @@
 							<input id="trim1" name="trim1" type="checkbox" class="mr-1" value="S">
 							<label for="trim2" class="col-form-label font-weight-bold"
 								data-th-text="#{formulari.label.segon.trimestre.programari}"></label>
-							<input id="trim2"  name="trim2" type="checkbox" class="mr-1" value="S">
+							<input id="trim2" name="trim2" type="checkbox" class="mr-1" value="S">
 							<label for="trim3" class="col-form-label font-weight-bold"
 								data-th-text="#{formulari.label.tercer.trimestre.programari}"></label>
-							<input id="trim3"  name="trim3" type="checkbox" class="" value="S">
+							<input id="trim3" name="trim3" type="checkbox" class="" value="S">
 							<span class="info-form-error info-filtre-programari-trimestre"
 								data-th-text="#{formulari.filtre.programari.trimestre.error}" hidden></span>
 						</div>
@@ -79,7 +79,23 @@
 		<div id="llistatProgramariInici" class="main-content">
 
 		</div>
-
+		
+		<!-- Modal mostar detall petició -->
+		<div class="modal fade" id="modalDetallPeticio" tabindex="-1" role="dialog"
+			aria-labelledby="modalDetallPeticio" aria-hidden="true">
+			<div class="modal-dialog">
+				<div class="modal-content">
+					<div class="modal-header">
+						<button type="button" class="close" data-dismiss="modal"><span
+								aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+						<h4 class="modal-title" id="myModalLabel"
+							data-th-text="#{llistat.programari.titol.modal.detall.peticio}"></h4>
+					</div>
+					<div class="modal-body">
+					</div>
+				</div>
+			</div>
+		</div>
 	</div>
 
 </body>
