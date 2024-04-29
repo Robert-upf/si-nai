@@ -9,7 +9,6 @@ import javax.persistence.PersistenceContext;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.ModelAndView;
 
@@ -17,11 +16,14 @@ import edu.upf.nai.enums.LlistatEnum;
 import edu.upf.nai.form.FiltreProgramariForm;
 import edu.upf.nai.model.Curs;
 import edu.upf.nai.model.Edifici;
+import edu.upf.nai.model.Peticio;
 import edu.upf.nai.model.Programari;
 import edu.upf.nai.model.ProgramariSistemaOperatiu;
+import edu.upf.nai.model.utils.PeticioLlistat;
 import edu.upf.nai.model.utils.ProgramariLlistat;
 import edu.upf.nai.service.interfaces.CursService;
 import edu.upf.nai.service.interfaces.EdificiService;
+import edu.upf.nai.service.interfaces.PeticioService;
 import edu.upf.nai.service.interfaces.ProgramariService;
 import lombok.extern.slf4j.Slf4j;
 
@@ -41,6 +43,9 @@ public class LlistatController {
 	
 	@Autowired
 	private ProgramariService programariService;
+	
+	@Autowired
+	private PeticioService peticioService;	
 	
     @GetMapping()
     public ModelAndView inici() {
@@ -63,7 +68,9 @@ public class LlistatController {
     	List<Edifici> lEdificis = edificiService.getEdificisVisibles("S");
     	
 		
-    	ModelAndView vista = new ModelAndView(LlistatEnum.LLISTAT_PROGRAMARI_INICI.getView());
+    	ModelAndView vista = new ModelAndView(LlistatEnum.LLISTAT_INICI.getView());
+    	vista.addObject("titol","llistat.programari.titol");
+    	vista.addObject("actionForm","/llistat/programari/filtrat");
     	vista.addObject("lCursos", lCursos);
     	vista.addObject("lEdificis", lEdificis);
 
@@ -117,4 +124,72 @@ public class LlistatController {
     	return vista;
 	}
 	
+    @GetMapping("/espai-disc")
+    public ModelAndView llistatEspaiDisc() {
+    	// La pantalla inicial del llistat d'espai de disc tindrà un selector
+    	// de cursos i un d'edificis que s'han d'omplir amb les dades de la BD
+    	
+    	// Obtenim els cursos visibles
+    	List<Curs> lCursos = cursService.getCursosVisiblesSn("S");
+    	
+    	// Obtenim els edificis visibles
+    	List<Edifici> lEdificis = edificiService.getEdificisVisibles("S");
+    	
+		
+    	ModelAndView vista = new ModelAndView(LlistatEnum.LLISTAT_INICI.getView());
+    	vista.addObject("titol","llistat.espa.disc.titol");
+    	vista.addObject("actionForm","/llistat/espai-disc/filtrat");
+    	vista.addObject("lCursos", lCursos);
+    	vista.addObject("lEdificis", lEdificis);
+
+        return vista;
+    }
+
+	@GetMapping("/espai-disc/filtrat")
+    public ModelAndView llistatEspaiDiscFiltrat(FiltreProgramariForm filtreProgramariForm) {
+		
+		Integer codCurs = filtreProgramariForm.getCodCurs();
+		Integer codEdifici = filtreProgramariForm.getCodEdifici() != 0 ? filtreProgramariForm.getCodEdifici() : null ;
+		String trim1 = filtreProgramariForm.getTrim1();
+		String trim2 = filtreProgramariForm.getTrim2();
+		String trim3 = filtreProgramariForm.getTrim3();
+
+		List<Peticio> lPeticio = new ArrayList<Peticio>();
+		
+		lPeticio = peticioService.filtrarPerCursEdificiTrimestres(codCurs, codEdifici, trim1, trim2, trim3);
+	
+		List<PeticioLlistat> lPeticioLlistat= new ArrayList<PeticioLlistat>();
+		
+		for(Peticio peticio : lPeticio) {
+			
+			Integer codPeticio = peticio.getCodPeticio();
+			Integer codAssignatura = peticio.getCodAssignatura();
+			String descAssignatura = peticio.getDescAssignatura();
+			String descEdifici = peticio.getEdifici().getDescEdifici();
+			Integer mBProf = peticio.getMBEspaiServidorProf();
+			Integer mBEst = peticio.getMBEspaiServidorEst();
+			String observacionsEspai = peticio.getObservacionsEspaiServidor();
+
+			if(trim1.equals("S") && peticio.getEspaiServidorTrimestre1SN().equalsIgnoreCase("S")) {
+				PeticioLlistat peticioLlistat = new PeticioLlistat(codPeticio, 1, codAssignatura, descAssignatura, descEdifici, mBProf, mBEst, observacionsEspai);
+				lPeticioLlistat.add(peticioLlistat);
+			}
+			if(trim2.equals("S") && peticio.getEspaiServidorTrimestre2SN().equalsIgnoreCase("S")) {
+				PeticioLlistat peticioLlistat = new PeticioLlistat(codPeticio, 2, codAssignatura, descAssignatura, descEdifici, mBProf, mBEst, observacionsEspai);
+				lPeticioLlistat.add(peticioLlistat);
+			}
+			if(trim3.equals("S") && peticio.getEspaiServidorTrimestre3SN().equalsIgnoreCase("S")) {
+				PeticioLlistat peticioLlistat = new PeticioLlistat(codPeticio, 3, codAssignatura, descAssignatura, descEdifici, mBProf, mBEst, observacionsEspai);
+				lPeticioLlistat.add(peticioLlistat);
+			}
+		}
+	
+				
+		ModelAndView vista = new ModelAndView(LlistatEnum.LLISTAT_ESPAI_DISC_FILTRAT.getView());
+    	vista.addObject("lPeticio", lPeticioLlistat);
+    	// Passem el codEdifici per saber si hem de mostrat la columna Edific
+    	vista.addObject("codEdifici", codEdifici);
+
+    	return vista;
+	}    
 }

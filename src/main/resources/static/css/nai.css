@@ -439,6 +439,12 @@ button.btn.btn-success:focus {
 	width: 32%;
 }
 
+/* Checkbox per triar trimestre en formulari */
+#modalDetallPeticio .trimestres-programari input, #modalDetallPeticio .trimestres-espai input{
+	display: inline;
+	width: 31%;
+} 
+
 /* Checkbox per triar sistema operatiu en formulari */
 .sos-programari input{
 	display: inline;
@@ -522,8 +528,22 @@ textarea#observacionsProgr, textarea#observacionsEspai{
 	}
 }
 
-/* Cebrat en files de professors */
+/* Detall petició:  Cebrat en files de professors */
 #modalDetallPeticio .professor:nth-child(even) { background:whitesmoke }
 #modalDetallPeticio .professor:nth-child(odd) { background:white}
+
+/* Detall petició:  Observacions programari i espai */
+#modalDetallPeticio .observacions-progr, #modalDetallPeticio .observacions-espai {
+    border-top: 1px solid grey;
+    margin-top: 1em;
+}
+
+/* Detall peticio: color Radio buttons */
+#modalDetallPeticio #cardEspai input[type="radio"] {
+    background-color: unset;
+}
+#modalDetallPeticio #cardEspai input[type="radio"]:checked {
+    background-color: #e7e6e7;
+}
 
 /* ------------ Llistat Programari -------------*/

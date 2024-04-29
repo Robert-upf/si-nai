@@ -1,6 +1,9 @@
 package edu.upf.nai.repository;
  
+import java.util.List;
+
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -14,5 +17,17 @@ public interface PeticioRepository extends JpaRepository<Peticio, Integer> {
      
     @Transactional(readOnly = true)
     public Peticio findOneByCodPeticio(@Param("codPeticio") Integer codPeticio);
+    
+	@Query("select distinct p " + 
+			"from Peticio p " + 
+			"where p.codCurs = :codCurs and " + 
+			"(:codEdifici is null or p.codEdifici = :codEdifici) and " +
+			"(mBEspaiServidorProf > 0 or mBEspaiServidorEst > 0) and " +
+			"((p.espaiServidorTrimestre1SN = :trimestre1SN) or " +
+			"(p.espaiServidorTrimestre2SN = :trimestre2SN) or " +
+			"(p.espaiServidorTrimestre3SN = :trimestre3SN)) order by p.codPeticio")
+	@Transactional(readOnly = true)
+	public List<Peticio> filtrarCursEdificiTrimestres(@Param("codCurs") Integer codCurs, Integer codEdifici, @Param("trimestre1SN") String trimestre1SN, @Param("trimestre2SN") String trimestre2SN, @Param("trimestre3SN") String trimestre3SN);
+
 	
 }

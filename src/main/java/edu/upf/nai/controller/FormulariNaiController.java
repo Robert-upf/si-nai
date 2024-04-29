@@ -188,17 +188,17 @@ public class FormulariNaiController {
     	peticio.setEspaiServidorEstSN(formulariNaiAltaForm.getEspaiServidorEstSN());
     	peticio.setMBEspaiServidorEst(formulariNaiAltaForm.getMBEespaiServidorEst());
     	if(formulariNaiAltaForm.getTrimEspaiDisc1SN() == null) {
-    		peticio.setEspaiServidorTrimestre1SN("n");
+    		peticio.setEspaiServidorTrimestre1SN("N");
     	}else {
     		peticio.setEspaiServidorTrimestre1SN(formulariNaiAltaForm.getTrimEspaiDisc1SN());
     	}
     	if(formulariNaiAltaForm.getTrimEspaiDisc2SN() == null) {
-    		peticio.setEspaiServidorTrimestre2SN("n");
+    		peticio.setEspaiServidorTrimestre2SN("N");
     	}else {
     		peticio.setEspaiServidorTrimestre2SN(formulariNaiAltaForm.getTrimEspaiDisc2SN());
     	}
     	if(formulariNaiAltaForm.getTrimEspaiDisc3SN() == null) {
-    		peticio.setEspaiServidorTrimestre3SN("n");
+    		peticio.setEspaiServidorTrimestre3SN("N");
     	}else {
     		peticio.setEspaiServidorTrimestre3SN(formulariNaiAltaForm.getTrimEspaiDisc3SN());
     	}

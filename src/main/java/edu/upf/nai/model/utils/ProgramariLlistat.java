@@ -17,6 +17,7 @@ public class ProgramariLlistat {
 	private String observacionsPeticio;
 
 	public ProgramariLlistat(Integer codProgramari, Integer trimestre, String descProgramari, String descSistemaOperatiu, String descEdifici, Integer codPeticio, String observacionsPeticio) {
+		super();		
 		this.codProgramari = codProgramari;
 		this.trimestre = trimestre;
 		this.descProgramari = descProgramari;

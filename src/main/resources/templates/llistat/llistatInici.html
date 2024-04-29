@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout}">
+
+<head>
+	<meta charset="UTF-8">
+</head>
+
+<body>
+
+	<div layout:fragment="content" class="container">
+
+		<div class="row">
+			<h2 data-th-text="#{__${titol}__}"></h2>
+		</div>
+		<div id="filtreProgramari" class="container header-filtre-llistat">
+			<form id="formFiltreProgramari" data-th-action="@{__${actionForm}__}" method="post">
+				<div class="row">
+					<span class="font-weight-bold pl-3 pb-3" data-th-text="#{llistat.info.filtrar}"></span>
+				</div>
+				<div th:replace="llistat/fragments/formFiltreLlistat :: formFiltreLlistat"> </div>
+			</form>
+		</div>
+
+		<div id="llistatProgramariInici" class="main-content">
+
+		</div>
+		
+		<!-- Modal mostar detall petició -->
+		<div th:replace="llistat/fragments/modalPeticio :: modalPeticio"> </div>
+	</div>
+
+</body>
+
+</html>

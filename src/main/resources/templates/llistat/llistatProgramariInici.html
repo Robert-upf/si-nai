@@ -11,68 +11,14 @@
 	<div layout:fragment="content" class="container">
 
 		<div class="row">
-			<h2 data-th-text="#{llistat.programari.titol}"></h2>
+			<h2 data-th-text="#{__${titol}__}"></h2>
 		</div>
 		<div id="filtreProgramari" class="container header-filtre-llistat">
-			<form id="formFiltreProgramari" data-th-action="@{/llistat/programari/filtrat}" method="post">
+			<form id="formFiltreProgramari" data-th-action="@{__${actionForm}__}" method="post">
 				<div class="row">
-					<span class="font-weight-bold pl-3 pb-3" data-th-text="#{llistat.programari.info.filtrar}"></span>
+					<span class="font-weight-bold pl-3 pb-3" data-th-text="#{llistat.info.filtrar}"></span>
 				</div>
-				<div class="row">
-					<div class="row g-3 align-items-center">
-						<div class="col-auto">
-							<label for="codCurs" class="col-form-label font-weight-bold"
-								data-th-text="#{formulari.filtre.programari.label.curs}"></label>
-						</div>
-						<div class="col-auto">
-							<select id="codCurs" name="codCurs" class="form-control">
-								<th:block th:each="curs : ${lCursos}">
-									<option th:value="${curs.codCurs}" th:text="${curs.cursAcademic}"></option>
-								</th:block>
-							</select>
-						</div>
-					</div>
-					<div class="row g-3 align-items-center">
-						<div class="col-auto">
-							<label for="codEdifici" class="col-form-label font-weight-bold"
-								data-th-text="#{formulari.filtre.programari.label.edifici}"></label>
-						</div>
-						<div class="col-auto">
-							<select id="codEdifici" name="codEdifici" class="form-control">
-								<option value="0" data-th-text="#{formulari.filtre.programari.select.tots.edificis}">
-								</option>
-								<th:block th:each="edifici : ${lEdificis}">
-									<option th:value="${edifici.codEdifici}" th:text="${edifici.descEdifici}"></option>
-								</th:block>
-							</select>
-						</div>
-					</div>
-					<div class="row g-3 align-items-center">
-						<div class="col-auto">
-							<label for="trimestres" class="col-form-label font-weight-bold mr-3 is-required"
-								data-th-text="#{formulari.filtre.programari.label.trimestres}"></label>
-
-							<label for="trim1" class="col-form-label font-weight-bold"
-								data-th-text="#{formulari.label.primer.trimestre.programari}"></label>
-							<input id="trim1" name="trim1" type="checkbox" class="mr-1" value="S">
-							<label for="trim2" class="col-form-label font-weight-bold"
-								data-th-text="#{formulari.label.segon.trimestre.programari}"></label>
-							<input id="trim2" name="trim2" type="checkbox" class="mr-1" value="S">
-							<label for="trim3" class="col-form-label font-weight-bold"
-								data-th-text="#{formulari.label.tercer.trimestre.programari}"></label>
-							<input id="trim3" name="trim3" type="checkbox" class="" value="S">
-							<span class="info-form-error info-filtre-programari-trimestre"
-								data-th-text="#{formulari.filtre.programari.trimestre.error}" hidden></span>
-						</div>
-
-					</div>
-					<div class="row g-3 align-items-center">
-						<div class="col-auto align-self-center">
-							<button id="filtrarProgramariBtn" type="submit" class="btn btn-success" tabindex="2"
-								data-th-text="#{formulari.filtre.programari.button}"></button>
-						</div>
-					</div>
-				</div>
+				<div th:replace="llistat/fragments/formFiltreLlistat :: formFiltreLlistat"> </div>
 			</form>
 		</div>
 
@@ -81,21 +27,7 @@
 		</div>
 		
 		<!-- Modal mostar detall petició -->
-		<div class="modal fade" id="modalDetallPeticio" tabindex="-1" role="dialog"
-			aria-labelledby="modalDetallPeticio" aria-hidden="true">
-			<div class="modal-dialog">
-				<div class="modal-content">
-					<div class="modal-header">
-						<button type="button" class="close" data-dismiss="modal"><span
-								aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
-						<h4 class="modal-title" id="myModalLabel"
-							data-th-text="#{llistat.programari.titol.modal.detall.peticio}"></h4>
-					</div>
-					<div class="modal-body">
-					</div>
-				</div>
-			</div>
-		</div>
+		<div th:replace="llistat/fragments/modalPeticio :: modalPeticio"> </div>
 	</div>
 
 </body>
