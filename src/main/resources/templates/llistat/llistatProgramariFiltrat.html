@@ -4,29 +4,27 @@
 <head></head>
 
 <body>
-	<div id="llistatProgramari" class="main-content">
-		<table id="lProgramariTable" class="display" style="width:100%">
+	<div id="llistat" class="main-content">
+		<table id="llistatTable" class="display" style="width:100%">
 			<thead>
 				<tr>
-					<th data-th-text="#{llistat.programari.columna.trimestre}"></th>
-					<th data-th-text="#{llistat.programari.columna.descripcio}"></th>
-					<th data-th-text="#{llistat.programari.columna.sistema.operatiu}"></th>
+					<th data-th-text="#{llistat.columna.trimestre}"></th>
+					<th data-th-text="#{llistat.columna.descripcio}"></th>
+					<th data-th-text="#{llistat.columna.sistema.operatiu}"></th>
 					<th th:if="${codEdifici == null}" data-th-text="#{llistat.programari.columna.edifici}"></th>
-					<th data-th-text="#{listat.programari.columna.observacions}"></th>
-					<th data-th-text="#{listat.programari.columna.peticio}"></th>
+					<th data-th-text="#{listat.columna.observacions}"></th>
+					<th data-th-text="#{listat.columna.peticio}"></th>
 				</tr>
 			</thead>
 			<tbody>
 				<th:block th:each="programari : ${lProgramari}">
-					<tr th:id="${'progr-' + programari.codProgramari}" class="programari-seleccionable">
+					<tr th:id="${'progr-' + programari.codProgramari}">
 						<td data-th-text="${programari.trimestre}"></td>
 						<td data-th-text="${programari.descProgramari}"></td>
 						<td data-th-text="${programari.descSistemaOperatiu}"></td>
 						<td th:if="${codEdifici == null}" data-th-text="${programari.descEdifici}"></td>
 						<td data-th-text="${programari.observacionsPeticio}"></td>
-						<td class="veure-peticio hover-pointer" th:data-url="@{/peticio/veure}"
-							th:data-peticio="${programari.codPeticio}"
-							th:title="#{llistat.programari.helper.veure.peticio}">Veure</td>
+						<td th:replace="llistat/fragments/veurePeticio :: veurePeticio(codPeticio=${programari.codPeticio})"></td>
 					</tr>
 				</th:block>
 			</tbody>

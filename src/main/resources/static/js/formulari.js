@@ -424,21 +424,21 @@ $("#espaiEstudiantsN").on("click", function() {
 // ----------------------
 
 
-// ----------- LLISTAT PROGRAMARI FILTRAT -----------------------
-// En fer clic al botó de llistar programari:
+// ----------- LLISTAT PROGRAMARI / ESPAI DE DISC FILTRAT -----------------------
+// En fer clic al botó de llistar:
 // 1.- Validarem qeu s'ha seleccionat algun trimestre
 // 2.- Farem crida ajax per filtrar els resultats
-$("#formFiltreProgramari").on({
+$("#formFiltreLlistat").on({
 	submit: function(event) {
 		event.preventDefault();
 		if (!$("input[name=trim1]").is(":checked") &&
 			!$("input[name=trim2]").is(":checked") &&
 			!$("input[name=trim3]").is(":checked")) {
 
-			$(".info-filtre-programari-trimestre").removeAttr("hidden").addClass("d-block");
+			$(".info-filtre-llistat-trimestre").removeAttr("hidden").addClass("d-block");
 		} else {
 			// Posem logo de loading...
-			$("#llistatProgramariInici").html('<div class="div-loading text-center"><img src="/nai/img/loading.gif"></div>');
+			$("#llistatInici").html('<div class="div-loading text-center"><img src="/nai/img/loading.gif"></div>');
 
 			// Preparem les dades que hem d'enviar
 			var formData = {
@@ -451,11 +451,11 @@ $("#formFiltreProgramari").on({
 			var url = $(this).attr("action");
 			$.get(url, formData)
 				.done(function(data) {
-					$("#llistatProgramariInici").html($(data).filter("#llistatProgramari").html());
-					$("#lProgramariTable").DataTable();
+					$("#llistatInici").html($(data).filter("#llistat").html());
+					$("#llistatTable").DataTable();
 				})
 				.fail(function(data) {
-					$("#llistatProgramariInici").html($(data));
+					$("#llistatInici").html($(data));
 				});
 		}
 	}
@@ -482,7 +482,6 @@ $("body").on("click", ".veure-peticio",
 				$("#modalDetallPeticio .modal-body").html("ERROR " + $(data));
 			});
 	});
-
 
 
 // --------------------------------------------------------------

@@ -4,31 +4,29 @@
 <head></head>
 
 <body>
-	<div id="llistatProgramari" class="main-content">
-		<table id="lProgramariTable" class="display" style="width:100%">
+	<div id="llistat" class="main-content">
+		<table id="llistatTable" class="display" style="width:100%">
 			<thead>
 				<tr>
-					<th data-th-text="#{llistat.espai.disc.columna.trimestre}"></th>
+					<th data-th-text="#{llistat.columna.trimestre}"></th>
 					<th data-th-text="#{llistat.espai.disc.columna.descripcio}"></th>
 					<th data-th-text="#{llistat.espai.disc.columna.mb.prof}"></th>
 					<th data-th-text="#{llistat.espai.disc.columna.mb.est}"></th>
-					<th th:if="${codEdifici == null}" data-th-text="#{llistat.programari.columna.edifici}"></th>
-					<th data-th-text="#{listat.programari.columna.observacions}"></th>
-					<th data-th-text="#{listat.programari.columna.peticio}"></th>
+					<th th:if="${codEdifici == null}" data-th-text="#{llistat.columna.edifici}"></th>
+					<th data-th-text="#{listat.columna.observacions}"></th>
+					<th data-th-text="#{listat.columna.peticio}"></th>
 				</tr>
 			</thead>
 			<tbody>
 				<th:block th:each="peticio : ${lPeticio}">
-					<tr th:id="${'peticio-' + peticio.codPeticio}" class="programari-seleccionable">
+					<tr th:id="${'peticio-' + peticio.codPeticio}">
 						<td data-th-text="${peticio.trimestre}"></td>
 						<td data-th-text="${peticio.codAssignatura + ' - ' + peticio.descAssignatura}"></td>
 						<td data-th-text="${peticio.mBProf}"></td>
 						<td data-th-text="${peticio.mBEst}"></td>
 						<td th:if="${codEdifici == null}" data-th-text="${peticio.edifici.descEdifici}"></td>
 						<td data-th-text="${peticio.observacionsEspai}"></td>
-						<td class="veure-peticio hover-pointer" th:data-url="@{/peticio/veure}"
-							th:data-peticio="${peticio.codPeticio}"
-							th:title="#{llistat.espai.disc.helper.veure.peticio}">Veure</td>
+						<td th:replace="llistat/fragments/veurePeticio :: veurePeticio(codPeticio=${peticio.codPeticio})"></td>
 					</tr>
 				</th:block>
 			</tbody>
