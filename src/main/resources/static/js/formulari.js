@@ -33,7 +33,7 @@ $("#cercaAssigBtn").on({
 					$(".info-cerca-assig").removeAttr("hidden");
 				} else {
 					$("#modalCercaAssig .modal-body").html($(data).filter("#lAssignatures").html());
-					$("#lAssignaturesTable").DataTable();
+					$("#lAssignaturesTable").DataTable(dataTableAssignaturesOptions);
 					$(".info-cerca-assig").attr("hidden", "hidden");
 					$("#modalCercaAssig").modal("toggle");
 					// Buidem el camp de cerca
@@ -46,7 +46,6 @@ $("#cercaAssigBtn").on({
 		}
 	}
 });
-
 
 
 // En fer clic en una assignatura del modal, s'omple automàticament la informació en el formulari i es tanca el modal
@@ -174,7 +173,7 @@ $("#cercaProfeNisBtn").on({
 	click: function(event) {
 		event.preventDefault();
 		// Posem animació de càrrega de dades
-		$("#modalCercaProfessors .modal-body .resultats-cerca").html('<div class="div-loading text-center"><img src="img/loading.gif"></div>');
+		$("#modalCercaProfessors .modal-body .resultats-cerca").html(loadingImg);
 		var url = "cercadorProfessorsRest/cercaProfessor?nis=" + $("#professorSearchNis").val() + "&nom=" + $("#professorSearchNom").val() + "&cogNom1=" + $("#professorSearchCognom1").val() + "&cogNom2=" + $("#professorSearchCognom2").val();
 		$.get(url, function(data) {
 			var numResultats = $(data).filter("#total-professors").text();
@@ -188,7 +187,7 @@ $("#cercaProfeNisBtn").on({
 				// omplim el modal amb el resultat en format DataTable
 				$(".info-cerca-professors").attr("hidden", "hidden");
 				$("#modalCercaProfessors .modal-body .resultats-cerca").html($(data).filter("#lProfessors").html());
-				$("#lProfessorsTable").DataTable();
+				$("#lProfessorsTable").DataTable(dataTableProfessorsOptions);
 			}
 		});
 	}
@@ -438,7 +437,7 @@ $("#formFiltreLlistat").on({
 			$(".info-filtre-llistat-trimestre").removeAttr("hidden").addClass("d-block");
 		} else {
 			// Posem logo de loading...
-			$("#llistatInici").html('<div class="div-loading text-center"><img src="/nai/img/loading.gif"></div>');
+			$("#llistatInici").html(loadingImg);
 
 			// Preparem les dades que hem d'enviar
 			var formData = {
@@ -452,7 +451,7 @@ $("#formFiltreLlistat").on({
 			$.get(url, formData)
 				.done(function(data) {
 					$("#llistatInici").html($(data).filter("#llistat").html());
-					$("#llistatTable").DataTable();
+					$("#llistatTable").DataTable(dataTableOptions);
 				})
 				.fail(function(data) {
 					$("#llistatInici").html($(data));
@@ -499,7 +498,10 @@ $(document).ready(function() {
 
 });
 
+
+/* --- Imatge de loading --- */
 var loadingImg = '<div class="div-loading text-center"><img src="/nai/img/loading.gif"></div>';
+
 
 function carregaDadesUsuari(nis, desti) {
 	var url = "cercadorProfessorsRest/cercaDirectori?nis=" + nis;
@@ -519,3 +521,25 @@ function carregaDadesUsuari(nis, desti) {
 	});
 
 }
+
+
+/* ------ Opcions de DataTables ------- */
+var languageDataTables = {url: '/nai/js/dataTable/ca.json'};
+ 
+
+var dataTableAssignaturesOptions = {
+	language: languageDataTables,
+
+}
+var dataTableProfessorsOptions = {
+	language: languageDataTables
+}
+var dataTableOptions = {
+	language: languageDataTables,
+	layout: {
+        top: {
+            buttons: ['excel', 'pdf']
+        }
+    }
+}
+/* ----------------------------------- */

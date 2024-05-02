@@ -11,7 +11,7 @@
 					<th data-th-text="#{llistat.columna.trimestre}"></th>
 					<th data-th-text="#{llistat.columna.descripcio}"></th>
 					<th data-th-text="#{llistat.columna.sistema.operatiu}"></th>
-					<th th:if="${codEdifici == null}" data-th-text="#{llistat.programari.columna.edifici}"></th>
+					<th th:if="${codEdifici == null}" data-th-text="#{llistat.columna.edifici}"></th>
 					<th data-th-text="#{listat.columna.observacions}"></th>
 					<th data-th-text="#{listat.columna.peticio}"></th>
 				</tr>
@@ -19,12 +19,12 @@
 			<tbody>
 				<th:block th:each="programari : ${lProgramari}">
 					<tr th:id="${'progr-' + programari.codProgramari}">
-						<td data-th-text="${programari.trimestre}"></td>
+						<td data-th-text="${programari.trimestre}" class="text-center"></td>
 						<td data-th-text="${programari.descProgramari}"></td>
 						<td data-th-text="${programari.descSistemaOperatiu}"></td>
 						<td th:if="${codEdifici == null}" data-th-text="${programari.descEdifici}"></td>
 						<td data-th-text="${programari.observacionsPeticio}"></td>
-						<td th:replace="llistat/fragments/veurePeticio :: veurePeticio(codPeticio=${programari.codPeticio})"></td>
+						<td th:replace="llistat/fragments/btnVeurePeticio :: btnVeurePeticio(codPeticio=${programari.codPeticio})"></td>
 					</tr>
 				</th:block>
 			</tbody>

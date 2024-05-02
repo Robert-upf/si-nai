@@ -517,16 +517,20 @@ textarea#observacionsProgr, textarea#observacionsEspai{
 .header-filtre-llistat{
     padding: 20px 0px;
     background-color: rgba(0,0,0,.03);
+    border: 1px solid darkgrey;
 }
 .hover-pointer:hover{
 	cursor:pointer;
 }
 
+#llistatInici{
+	padding-top: 20px;
+}
 
 /* Amplada del modal del detall de la petició */
 @media (min-width: 576px){
 	#modalDetallPeticio .modal-dialog {
-	    max-width: 980px;
+	    max-width: 1080px;
 	}
 }
 
