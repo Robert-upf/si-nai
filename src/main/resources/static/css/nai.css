@@ -378,6 +378,7 @@ button.btn.btn-success:focus {
 
 #lAssignaturesTable_wrapper{
 	font-size: smaller;
+	width: 100%;
 }
 
 #lAssignaturesTable td:hover{
@@ -401,6 +402,7 @@ button.btn.btn-success:focus {
 
 #lProfessorsTable_wrapper{
 	font-size: smaller;
+	width:100%;
 }
 
 /* Amplada del modal de la llista de professors */
