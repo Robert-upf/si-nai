@@ -16,6 +16,7 @@ $("#assignaturaSearch").on({
 // Si no hi ha cap ...
 $("#cercaAssigBtn").on({
 	click: function(event) {
+		$(".assig-appear").removeClass("appear");
 		event.preventDefault();
 		var criteriCerca = $("#assignaturaSearch").val();
 		var url = $(this).attr("data-url") + "?criteriCerca=" + criteriCerca;
@@ -141,11 +142,13 @@ $("#formFormulariAlta .card").on("click", function() {
 
 function omplirDadesAssignatura(selector) {
 	// Omplim dades que es veuen per pantalla
-	$("#cod-assignatura").text($(selector).find(".cod-assignatura").text()).removeClass("appear").addClass("appear");
-	$("#desc-assignatura").text($(selector).find(".desc-assignatura").text()).removeClass("appear").addClass("appear");
-	$("#centre-assignatura").text($(selector).find(".centre-assignatura").text()).removeClass("appear").addClass("appear");
-	$("#estudi-assignatura").text($(selector).find(".estudi-assignatura").text()).removeClass("appear").addClass("appear");
+	$(".assig-appear").addClass("appear");
 
+	$("#cod-assignatura").text($(selector).find(".cod-assignatura").text());
+	$("#desc-assignatura").text($(selector).find(".desc-assignatura").text());
+	$("#centre-assignatura").text($(selector).find(".centre-assignatura").text());
+	$("#estudi-assignatura").text($(selector).find(".estudi-assignatura").text());
+	
 	// Els camps hidden que hem de recuperar després
 	$("#codAssignatura").attr("value", $(selector).find(".cod-assignatura").text());
 	$("#descAssignatura").attr("value", $(selector).find(".desc-assignatura").text());
@@ -500,7 +503,7 @@ $(document).ready(function() {
 	}
 
 	// Mostrar missatge informatiu en obrir el formulari
-	$("#modalMissatgeInformatiu").modal("toggle");
+	$("#modalMissatgeInformatiu").modal({backdrop: "static",keyboard: false}).modal("toggle");
 
 });
 
