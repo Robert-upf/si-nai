@@ -42,7 +42,7 @@
 									data-th-text="#{formulari.assignatura.requerida}" hidden></span>
 							</div>
 							<div class="col-auto">
-								<button id="cercaAssigBtn" class="btn btn-success" tabindex="2"
+								<button id="cercaAssigBtn" class="btn btn-success" th:data-url="@{/assignatura/cerca}" tabindex="2"
 									data-th-text="#{formulari.cerca.assignatura.button}"></button>
 							</div>
 						</div>
@@ -120,7 +120,7 @@
 				<!-- PROFESSORS -->
 				<div id="cardProfessors" class="card">
 					<h5 class="card-header" data-th-text="#{formulari.titol.professors}"></h5>
-					<div id="professors" class="card-body">
+					<div id="professors" class="card-body" th:data-url="@{/cercadorProfessorsRest/cercaDirectori}">
 						<span class="info-form-error info-llista-professors"
 							data-th-text="#{formulari.no.professors.afegits}" hidden></span>
 						<div class="row professor-head font-weight-bold">
@@ -358,7 +358,7 @@
 						</div>
 						<div class="row center">
 							<div class="col-auto align-self-center">
-								<button id="cercaProfeNisBtn" class="btn btn-success" tabindex="2"
+								<button id="cercaProfeNisBtn" class="btn btn-success" th:data-url="@{/cercadorProfessorsRest/cercaProfessor}" tabindex="2"
 									data-th-text="#{formulari.cerca.professor.button}"></button>
 								<br>
 								<span class="info-form-error info-cerca-professors"

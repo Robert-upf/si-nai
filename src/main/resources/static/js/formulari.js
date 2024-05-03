@@ -18,9 +18,9 @@ $("#cercaAssigBtn").on({
 	click: function(event) {
 		event.preventDefault();
 		var criteriCerca = $("#assignaturaSearch").val();
+		var url = $(this).attr("data-url") + "?criteriCerca=" + criteriCerca;
 		if (criteriCerca.length > 2) {
 			$(".info-criteri-cerca-assig-curt").attr("hidden", "hidden");
-			var url = "assignatura/cerca?criteriCerca=" + criteriCerca;
 			$.get(url, function(data) {
 				var numResultats = $(data).filter("#total-assignatures").text();
 				if (numResultats == "1") {
@@ -174,7 +174,7 @@ $("#cercaProfeNisBtn").on({
 		event.preventDefault();
 		// Posem animació de càrrega de dades
 		$("#modalCercaProfessors .modal-body .resultats-cerca").html(loadingImg);
-		var url = "cercadorProfessorsRest/cercaProfessor?nis=" + $("#professorSearchNis").val() + "&nom=" + $("#professorSearchNom").val() + "&cogNom1=" + $("#professorSearchCognom1").val() + "&cogNom2=" + $("#professorSearchCognom2").val();
+		var url = $(this).attr("data-url") + "?nis=" + $("#professorSearchNis").val() + "&nom=" + $("#professorSearchNom").val() + "&cogNom1=" + $("#professorSearchCognom1").val() + "&cogNom2=" + $("#professorSearchCognom2").val();
 		$.get(url, function(data) {
 			var numResultats = $(data).filter("#total-professors").text();
 			console.info(numResultats);
@@ -198,7 +198,7 @@ $("#cercaProfeNisBtn").on({
 $("body").on("click", ".professor-seleccionable",
 	function() {
 		var nis = $(this).attr("data-nis");
-		url = "cercadorProfessorsRest/cercaDirectori?nis=" + nis;
+		var url = $(this).parent().parent().attr("data-url") + "?nis=" + nis;
 		$.get(url, function(data) {
 			if (typeof data == "object") {
 				var dadesProfessor = $(data)[0];
@@ -510,7 +510,7 @@ var loadingImg = '<div class="div-loading text-center"><img src="/nai/img/loadin
 
 
 function carregaDadesUsuari(nis, desti) {
-	var url = "cercadorProfessorsRest/cercaDirectori?nis=" + nis;
+	var url = $("#professors").attr("data-url") + "?nis=" + nis;
 	$.get(url, function(data) {
 		if (typeof data == "object") {
 			var dadesProfessor = $(data)[0];
