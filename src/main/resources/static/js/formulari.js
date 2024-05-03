@@ -451,7 +451,13 @@ $("#formFiltreLlistat").on({
 			$.get(url, formData)
 				.done(function(data) {
 					$("#llistatInici").html($(data).filter("#llistat").html());
-					$("#llistatTable").DataTable(dataTableOptions);
+					var tipusLlistat = $(data).filter("#llistat").find("#llistatTable").attr("data-tipus-llistat");
+					console.log("tipusLlistat: " + tipusLlistat);
+					if (tipusLlistat == "espai"){
+						$("#llistatTable").DataTable(dataTableEspaiDiscOptions);
+					}else{ // tipusLlistat == "programari"
+						$("#llistatTable").DataTable(dataTableProgramariOptions);
+					}
 				})
 				.fail(function(data) {
 					$("#llistatInici").html($(data));
@@ -525,8 +531,36 @@ function carregaDadesUsuari(nis, desti) {
 
 /* ------ Opcions de DataTables ------- */
 var languageDataTables = {url: '/nai/js/dataTable/ca.json'};
+var buttonsProgramari = [
+                {
+                    extend: 'excelHtml5',
+                    exportOptions: {
+                        columns: [0, 1, 2, 3]
+                    }
+                },
+                {
+                    extend: 'pdfHtml5',
+                    exportOptions: {
+                        columns: [0, 1, 2, 3]
+                    }
+                }
+            ];
  
-
+var buttonsEspaiDisc = [
+                {
+                    extend: 'excelHtml5',
+                    exportOptions: {
+                        columns: [0, 1, 2, 3, 4]
+                    }
+                },
+                {
+                    extend: 'pdfHtml5',
+                    exportOptions: {
+                        columns: [0, 1, 2, 3, 4]
+                    }
+                }
+            ];
+            
 var dataTableAssignaturesOptions = {
 	language: languageDataTables,
 
@@ -534,11 +568,19 @@ var dataTableAssignaturesOptions = {
 var dataTableProfessorsOptions = {
 	language: languageDataTables
 }
-var dataTableOptions = {
+var dataTableProgramariOptions = {
 	language: languageDataTables,
 	layout: {
-        top: {
-            buttons: ['excel', 'pdf']
+        bottom2: {
+            buttons: buttonsProgramari
+        }
+    }
+}
+var dataTableEspaiDiscOptions = {
+	language: languageDataTables,
+	layout: {
+        bottom2: {
+            buttons: buttonsEspaiDisc
         }
     }
 }
