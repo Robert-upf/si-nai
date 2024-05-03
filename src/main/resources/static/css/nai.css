@@ -336,6 +336,16 @@ input[type="radio"]:checked {
     color: #353430;
 }
 
+/* -------------- */
+/* ---- Menú ---- */
+/* -------------- */
+#llistats-collapse li a span{
+	padding-left: 20px;
+}
+#llistats-collapse{ 
+	background-color: #f7f7f7;
+}
+
 /*-----------------*/
 /**** Formulari ****/
 /*-----------------*/
