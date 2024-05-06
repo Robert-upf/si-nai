@@ -106,7 +106,7 @@ public class DefaultController {
        	Professor oProfessor = professorService.cercarProfessorPerCodProfessor(1);
     	log.info("*********************** PROVA PROFESSOR *************************");
         if(oProfessor != null) {
-            log.info("Professor amb cod_professor 1 = " + oProfessor.getNom() + " " + oProfessor.getCognom1() + " " + oProfessor.getCognom2());
+            log.info("Professor amb cod_professor 1 = " + oProfessor.getNomComplet());
         };
         log.info("*******************************************************");
 
@@ -117,6 +117,7 @@ public class DefaultController {
             log.info("Peticio amb cod_peticio 1 = Assig:" + oPeticio.getDescAssignatura() + ", Centre: " + oPeticio.getDescEstudi() + ", codAssignatura: " + oPeticio.getCodAssignatura());
         };
         log.info("*******************************************************");
+        
         
         SistemaOperatiuCurs oSistemaOperatiuCurs = sistemaOperatiuCursService.cercarSistemaOperatiuCursPerCodSistemaOperatiuCurs(1);
     	log.info("*********************** PROVA SISTEMA OPERATIU CURS *************************");
@@ -146,7 +147,7 @@ public class DefaultController {
         };
         log.info("*******************************************************");   
         
-        List<Assignatura> lAssignatures = assignaturaService.cercarAssignaturesPerCodAssignatura(20853);
+        List<Assignatura> lAssignatures = assignaturaService.cercarAssignaturesPerCodAssignatura("20853");
     	log.info("*********************** PROVA ASSIGNATURA 1 *************************");
         if(lAssignatures != null) {
         	log.info("Assignatures amb cod_assignatura 20853"); 
@@ -157,7 +158,7 @@ public class DefaultController {
         log.info("*******************************************************");  
         
         
-        Assignatura oAssignatura = assignaturaService.cercarAssignatura(2023, 335, 3353, 20027);
+        Assignatura oAssignatura = assignaturaService.cercarAssignatura(2023, "335", "3353", "20027");
     	log.info("*********************** PROVA ASSIGNATURA 2 *************************");
         if(oAssignatura != null) {
             log.info("Assignatura amb cod_assignatura 20001 = " + oAssignatura.getDescAssignatura() + ", " + oAssignatura.getDescEstudi());

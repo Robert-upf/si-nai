@@ -27,13 +27,18 @@ public class AssignaturaServiceImpl implements AssignaturaService {
     private AssignaturaRepository assignaturaRepository; 
      
     @Override
-    public Assignatura cercarAssignatura(Integer anyAcademic, Integer codCentre, Integer codEstudi, Integer codAssignatura) {
+    public Assignatura cercarAssignatura(Integer anyAcademic, String codCentre, String codEstudi, String codAssignatura) {
     	return assignaturaRepository.findOneByAnyAcademicAndCodCentreAndCodEstudiAndCodAssignatura(anyAcademic, codCentre, codEstudi, codAssignatura);
     }
     
     @Override
-    public List<Assignatura> cercarAssignaturesPerCodAssignatura(Integer codAssignatura) {   
+    public List<Assignatura> cercarAssignaturesPerCodAssignatura(String codAssignatura) {   
     	return assignaturaRepository.findByCodAssignatura(codAssignatura);
     }
+
+	@Override
+	public List<Assignatura> cercarAssignaturesPerCodiODescripcio(String codAssignatura, String descAssignatura) {
+		return assignaturaRepository.findByCodAssignaturaOrDescAssignaturaIgnoreCaseContaining(codAssignatura, descAssignatura);
+	}
     
 }

@@ -1,5 +1,7 @@
 package edu.upf.nai.repository;
  
+import java.util.List;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
@@ -14,5 +16,8 @@ public interface ProgramariSistemaOperatiuRepository extends JpaRepository<Progr
      
     @Transactional(readOnly = true)
     public ProgramariSistemaOperatiu findOneByCodProgramariSistemaOperatiu(@Param("codProgramariSistemaOperatiu") Integer codProgramariSistemaOperatiu);
+    
+    @Transactional(readOnly = true)
+    public List<ProgramariSistemaOperatiu> findByCodProgramari(@Param("codProgramar") Integer codProgramari);
 	
 }

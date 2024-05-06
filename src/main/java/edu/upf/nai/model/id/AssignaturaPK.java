@@ -18,15 +18,15 @@ public class AssignaturaPK implements Serializable{
 
     private Integer anyAcademic;
 	
-	private Integer codCentre;
+	private String codCentre;
 		
-	private Integer codEstudi;
+	private String codEstudi;
 	
-	private Integer codAssignatura;
+	private String codAssignatura;
 
 	public AssignaturaPK(){}
 	
-	public AssignaturaPK(Integer anyAcademic, Integer codCentre, Integer codEstudi, Integer codAssignatura) {
+	public AssignaturaPK(Integer anyAcademic, String codCentre, String codEstudi, String codAssignatura) {
 		this.anyAcademic = anyAcademic;
 		this.codCentre = codCentre;
 		this.codEstudi = codEstudi;

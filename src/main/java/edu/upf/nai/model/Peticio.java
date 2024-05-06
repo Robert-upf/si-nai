@@ -11,11 +11,15 @@ import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import javax.persistence.OneToMany;
+import javax.persistence.PrePersist;
+import javax.persistence.PreUpdate;
 import javax.persistence.SequenceGenerator;
 import javax.persistence.Table;
 
 import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.security.core.context.SecurityContextHolder;
 
+import edu.upf.nai.security.UserDetailsImpl;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NonNull;
@@ -41,37 +45,49 @@ public class Peticio {
 	private Integer codEdifici;
 
 	@Column(name = "cod_centre")
-	private Integer codCentre;
+	private String codCentre;
 	
 	@Column(name = "desc_Centre")
 	private String descCentre;
 	
 	@Column(name = "cod_estudi")
-	private Integer codEstudi;		
+	private String codEstudi;		
 	
 	@Column(name = "desc_estudi")
 	private String descEstudi;	
 
 	@Column(name = "cod_assignatura")
-	private Integer codAssignatura;		
+	private String codAssignatura;		
 	
 	@Column(name = "desc_Assignatura")
 	private String descAssignatura;
 	
 	@Column(name = "espai_servidor_prof_sn")
-	private String espaiServidorProfSn;
+	private String espaiServidorProfSN;
 	
 	@Column(name = "mb_espai_servidor_prof")
-	private Integer mbEspaiServidorProf;
+	private Integer mBEspaiServidorProf;
 	
 	@Column(name = "espai_servidor_est_sn")
-	private String espaiServidorEstSn;
+	private String espaiServidorEstSN;
 	
 	@Column(name = "mb_espai_servidor_est")
-	private Integer mbEspaiServidorEst;
+	private Integer mBEspaiServidorEst;
+
+	@Column(name = "espai_servidor_trimestre1_sn")
+	private String espaiServidorTrimestre1SN;
 	
-	@Column(name = "altres_requeriments")
-	private String altresRerqueriments;	
+	@Column(name = "espai_servidor_trimestre2_sn")
+	private String espaiServidorTrimestre2SN;
+	
+	@Column(name = "espai_servidor_trimestre3_sn")
+	private String espaiServidorTrimestre3SN;
+	
+	@Column(name = "observacions_espai_servidor")
+	private String observacionsEspaiServidor;
+	
+	@Column(name = "observacions_programari")
+	private String observacionsProgramari;
 	
 	@NonNull
 	@Column(name = "useralta")
@@ -102,5 +118,26 @@ public class Peticio {
 	@ManyToOne
     @JoinColumn(name = "cod_edifici", referencedColumnName = "cod_edifici", insertable=false, updatable=false)
     private Edifici edifici;
+	
+    /************************************************************
+     * Mètode que actualitza les dates d'alta i modificació
+     ************************************************************/
+	@PrePersist
+	public void onPrePersist() {
+		UserDetailsImpl upfUserDetails = (UserDetailsImpl) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+		if (upfUserDetails != null) {
+			setUseralta(upfUserDetails.getIdUsuari());
+		}
+		setDataalta(LocalDateTime.now());
+	}
+	
+	@PreUpdate
+	public void onPreUpdate() {
+		UserDetailsImpl upfUserDetails = (UserDetailsImpl) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+		if (upfUserDetails != null) {
+			setUsermodi(upfUserDetails.getIdUsuari());
+		}
+		setDatamodi(LocalDateTime.now());
+	}	
     
 }

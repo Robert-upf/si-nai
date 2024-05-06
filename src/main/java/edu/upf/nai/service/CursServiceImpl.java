@@ -1,5 +1,7 @@
 package edu.upf.nai.service;
  
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Configurable;
 import org.springframework.stereotype.Service;
@@ -32,6 +34,11 @@ public class CursServiceImpl implements CursService {
 	@Override
 	public Curs getCursDefecteSn(String cursDefecte) {
 		return cursRepository.findOneByCursDefecteSn(cursDefecte);
+	}
+
+	@Override
+	public List<Curs> getCursosVisiblesSn(String visibleSn) {
+		return cursRepository.findByVisibleSnOrderByCodCursDesc(visibleSn);
 	}
     
 }

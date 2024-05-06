@@ -15,8 +15,12 @@ import edu.upf.nai.model.id.AssignaturaPK;
 public interface AssignaturaRepository extends JpaRepository<Assignatura, AssignaturaPK> {
      
     @Transactional(readOnly = true)
-    public Assignatura findOneByAnyAcademicAndCodCentreAndCodEstudiAndCodAssignatura(@Param("anyAcademic") Integer anyAcademic, @Param("codCentre") Integer codCentre, @Param("codEstudi") Integer codEstudi, @Param("codAssignatura") Integer codAssignatura);
+    public Assignatura findOneByAnyAcademicAndCodCentreAndCodEstudiAndCodAssignatura(@Param("anyAcademic") Integer anyAcademic, @Param("codCentre") String codCentre, @Param("codEstudi") String codEstudi, @Param("codAssignatura") String codAssignatura);
     
     @Transactional(readOnly = true)
-    public List<Assignatura> findByCodAssignatura(@Param("codAssignatura") Integer codAssignatura);    
+    public List<Assignatura> findByCodAssignatura(@Param("codAssignatura") String codAssignatura);
+    
+    @Transactional(readOnly = true)
+    public List<Assignatura> findByCodAssignaturaOrDescAssignaturaIgnoreCaseContaining(@Param("codAssignatura") String codAssignatura,@Param("descAssignatura") String descdAssignatura);
+    
 }

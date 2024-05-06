@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout}">
+
+<head>
+	<meta charset="UTF-8">
+</head>
+
+<body>
+
+	<div layout:fragment="content" class="container">
+
+		<div class="main-content">
+
+			<div class="row container text-left">
+				<div class="col-lg-12">
+					<h1 data-th-text="#{formulari.titol} + ' ' + ${cursAcademic.cursAcademic}"></h1>
+					<h2 data-th-text="#{formulari.subtitol}"></h2>
+					<p data-th-text="#{formulari.textInformatiu}"></p>
+				</div>
+			</div>
+
+			<form id="formFormulariAlta" data-th-action="@{/formNai/alta}" data-th-object="${formulariNaiAltaForm}"
+				data-th-method="post">
+				<!-- ASSIGNATURA i EDIFCI -->
+				<div id="cardAssignatura" class="card">
+					<h5 class="card-header" data-th-text="#{formulari.titol.assig.edifici}"></h5>
+					<div class="card-body">
+						<div class="row">
+							<div class="col-auto">
+								<label for="assignaturaSearch" class="col-form-label is-required"
+									data-th-text="#{formulari.label.cerca.assig}"></label>
+							</div>
+							<div class="col-auto">
+								<input id="assignaturaSearch" type="text" class="form-control" tabindex="1">
+								<span class="info-form-error info-cerca-assig"
+									data-th-text="#{formulari.no.assignatures.trobades}" hidden></span>
+								<span class="info-form-error info-criteri-cerca-assig-curt"
+									data-th-text="#{formulari.criteri.cerca.assignatures.curt}" hidden></span>
+								<br>
+								<span class="info-form-error info-assig-requerit"
+									data-th-text="#{formulari.assignatura.requerida}" hidden></span>
+							</div>
+							<div class="col-auto">
+								<button id="cercaAssigBtn" class="btn btn-success" th:data-url="@{/assignatura/cerca}" tabindex="2"
+									data-th-text="#{formulari.cerca.assignatura.button}"></button>
+							</div>
+						</div>
+						<div class="row assig-appear">
+							<div class="col-2">
+								<label for="cod-assignatura" class="col-form-label font-weight-bold"
+									data-th-text="#{formulari.label.codi}"></label>
+							</div>
+							<div class="col-auto">
+								<span id="cod-assignatura"></span>
+							</div>
+						</div>
+						<div class="row assig-appear">
+							<div class="col-2">
+								<label for="assignatura" class="col-form-label font-weight-bold"
+									data-th-text="#{formulari.label.assig}"></label>
+							</div>
+							<div class="col-auto">
+								<span id="desc-assignatura"></span>
+							</div>
+						</div>
+						<div class="row assig-appear">
+							<div class="col-2">
+								<label class="col-form-label font-weight-bold"
+									data-th-text="#{formulari.label.centre}"></label>
+							</div>
+							<div class="col-auto">
+								<span id="centre-assignatura"></span>
+							</div>
+						</div>
+						<div class="row assig-appear">
+							<div class="col-2">
+								<label class="col-form-label font-weight-bold"
+									data-th-text="#{formulari.label.estudi}"></label>
+							</div>
+							<div class="col-auto">
+								<span id="estudi-assignatura"></span>
+							</div>
+						</div>
+						<div class="row g-3 align-items-center">
+							<div class="col-auto">
+								<label for="edificiAssig" class="col-form-label font-weight-bold is-required"
+									data-th-text="#{formulari.label.edificiAssig}"></label>
+							</div>
+							<div class="col-auto">
+								<!-- afegim aquí els camps que necessitem recuperar com a hidden -->
+								<input type="text" class="form-control" id="codCurs" name="codCurs" readonly hidden
+									th:value="${cursAcademic.codCurs}">
+								<input type="text" class="form-control" id="codCentre" name="codCentre"
+									th:field="*{codCentre}" readonly hidden>
+								<input type="text" class="form-control" id="descCentre" name="descCentre"
+									th:field="*{descCentre}" readonly hidden>
+								<input type="text" class="form-control" id="codEstudi" name="codEstudi"
+									th:field="*{codEstudi}" readonly hidden>
+								<input type="text" class="form-control" id="descEstudi" name="descEstudi"
+									th:field="*{descEstudi}" readonly hidden>
+								<input type="text" class="form-control" id="codAssignatura" name="codAssignatura"
+									th:field="*{codAssignatura}" readonly hidden>
+								<input type="text" class="form-control" id="descAssignatura" name="descAssignatura"
+									th:field="*{descAssignatura}" readonly hidden>
+								<select id="edificiAssig" class="form-control" th:field="*{codEdificiAssig}">
+									<option value="0" data-th-text="#{formulari.selecciona.edifici}"></option>
+									<th:block th:each="edifici : ${edificis}">
+										<option th:value="${edifici.codEdifici}" th:text="${edifici.descEdifici}">
+										</option>
+									</th:block>
+								</select>
+								<span class="info-form-error info-edifici-requerit"
+									data-th-text="#{formulari.edifici.requerit}" hidden></span>
+							</div>
+						</div>
+					</div>
+				</div>
+				<br>
+				<!-- PROFESSORS -->
+				<div id="cardProfessors" class="card">
+					<h5 class="card-header" data-th-text="#{formulari.titol.professors}"></h5>
+					<div id="professors" class="card-body" th:data-url="@{/cercadorProfessorsRest/cercaDirectori}">
+						<span class="info-form-error info-llista-professors"
+							data-th-text="#{formulari.no.professors.afegits}" hidden></span>
+						<div class="row professor-head font-weight-bold">
+							<div class="col-3 nom-professor" data-th-text="#{formulari.label.nom.professor}"></div>
+							<div class="col-1 nis-professor" data-th-text="#{formulari.label.nis.professor}"></div>
+							<div class="col-2 telefon-professor" data-th-text="#{formulari.label.telefon.professor}">
+							</div>
+							<div class="col-2 despatx-professor" data-th-text="#{formulari.label.despatx.professor}">
+							</div>
+							<div class="col-3 email-professor" data-th-text="#{formulari.label.email.professor}"></div>
+						</div>
+						<div class="row professor">
+							<div class="col-3 nom-professor align-self-center"><span
+									data-th-text="${dadesProf.nomComplet}"></span><input name="lNomProfessor"
+									type="text" class="form-control d-none" data-th-value="${dadesProf.nomComplet}">
+							</div>
+							<div class="col-1 nis-professor align-self-center"><span
+									data-th-text="${dadesProf.nis}"></span><input name="lNisProfessor" type="text"
+									class="form-control d-none" data-th-value="${dadesProf.nis}"></div>
+							<div class="col-2 telefon-professor align-self-center"><input name="lTelefonProfessor"
+									type="text" class="form-control" data-th-value="${dadesProf.telefon}"></div>
+							<div class="col-2 despatx-professor align-self-center"><input name="lDespatxProfessor"
+									type="text" class="form-control" data-th-value="${dadesProf.despatx}"></div>
+							<div class="col-3 email-professor align-self-center"><input name="lEmailProfessor"
+									type="email" class="form-control" data-th-value="${dadesProf.eMail}"></div>
+							<div class="col-1 nis-professor align-self-center"><button
+									class="btn btn-primary eliminarProfessorBtn"
+									data-th-text="#{formulari.eliminar.professor.button}"></button></div>
+						</div>
+					</div>
+					<div class="row pb-3">
+						<div class="col-auto align-self-center">
+							<button id="afegirProfessorBtn" class="btn btn-success"
+								data-th-text="#{formulari.label.afegir.professor.button}"></button>
+						</div>
+					</div>
+				</div>
+				<br>
+				<!-- PROGRAMARI -->
+				<div id="cardProgramari" class="card">
+					<h5 class="card-header" data-th-text="#{formulari.titol.programari}"></h5>
+					<div id="programari" class="card-body">
+						<span class="info-form info-llista-programari"
+							data-th-text="#{formulari.no.programari.afegit}"></span>
+						<div class="row programari-head font-weight-bold" hidden>
+							<div class="col-5 titol-programari align-self-center">
+								<span data-th-text="#{formulari.label.nom.programari}"></span>
+							</div>
+							<div class="col-3 text-center align-self-center">
+								<span data-th-text="#{formulari.label.trimestres.programari}"></span><br>
+								<span class="text-mes-petit"
+									data-th-text="#{formulari.label.info.trimestres.programari}"></span><br>
+								<span class="text-col-trimestre"
+									data-th-text="#{formulari.label.primer.trimestre.programari}"></span>
+								<span class="text-col-trimestre"
+									data-th-text="#{formulari.label.segon.trimestre.programari}"></span>
+								<span class="text-col-trimestre"
+									data-th-text="#{formulari.label.tercer.trimestre.programari}"></span>
+							</div>
+							<div class="col-3 sos-programari text-center align-self-center">
+								<span data-th-text="#{formulari.label.sos.programari}"></span><br>
+								<span class="text-mes-petit"
+									data-th-text="#{formulari.label.info.sos.programari}"></span><br>
+							</div>
+						</div>
+						<div class="row programari programari-zebrat" hidden>
+							<div class="col-5 nom-programari align-self-center"><input name="lProgramari" type="text"
+									class="form-control"></div>
+							<div class="col-3 trimestres-programari align-self-center">
+								<input name="lTrim1" type="checkbox" class="form-control" value="1">
+								<input name="lTrim2" type="checkbox" class="form-control" value="2">
+								<input name="lTrim3" type="checkbox" class="form-control" value="3">
+								<input name="lTrim" type="text" hidden value="NNN">
+							</div>
+							<div class="col-3 sos-programari align-self-center">
+								<th:block th:each="SODisponible,index : ${SODisponibles}">
+									<span class="text-col-so" data-th-text="${SODisponible['value']}"></span>
+									<input name="lSO" data-th-value="${SODisponible['key']}" type="checkbox"
+										class="form-control">
+								</th:block>
+								<input name="lSOs" type="text" hidden value="">
+							</div>
+							<div class="col-1 eliminar-programari align-self-center"><button
+									class="btn btn-primary eliminarProgramariBtn"
+									data-th-text="#{formulari.eliminar.programari.button}"></button></div>
+						</div>
+						<span class="info-form-error info-programari-demanat"
+							data-th-text="#{formulari.programari.error}" hidden></span>
+						<br>
+						<div class="row programari-zebrat observacions-progr" hidden>
+							<div class="col-2 align-self-center">
+								<label class="col-form-label font-weight-bold"
+									data-th-text="#{formulari.label.observacions}"></label>
+							</div>
+							<div class="col-10 align-self-center">
+								<textarea id="observacionsProgr" name="observacionsProgr"></textarea>
+							</div>
+						</div>
+					</div>
+					<div class="row pb-3">
+						<div class="col-auto align-self-center">
+							<button id="afegirProgramariBtn" class="btn btn-success"
+								data-th-text="#{formulari.label.afegir.programari.button}"></button>
+						</div>
+					</div>
+
+				</div>
+				<br>
+				<!-- ESPAI DE DISC -->
+				<div id="cardEspai" class="card">
+					<h5 class="card-header" data-th-text="#{formulari.titol.requeriments.espai}"></h5>
+					<div class="card-body">
+						<div class="row espai-head font-weight-bold">
+							<div class="col-2 text-center align-self-center">
+							</div>
+							<div class="col-1 text-center align-self-center">
+								<span class="" data-th-text="#{formulari.label.si}"></span>
+							</div>
+							<div class="col-1 text-center align-self-center">
+								<span class="" data-th-text="#{formulari.label.no}"></span>
+							</div>
+							<div class="col-2 text-center align-self-center">
+								<span data-th-text="#{formulari.label.quantitat.espai}"></span>
+							</div>
+							<div class="col-3 text-center align-self-center">
+								<span data-th-text="#{formulari.label.trimestres.programari}"></span><br>
+								<span class="text-mes-petit"
+									data-th-text="#{formulari.label.info.trimestres.programari}"></span><br>
+								<span class="text-col-trimestre"
+									data-th-text="#{formulari.label.primer.trimestre.programari}"></span>
+								<span class="text-col-trimestre"
+									data-th-text="#{formulari.label.segon.trimestre.programari}"></span>
+								<span class="text-col-trimestre"
+									data-th-text="#{formulari.label.tercer.trimestre.programari}"></span>
+							</div>
+						</div>
+						<div class="row espai font-weight-bold">
+							<div class="col-2 align-self-center">
+								<label class="col-form-label font-weight-bold"
+									data-th-text="#{formulari.label.espai.professor}"></label><br>
+								<label class="col-form-label font-weight-bold"
+									data-th-text="#{formulari.label.espai.estudiants}"></label>
+							</div>
+							<div class="col-1 align-self-center text-center">
+								<input type="radio" id="espaiProfessorS" name="espaiServidorProfSN" value="S">
+								<br>
+								<input type="radio" id="espaiEstudiantsS" name="espaiServidorEstSN" value="S">
+							</div>
+							<div class="col-1 align-self-center text-center">
+								<input type="radio" id="espaiProfessorN" name="espaiServidorProfSN" value="N" checked>
+								<br>
+								<input type="radio" id="espaiEstudiantsN" name="espaiServidorEstSN" value="N" checked>
+							</div>
+							<div class="col-2 align-self-center">
+								<input type="number" name="mBEespaiServidorProf" class="form-control espai-disc"
+									value="0" readonly>
+								<input type="number" name="mBEespaiServidorEst" class="form-control espai-disc"
+									value="0" readonly>
+							</div>
+							<div class="col-3 align-self-center trimestres-espai">
+								<input name="trimEspaiDisc1SN" type="checkbox" class="form-control" value="S" disabled>
+								<input name="trimEspaiDisc2SN" type="checkbox" class="form-control" value="S" disabled>
+								<input name="trimEspaiDisc3SN" type="checkbox" class="form-control" value="S" disabled>
+							</div>
+						</div>
+						<span class="info-form-error info-espi-demanat" data-th-text="#{formulari.espai.error}"
+							hidden></span>
+						<br>
+						<div class="row observacions-espai">
+							<div class="col-2 align-self-center">
+								<label class="col-form-label font-weight-bold"
+									data-th-text="#{formulari.label.observacions}"></label>
+							</div>
+							<div class="col-10 align-self-center">
+								<textarea id="observacionsEspai" name="observacionsEspai"></textarea>
+							</div>
+						</div>
+					</div>
+				</div>
+				<br>
+				<div class="row g-3 align-items-center">
+					<div class="col-auto align-self-center align-self-center">
+						<button type="submit" class="btn btn-primary">Desar</button>
+					</div>
+				</div>
+			</form>
+		</div>
+
+
+		<!-- Modal resultat cerca assignatures -->
+		<div class="modal fade" id="modalCercaAssig" tabindex="-1" role="dialog"
+			aria-labelledby="modalCercaAssignatures" aria-hidden="true">
+			<div class="modal-dialog">
+				<div class="modal-content">
+					<div class="modal-header">
+						<button type="button" class="close" data-dismiss="modal"><span
+								aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+						<h4 class="modal-title" id="myModalLabel"
+							data-th-text="#{formulari.titol.modal.seleccionar.assignatures}"></h4>
+					</div>
+					<div class="modal-body">
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Modal cerca professors -->
+		<div class="modal fade" id="modalCercaProfessors" tabindex="-1" role="dialog"
+			aria-labelledby="modalCercaProfessors" aria-hidden="true">
+			<div class="modal-dialog">
+				<div class="modal-content">
+					<div class="modal-header">
+						<button type="button" class="close" data-dismiss="modal"><span
+								aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+						<h4 class="modal-title" id="myModalLabel"
+							data-th-text="#{formulari.titol.modal.cerca.professors}"></h4>
+					</div>
+					<div class="modal-body">
+						<div class="row">
+							<div class="col-auto info-form-error align-self-center">
+								<span data-th-text="#{formulari.info.modal.cerca.professor}"></span>
+							</div>
+						</div>
+						<div
+							th:replace="formulariNai/fragments/labelMesInput :: labelMesInput(colLabel='col-4', id='professorSearchNis', label=#{formulari.label.nis.professor}, colInput='col-8')">
+						</div>
+						<div
+							th:replace="formulariNai/fragments/labelMesInput :: labelMesInput(colLabel='col-4', id='professorSearchNom', label=#{formulari.label.cerca.professor.nom}, colInput='col-8')">
+						</div>
+						<div
+							th:replace="formulariNai/fragments/labelMesInput :: labelMesInput(colLabel='col-4', id='professorSearchCognom1', label=#{formulari.label.cerca.professor.cognom1}, colInput='col-8')">
+						</div>
+						<div
+							th:replace="formulariNai/fragments/labelMesInput :: labelMesInput(colLabel='col-4', id='professorSearchCognom2', label=#{formulari.label.cerca.professor.cognom2}, colInput='col-8')">
+						</div>
+						<div class="row center">
+							<div class="col-auto align-self-center">
+								<button id="cercaProfeNisBtn" class="btn btn-success" th:data-url="@{/cercadorProfessorsRest/cercaProfessor}" tabindex="2"
+									data-th-text="#{formulari.cerca.professor.button}"></button>
+								<br>
+								<span class="info-form-error info-cerca-professors"
+									data-th-text="#{formulari.no.professors.trobats}" hidden></span>
+							</div>
+						</div>
+						<div class="row resultats-cerca"></div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Modal missatge informatiu -->
+		<div class="modal fade" id="modalMissatgeInformatiu" tabindex="-1" role="dialog"
+			aria-labelledby="modalMissatgeInformatiu" aria-hidden="true">
+			<div class="modal-dialog">
+				<div class="modal-content">
+					<div class="modal-body">
+						<p th:if="${novaPeticio == 's'}" data-th-text="#{peticio.guardada.fer.nova}"></p>
+						<p th:if="${novaPeticio == 'e'}" class="error"
+							data-th-text="#{peticio.guardada.amb.error.fer.nova}"></p>
+						<p>
+						<ul th:if="${novaPeticio != 's' AND novaPeticio != 'e'}">
+							<li>Demaneu el programari amb una antelació mínima de 7 dies laborables a la data en que el
+								necessiteu tenir disponible a les aules. Si el demaneu amb menys antel·lació, no podem
+								garantir-vos la disponibilitat del mateix el dia que feu la classe.</li>
+							<li>Si feu una petició un cop començat el curs, la instal·lació del programari a l'aula
+								vindrà marcada per la disponibilitat d'aquesta.</li>
+							<li>Indiqueu el sistema operatiu i la versió del programari que voleu fer servir. Si no
+								indiqueu la versió, farem servir la darrera versió estable disponible en el moment de
+								dur a terme la instal·lació.</li>
+							<li>Si disposeu de l'enllaç de descàrrega del programari que necessiteu, afegiu-lo.</li>
+							<li>Demaneu sempre tot el programari que necessiteu: que una aplicació estigués disponible
+								en cursos anteriors no implica que ho estigui automàticament aquest curs.</li>
+							<li>Per defecte farem una instal·lació estàndard del programari que demaneu. Si per la
+								vostra docència requeriu d'una configuració especial de les aplicacions feu servir el
+								camp d'observacions del formulari i ens adreçarem a vosaltres per tal de concretar
+								quines modificacions necessiteu. Un cop preparada una mostra de la instal·lació, us
+								demanarem que valideu la instal·lació per a poder garantir que el funcionament que
+								tindrà a les aules és el que espereu.</li>
+							<li>Marcant la següent opció indiqueu que heu llegit i esteu d'acord amb les condicions
+								expressades.</li>
+						</ul>
+						<span th:if="${novaPeticio != 's' AND novaPeticio != 'e'}">Moltes gràcies per la vostra
+							col·laboració.</span>
+						</p>
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-secondary" data-dismiss="modal"
+							data-th-text="#{formulari.missatge.informatiu.boto.tancar}"></button>
+					</div>
+				</div>
+			</div>
+		</div>
+
+	</div>
+
+</body>
+
+</html>

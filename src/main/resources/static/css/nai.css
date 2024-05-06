@@ -1,6 +1,6 @@
 .seuIdiomes{
 	background: #E6E6E6;
-    text-color: #ffffff;
+    color: #ffffff;
 }
 
 .jumbotron{
@@ -17,7 +17,7 @@
 footer {
 	width: 100%;
 	background-color: #363733;
-	position: fixed;
+/*	position: fixed;*/
 	left: 0;
 	height: 60px;
 	bottom: 0;
@@ -335,3 +335,231 @@ input[type="radio"]:checked {
 .page-link:hover {
     color: #353430;
 }
+
+/* -------------- */
+/* ---- Menú ---- */
+/* -------------- */
+#llistats-collapse li a span{
+	padding-left: 20px;
+}
+#llistats-collapse{ 
+	background-color: #f7f7f7;
+}
+
+/*-----------------*/
+/**** Formulari ****/
+/*-----------------*/
+
+body, .form-control{
+	font-size: .8rem;
+}
+
+#cercaAssig:hover{
+	cursor:pointer;
+}
+
+button.btn.btn-success:focus {
+    color: #fff;
+    background-color: #218838;
+    border-color: #1e7e34;
+}
+
+.info-form{
+	font-size: smaller;
+}
+.info-form-error{
+	color: red;
+	font-size: smaller;
+}
+
+/* Etiquetes de camps obligatoris */
+.is-required:after {
+  content: '(*)';
+  margin-left: 2px;
+  color: red;
+}
+
+/* Inputs obligatoris */
+.input-error{
+	border-color: red;
+}
+
+/* DatTable Assignatures en modal */
+
+#lAssignaturesTable_wrapper{
+	font-size: smaller;
+	width: 100%;
+}
+
+#lAssignaturesTable td:hover{
+	cursor: pointer;
+}
+
+/* Amplada del modal de la llista d'assignatures */
+@media (min-width: 576px){
+	#modalCercaAssig .modal-dialog {
+	    max-width: 800px;
+	}
+}
+
+
+.modal-title{
+	position:fixed;
+}
+
+/* DatTable Assignatures en modal */
+
+
+#lProfessorsTable_wrapper{
+	font-size: smaller;
+	width:100%;
+}
+
+/* Amplada del modal de la llista de professors */
+@media (min-width: 576px){
+	#modalCercaProfessors .modal-dialog {
+	    max-width: 700px;
+	}
+}
+
+#lProfessorsTable td:hover{
+	cursor: pointer;
+}
+
+.div-loading{
+	width: 100%;
+}
+.div-loading img{
+	height: 80px;
+}
+
+
+/* Títol programari vertical-align */
+
+.titol-programari{
+	height: 50px;
+	line-height: 50px;
+}
+.titol-programari span{
+	display: inline-block;
+	vertical-align: middle;
+}
+
+/* Checkbox per triar trimestre en formulari */
+.trimestres-programari input, .trimestres-espai input{
+	display: inline;
+	width: 32%;
+}
+
+/* Checkbox per triar trimestre en formulari */
+#modalDetallPeticio .trimestres-programari input, #modalDetallPeticio .trimestres-espai input{
+	display: inline;
+	width: 31%;
+} 
+
+/* Checkbox per triar sistema operatiu en formulari */
+.sos-programari input{
+	display: inline;
+	width: 48%;
+}
+
+.text-col-trimestre{
+	display: inline-block;
+	width:30%;
+	font-size: xx-small;
+}
+
+.text-col-so{
+	display: inline-block;
+	width:48%;
+	font-size: xx-small;	
+}
+.text-mes-petit{
+	font-size:smaller;
+}
+
+input.espai-disc{
+	text-align: right;	
+} 
+/* ------ Trure les fletxes dels inputs tipus text ------- */
+/* Chrome, Safari, Edge, Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type=number] {
+  -moz-appearance: textfield;
+}
+/* --------------------------------------------------------*/
+
+
+textarea#observacionsProgr, textarea#observacionsEspai{
+	width: 100%;
+	height: 85px;
+	border-color: rgb(206,212,218);
+}
+
+/* Cebrat en files de programari */
+.programari-zebrat:nth-child(even) { background:whitesmoke }
+.programari-zebrat:nth-child(odd) { background:white}
+
+/* Efecte per veure que s'ha afegit informació */ 
+.appear {
+  animation-name: appear;
+  animation-duration: 1.5s;
+}
+
+@keyframes appear {
+  from {background-color: white;}
+  to {background-color: rgb(255, 255, 206);}
+}
+
+
+.card-error{
+	background-color: #f4e2e2;
+}
+
+
+/* ------------ Llistat Programari -------------*/
+.header-filtre-llistat{
+    padding: 20px 0px;
+    background-color: rgba(0,0,0,.03);
+    border: 1px solid darkgrey;
+}
+.hover-pointer:hover{
+	cursor:pointer;
+}
+
+#llistatInici{
+	padding-top: 20px;
+}
+
+/* Amplada del modal del detall de la petició */
+@media (min-width: 576px){
+	#modalDetallPeticio .modal-dialog {
+	    max-width: 1080px;
+	}
+}
+
+/* Detall petició:  Cebrat en files de professors */
+#modalDetallPeticio .professor:nth-child(even) { background:whitesmoke }
+#modalDetallPeticio .professor:nth-child(odd) { background:white}
+
+/* Detall petició:  Observacions programari i espai */
+#modalDetallPeticio .observacions-progr, #modalDetallPeticio .observacions-espai {
+    border-top: 1px solid grey;
+    margin-top: 1em;
+}
+
+/* Detall peticio: color Radio buttons */
+#modalDetallPeticio #cardEspai input[type="radio"] {
+    background-color: unset;
+}
+#modalDetallPeticio #cardEspai input[type="radio"]:checked {
+    background-color: #e7e6e7;
+}
+
+/* ------------ Llistat Programari -------------*/

@@ -1,5 +1,7 @@
 package edu.upf.nai.service;
  
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Configurable;
 import org.springframework.stereotype.Service;
@@ -28,5 +30,11 @@ public class PeticioServiceImpl implements PeticioService {
     public Peticio cercarPeticioPerCodPeticio(Integer codPeticio) {   
     	return peticioRepository.findOneByCodPeticio(codPeticio);
     }
+    
+	@Override
+	public List<Peticio> filtrarPerCursEdificiTrimestres(Integer codCurs, Integer codEdifici, String trim1,
+			String trim2, String trim3) {
+		return peticioRepository.filtrarCursEdificiTrimestres(codCurs, codEdifici, trim1, trim2, trim3);
+	}    
     
 }

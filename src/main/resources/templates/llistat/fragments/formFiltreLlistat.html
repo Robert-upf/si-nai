@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<div th:fragment="formFiltreLlistat" class="row">
+	<div class="row g-3 align-items-center">
+		<div class="col-auto">
+			<label for="codCurs" class="col-form-label font-weight-bold"
+				data-th-text="#{formulari.filtre.llistat.label.curs}"></label>
+		</div>
+		<div class="col-auto">
+			<select id="codCurs" name="codCurs" class="form-control">
+				<th:block th:each="curs : ${lCursos}">
+					<option th:value="${curs.codCurs}" th:text="${curs.cursAcademic}"></option>
+				</th:block>
+			</select>
+		</div>
+	</div>
+	<div class="row g-3 align-items-center">
+		<div class="col-auto">
+			<label for="codEdifici" class="col-form-label font-weight-bold"
+				data-th-text="#{formulari.filtre.llistat.label.edifici}"></label>
+		</div>
+		<div class="col-auto">
+			<select id="codEdifici" name="codEdifici" class="form-control">
+				<option value="0" data-th-text="#{formulari.filtre.llistat.select.tots.edificis}">
+				</option>
+				<th:block th:each="edifici : ${lEdificis}">
+					<option th:value="${edifici.codEdifici}" th:text="${edifici.descEdifici}"></option>
+				</th:block>
+			</select>
+		</div>
+	</div>
+	<div class="row g-3 align-items-center">
+		<div class="col-auto">
+			<label for="trimestres" class="col-form-label font-weight-bold mr-3 is-required"
+				data-th-text="#{formulari.filtre.programari.label.trimestres}"></label>
+
+			<label for="trim1" class="col-form-label font-weight-bold"
+				data-th-text="#{formulari.label.primer.trimestre.programari}"></label>
+			<input id="trim1" name="trim1" type="checkbox" class="mr-1" value="S">
+			<label for="trim2" class="col-form-label font-weight-bold"
+				data-th-text="#{formulari.label.segon.trimestre.programari}"></label>
+			<input id="trim2" name="trim2" type="checkbox" class="mr-1" value="S">
+			<label for="trim3" class="col-form-label font-weight-bold"
+				data-th-text="#{formulari.label.tercer.trimestre.programari}"></label>
+			<input id="trim3" name="trim3" type="checkbox" class="" value="S">
+			<span class="info-form-error info-filtre-llistat-trimestre"
+				data-th-text="#{formulari.filtre.llistat.trimestre.error}" hidden></span>
+		</div>
+
+	</div>
+	<div class="row g-3 align-items-center">
+		<div class="col-auto align-self-center">
+			<button id="filtrarLlistatBtn" type="submit" class="btn btn-success" tabindex="2"
+				data-th-text="#{formulari.filtre.llistar.button}"></button>
+		</div>
+	</div>
+</div>
+
+</html>

@@ -7,11 +7,21 @@
 	<div th:fragment="menu">	 
 		<div id="sidebar">
 		<ul>
-			<li><a href="/formNecAulInf" th:href="@{/formNai}" title="Formulari necessitats aules informàtiques">Formulari necessitats aules informàtiques</a></li>
-			<li><a href="/llistats" th:href="@{/llistat}" title="Llistat">Llistats</a></li>
-			<li><a href="/mantSistOper" th:href="@{/mantSO}" title="Manteniment sistemes operatius">Manteniment sistemes operatius</a></li>
-			<li><a href="/mantEdificis" th:href="@{/mantEdificis}" title="Manteniment edificis">Manteniment edificis</a></li>
-			<li><a href="/mantCursos" th:href="@{/mantCursos}" title="Manteniment cursos">Manteniment cursos</a></li>
+			<li><a href="/formNecAulInf" th:href="@{/formNai}" th:title="#{menu.opcio.formulari}" th:text="#{menu.opcio.formulari}"></a></li>
+			<li>
+				<a href="#llistats-collapse" data-toggle="collapse" th:title="#{menu.opcio.llistats}"><span th:text="#{menu.opcio.llistats}"></span><span class="oi oi-chevron-bottom float-right"></span></a>
+				<ul id="llistats-collapse" class="list-unstyled collapse">
+					<li>
+						<a th:href="@{/llistat/programari}" th:title="#{menu.opcio.llistat.programari}"><span th:text="#{menu.opcio.llistat.programari}"></span></a>
+					</li>
+					<li>
+						<a th:href="@{/llistat/espai-disc}" th:title="#{menu.opcio.llistat.espai.disc}"><span th:text="#{menu.opcio.llistat.espai.disc}"></span></a>
+					</li>
+				</ul>
+			</li>
+			<li><a th:href="@{/mantSO}" th:title="#{menu.opcio.manteniment.sistemes.operatius}" th:text="#{menu.opcio.manteniment.sistemes.operatius}"></a></li>
+			<li><a th:href="@{/mantEdificis}" th:title="#{menu.opcio.manteniment.edificis}" th:text="#{menu.opcio.manteniment.edificis}"></a></li>
+			<li><a th:href="@{/mantCursos}" th:title="#{menu.opcio.manteniment.cursos}" th:text="#{menu.opcio.manteniment.cursos}"></a></li>
 		</ul>
 		</div>
 	</div>
