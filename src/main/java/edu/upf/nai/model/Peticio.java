@@ -45,19 +45,19 @@ public class Peticio {
 	private Integer codEdifici;
 
 	@Column(name = "cod_centre")
-	private Integer codCentre;
+	private String codCentre;
 	
 	@Column(name = "desc_Centre")
 	private String descCentre;
 	
 	@Column(name = "cod_estudi")
-	private Integer codEstudi;		
+	private String codEstudi;		
 	
 	@Column(name = "desc_estudi")
 	private String descEstudi;	
 
 	@Column(name = "cod_assignatura")
-	private Integer codAssignatura;		
+	private String codAssignatura;		
 	
 	@Column(name = "desc_Assignatura")
 	private String descAssignatura;

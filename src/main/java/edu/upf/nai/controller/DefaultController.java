@@ -147,7 +147,7 @@ public class DefaultController {
         };
         log.info("*******************************************************");   
         
-        List<Assignatura> lAssignatures = assignaturaService.cercarAssignaturesPerCodAssignatura(20853);
+        List<Assignatura> lAssignatures = assignaturaService.cercarAssignaturesPerCodAssignatura("20853");
     	log.info("*********************** PROVA ASSIGNATURA 1 *************************");
         if(lAssignatures != null) {
         	log.info("Assignatures amb cod_assignatura 20853"); 
@@ -158,7 +158,7 @@ public class DefaultController {
         log.info("*******************************************************");  
         
         
-        Assignatura oAssignatura = assignaturaService.cercarAssignatura(2023, 335, 3353, 20027);
+        Assignatura oAssignatura = assignaturaService.cercarAssignatura(2023, "335", "3353", "20027");
     	log.info("*********************** PROVA ASSIGNATURA 2 *************************");
         if(oAssignatura != null) {
             log.info("Assignatura amb cod_assignatura 20001 = " + oAssignatura.getDescAssignatura() + ", " + oAssignatura.getDescEstudi());

@@ -18,7 +18,7 @@ import lombok.NonNull;
 import lombok.Setter;
 
 @Entity
-@Table(name="ASSIGNATURA")
+@Table(name="GEL_ASSIGNATURA")
 @Getter
 @Setter
 @IdClass(AssignaturaPK.class)
@@ -33,15 +33,15 @@ public class Assignatura implements Serializable{
 	
 	@Id
 	@Column(name = "cod_centre")
-	private Integer codCentre;
+	private String codCentre;
 
 	@Id
 	@Column(name = "cod_estudi")
-	private Integer codEstudi;
+	private String codEstudi;
 
 	@Id
 	@Column(name = "cod_assignatura")
-	private Integer codAssignatura;
+	private String codAssignatura;
 	
 	@Column(name = "desc_centre")
 	private String descCentre;

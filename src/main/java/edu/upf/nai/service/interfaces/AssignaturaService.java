@@ -7,8 +7,8 @@ import edu.upf.nai.model.Assignatura;
  
 public interface AssignaturaService {
      
-	public Assignatura cercarAssignatura(Integer anyAcademic, Integer codCentre, Integer codEstudi, Integer codAssignatura);
-    public List<Assignatura> cercarAssignaturesPerCodAssignatura(Integer codAssignatura);
-    public List<Assignatura> cercarAssignaturesPerCodiODescripcio(Integer codAssignatura, String descAssignatura);
+	public Assignatura cercarAssignatura(Integer anyAcademic, String codCentre, String codEstudi, String codAssignatura);
+    public List<Assignatura> cercarAssignaturesPerCodAssignatura(String codAssignatura);
+    public List<Assignatura> cercarAssignaturesPerCodiODescripcio(String codAssignatura, String descAssignatura);
 
 }

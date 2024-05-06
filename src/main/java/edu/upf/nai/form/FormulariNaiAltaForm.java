@@ -10,11 +10,11 @@ import lombok.Setter;
 public class FormulariNaiAltaForm {
 	
 	private Integer codCurs;
-	private Integer codAssignatura;
+	private String codAssignatura;
 	private String descAssignatura;
-	private Integer codCentre;
+	private String codCentre;
 	private String descCentre;
-	private Integer codEstudi;
+	private String codEstudi;
 	private String descEstudi;
 	private Integer codEdificiAssig;
 	private List<String> lNomProfessor;

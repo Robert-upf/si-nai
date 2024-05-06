@@ -153,7 +153,7 @@ public class LlistatController {
 		for(Peticio peticio : lPeticio) {
 			
 			Integer codPeticio = peticio.getCodPeticio();
-			Integer codAssignatura = peticio.getCodAssignatura();
+			String codAssignatura = peticio.getCodAssignatura();
 			String descAssignatura = peticio.getDescAssignatura();
 			String descEdifici = peticio.getEdifici().getDescEdifici();
 			Integer mBProf = peticio.getMBEspaiServidorProf();

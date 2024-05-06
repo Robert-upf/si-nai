@@ -9,7 +9,7 @@ public class PeticioLlistat {
 	
 	private Integer codPeticio;
 	private Integer trimestre;
-	private Integer codAssignatura;
+	private String codAssignatura;
 	private String descAssignatura;
 	private String descEdifici;
 	private Integer mBProf;
@@ -17,7 +17,7 @@ public class PeticioLlistat {
 	private String observacionsEspai;
 
 
-	public PeticioLlistat(Integer codPeticio, Integer trimestre, Integer codAssignatura, String descAssignatura,
+	public PeticioLlistat(Integer codPeticio, Integer trimestre, String codAssignatura, String descAssignatura,
 			String descEdifici, Integer mBProf, Integer mBEst, String observacionsEspai) {
 		super();
 		this.codPeticio = codPeticio;
