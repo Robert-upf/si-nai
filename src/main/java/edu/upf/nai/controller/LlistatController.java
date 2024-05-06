@@ -25,9 +25,7 @@ import edu.upf.nai.service.interfaces.CursService;
 import edu.upf.nai.service.interfaces.EdificiService;
 import edu.upf.nai.service.interfaces.PeticioService;
 import edu.upf.nai.service.interfaces.ProgramariService;
-import lombok.extern.slf4j.Slf4j;
 
-@Slf4j
 @Controller
 @RequestMapping(value = {"/llistat"})
 public class LlistatController {
@@ -47,15 +45,7 @@ public class LlistatController {
 	@Autowired
 	private PeticioService peticioService;	
 	
-    @GetMapping()
-    public ModelAndView inici() {
-    	
-    	log.info("Control·lador Llistat");
-    	
-        return new ModelAndView("llistat");
- 
-    }
-	
+
     @GetMapping("/programari")
     public ModelAndView llistatProgramari() {
     	// La pantalla inicial del llistat de programari tindrà un selector

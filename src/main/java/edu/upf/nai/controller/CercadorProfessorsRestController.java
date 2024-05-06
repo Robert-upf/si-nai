@@ -17,7 +17,6 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
-import edu.upf.nai.enums.AssignaturaEnum;
 import edu.upf.nai.enums.CercaProfessorsEnum;
 import edu.upf.nai.model.utils.DadesProfessor;
 import edu.upf.nai.properties.ApiUrlsProperties;
@@ -172,15 +171,12 @@ public class CercadorProfessorsRestController {
 	
 	private boolean existeixEnLlistat(Integer nis, List<DadesProfessor> llistaProfessors){
 		boolean existeix = false;
-		log.info("---> " + nis);
 		for(Integer i=0 ; i<llistaProfessors.size() ; i++) {
-			log.info("Count: " + i + " NIS: " + llistaProfessors.get(i).getNis());
 			if(llistaProfessors.get(i).getNis().equals(nis)) {
 				existeix = true;
 				break;
 			}
 		}
-		log.info("EXISTEIX: " + existeix);
 		return existeix;
 	}
 }

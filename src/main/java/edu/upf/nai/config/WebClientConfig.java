@@ -38,7 +38,6 @@ public class WebClientConfig {
 		ServerOAuth2AuthorizedClientExchangeFilterFunction oauth = new ServerOAuth2AuthorizedClientExchangeFilterFunction(
 				clientRegistrations(), new UnAuthenticatedServerOAuth2AuthorizedClientRepository());
 		oauth.setDefaultClientRegistrationId(oauthProperties.getClientRegistrationId());
-		log.info("OAUTH: " + oauth.toString());
 		return WebClient.builder().filter(oauth).build();
 	}
 }

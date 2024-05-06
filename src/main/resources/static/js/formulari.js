@@ -180,7 +180,6 @@ $("#cercaProfeNisBtn").on({
 		var url = $(this).attr("data-url") + "?nis=" + $("#professorSearchNis").val() + "&nom=" + $("#professorSearchNom").val() + "&cogNom1=" + $("#professorSearchCognom1").val() + "&cogNom2=" + $("#professorSearchCognom2").val();
 		$.get(url, function(data) {
 			var numResultats = $(data).filter("#total-professors").text();
-			console.info(numResultats);
 			if (numResultats == 0) {
 				// Mostrem missatge informariu
 				$(".info-cerca-professors").removeAttr("hidden");
@@ -358,7 +357,6 @@ $("body").on("change", ".trimestres-programari input",
 		}
 
 		$(valorTrimestres).attr("value", nouValor);
-		console.info("$(valorTrimestres).val(): " + $(valorTrimestres).attr("value"));
 	});
 
 // Quan modifiqeum el sistema operatiu d'un programari modifiqeum l'input ocult que té la informació
@@ -375,7 +373,6 @@ $("body").on("change", ".sos-programari input",
 		});
 
 		$(valorSOs).attr("value", nouValor);
-		console.info("$(valorSOs).val(): " + $(valorSOs).attr("value"));
 	});
 
 
@@ -455,7 +452,6 @@ $("#formFiltreLlistat").on({
 				.done(function(data) {
 					$("#llistatInici").html($(data).filter("#llistat").html());
 					var tipusLlistat = $(data).filter("#llistat").find("#llistatTable").attr("data-tipus-llistat");
-					console.log("tipusLlistat: " + tipusLlistat);
 					if (tipusLlistat == "espai"){
 						$("#llistatTable").DataTable(dataTableEspaiDiscOptions);
 					}else{ // tipusLlistat == "programari"

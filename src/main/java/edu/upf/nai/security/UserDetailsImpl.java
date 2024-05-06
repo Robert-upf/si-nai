@@ -43,7 +43,7 @@ public class UserDetailsImpl extends User {
         try {
             String sNis = this.getIdUsuari();
             if (sNis == null) return null;
-            else return new Integer(sNis);
+            else return Integer.valueOf(sNis);
         } catch (NumberFormatException e) {
             return null;
         }

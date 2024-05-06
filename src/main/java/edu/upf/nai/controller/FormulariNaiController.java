@@ -19,8 +19,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.ModelAndView;
 import org.springframework.web.servlet.view.RedirectView;
 
-import com.google.gson.Gson;
-
 import edu.upf.nai.enums.FormulariNaiEnum;
 import edu.upf.nai.form.FormulariNaiAltaForm;
 import edu.upf.nai.model.Curs;
@@ -43,9 +41,8 @@ import edu.upf.nai.service.interfaces.ProfessorService;
 import edu.upf.nai.service.interfaces.ProgramariService;
 import edu.upf.nai.service.interfaces.ProgramariSistemaOperatiuService;
 import edu.upf.nai.service.interfaces.SistemaOperatiuCursService;
-import lombok.extern.slf4j.Slf4j;
 
-@Slf4j
+
 @Controller
 @RequestMapping(value = {"/formNai"})
 public class FormulariNaiController {
@@ -208,10 +205,6 @@ public class FormulariNaiController {
     	// Guardem la petició i obtenim el seu cod_peticio
     	// per donar després d'alta la resta d'entitats
     	Integer cod_peticio = peticioRepository.save(peticio).getCodPeticio();
-
-    	Gson gsonObj = new Gson();
-    	log.info("PETICIÓ:");
-    	log.info(gsonObj.toJson(peticio));
     	
     	return cod_peticio;
     }
@@ -232,11 +225,7 @@ public class FormulariNaiController {
 	    		// Guardem el programari i recuperem el cod_programari
 	    		// per poder crrear els programariSistemaOperatius
 	    		Integer cod_programari = programariRepository.save(programari).getCodProgramari();
-	    		
-	        	Gson gsonObj = new Gson();
-	        	log.info("PROGRAMARI:");
-	        	log.info(gsonObj.toJson(programari));
-	        	
+       	
 	    		//Ara creem els ProgramaraiSistemaOperatiu
 	    		String[] sos = formulariNaiAltaForm.getLSOs().get(i).split("-");
 	    		for(Integer j=0 ; j< sos.length ; j++) {
@@ -255,9 +244,9 @@ public class FormulariNaiController {
     	// Guardem el programariSistemaOperatiu
     	programariSistemaOperatiuRepository.save(programariSistemaOperatiu);
     	
-    	Gson gsonObj = new Gson();
-    	log.info("    PROGRAMARI SO:");
-    	log.info(gsonObj.toJson(programariSistemaOperatiu));
+    	//Gson gsonObj = new Gson();
+    	//log.info("    PROGRAMARI SO:");
+    	//log.info(gsonObj.toJson(programariSistemaOperatiu));
     	
     }
     
@@ -301,10 +290,7 @@ public class FormulariNaiController {
   		
     		// Guardem el professor
     		professorRepository.save(professor);
-    		
-        	Gson gsonObj = new Gson();
-        	log.info("PROFESSOR: ");
-        	log.info(gsonObj.toJson(professor));
+
     	}else {
 	
 	    	for(Integer i=0 ; i<numProfessors ; i++) {
@@ -318,22 +304,17 @@ public class FormulariNaiController {
 	    		
 	    		// Guardem el professor
 	    		professorRepository.save(professor);
-	    		
-	        	Gson gsonObj = new Gson();
-	        	log.info("PROFESSOR "+ i + ": ");
-	        	log.info(gsonObj.toJson(professor));
+
 	    	}
     	}
     }
     
     private void eliminarEntitats(Integer codPeticio) {
     	// Eliminem la petició
-		log.info("Eliminant petició: " + codPeticio);
 		peticioRepository.deleteById(codPeticio);
 		
 		// Eliminem els professors creats
 		for(Professor professor : professorService.cercarProfessorPerCodPeticio(codPeticio)) {
-			log.info("Eliminant professor: " + professor.getCodProfessor());
 			professorRepository.delete(professor);
 		}
 		
@@ -341,7 +322,6 @@ public class FormulariNaiController {
 		// que ens farà falta per a eliminar els ProgramariSistemaOperatiu
 		List<Integer> lCodProgramaris = new ArrayList<Integer>();
 		for (Programari programari : programariService.cercarProgramariPerCodPeticio(codPeticio)) {
-			log.info("Eliminant programari: " + programari.getCodProgramari());
 			lCodProgramaris.add(programari.getCodProgramari());
 			programariRepository.delete(programari);
 		}
@@ -349,7 +329,6 @@ public class FormulariNaiController {
 		// Eliminem els ProgramariSistemaOperatiu
 		for(Integer codProgramari : lCodProgramaris) {
 			for(ProgramariSistemaOperatiu progrSisOper : programariSistemaOperatiuiService.cercarProgramariSistemaOperatiuPerCodProgramari(codProgramari)) {
-    			log.info("Eliminant programari sis oper: " + progrSisOper.getCodProgramariSistemaOperatiu());
 				programariSistemaOperatiuRepository.delete(progrSisOper);
 			}
 		}   	
