@@ -28,9 +28,12 @@ spring:
 Oauth:
   clientID: ${OAUTHCLIENTID}
   secretID: ${OAUTHCLIENTSECRET}
-  scope: api-identitat/cerca-persones api-directori/read
+  clientRegistrationId: si-nai
+  scopeDirectori: api-directori/read
+  scopeIdentitat: api-identitat/cerca-persones  
   tokenUri: https://apps-pre-user-pool.auth.eu-west-1.amazoncognito.com/oauth2/token
-
-UriDirectori: https://e1dkkj7r21.execute-api.eu-west-1.amazonaws.com/pre/persones/dadesdirectori/
-UriCercaPerNom: https://gh9ovrye7l.execute-api.eu-west-1.amazonaws.com/pre/persones/pandora/cercapernom
-UriCercaPerNis: https://gh9ovrye7l.execute-api.eu-west-1.amazonaws.com/pre/persones/pandora/cercapernis        
+  
+api-urls:
+  UriDirectori: https://e1dkkj7r21.execute-api.eu-west-1.amazonaws.com/pre/persones/dadesdirectori/
+  UriCercaPerNom: https://gh9ovrye7l.execute-api.eu-west-1.amazonaws.com/pre/persones/pandora/cercapernom
+  UriCercaPerNis: https://gh9ovrye7l.execute-api.eu-west-1.amazonaws.com/pre/persones/pandora/cercapernis        
