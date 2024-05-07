@@ -96,29 +96,30 @@ public class CasUserDetailsService implements AuthenticationUserDetailsService<C
         List<GrantedAuthority> grantedAuthorities = new ArrayList<GrantedAuthority>();
         String nomComplet = "";
         Rol rol = null;
+        String rolId = "";
+        String descRol = "";
         Usuari usuariAutenticat = usuariService.cercarUsuariPerPk(atributsCAS.getNis());
 
  
-        if(usuariAutenticat == null){
-            log.error("2.1 getUsuariAutenticat - ERROR: L'usuari no te permís per accedir a l'aplicació");
-            return(null);
+        if(usuariAutenticat != null){
+            nomComplet = usuariAutenticat.getNom();
+            rol = rolService.cercarRolPerPk(usuariAutenticat.getRol());
+            rolId = rol.getId();
+            descRol = rol.getDescripcio();
+            log.debug("2.2 Assignem rol per defecte " + usuariAutenticat.getRol());
+            grantedAuthorities.add(new SimpleGrantedAuthority(usuariAutenticat.getRol().toString()));
         }
  
-        nomComplet = usuariAutenticat.getNom();
-        rol = rolService.cercarRolPerPk(usuariAutenticat.getRol());
- 
-        log.debug("2.2 Assignem rol per defecte " + usuariAutenticat.getRol());
-        grantedAuthorities.add(new SimpleGrantedAuthority(usuariAutenticat.getRol().toString()));
  
         log.debug("2.3 Creem new UserDetailsImpl");
         UserDetailsImpl userDetailsImpl = new UserDetailsImpl
-        		(usuariAutenticat.getNis().toString(),
+        		(atributsCAS.getNis().toString(),
                 grantedAuthorities, 
                 nomComplet, 
-                rol.getId(),
-                rol.getDescripcio(), 
+                rolId,
+                descRol, 
                 "ca");
- 
+        
         return userDetailsImpl;
  
     }

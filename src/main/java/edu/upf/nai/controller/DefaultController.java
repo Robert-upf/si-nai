@@ -6,9 +6,13 @@ import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.autoconfigure.web.ServerProperties;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.ModelAndView;
+import org.springframework.web.servlet.view.RedirectView;
 
 import edu.upf.nai.model.Assignatura;
 import edu.upf.nai.model.Curs;
@@ -19,6 +23,7 @@ import edu.upf.nai.model.Programari;
 import edu.upf.nai.model.ProgramariSistemaOperatiu;
 import edu.upf.nai.model.SistemaOperatiu;
 import edu.upf.nai.model.SistemaOperatiuCurs;
+import edu.upf.nai.security.UserDetailsImpl;
 import edu.upf.nai.service.interfaces.AssignaturaService;
 import edu.upf.nai.service.interfaces.CursService;
 import edu.upf.nai.service.interfaces.EdificiService;
@@ -37,6 +42,9 @@ public class DefaultController {
     
 	@PersistenceContext
     private EntityManager entityManager;
+
+	@Autowired
+	private ServerProperties serverProperties;
 	
 	@Autowired
 	private EdificiService edificiService;
@@ -165,7 +173,17 @@ public class DefaultController {
         };
         log.info("*******************************************************");
         
-        return new ModelAndView("inici");
+        
+     // Obtenim usuari logat (nom i nis)
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        UserDetailsImpl usuariLogat = (UserDetailsImpl) auth.getPrincipal();
+        
+        if(usuariLogat.getIdRolActual().equals("")) {
+        	String urlToRedirect = serverProperties.getServlet().getContextPath() + "/formNai";
+        	return new ModelAndView(new RedirectView(urlToRedirect));
+        }else {
+        	return new ModelAndView("inici");	
+        }
  
     }
 }

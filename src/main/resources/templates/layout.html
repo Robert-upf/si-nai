@@ -9,7 +9,7 @@
       	<div class="container first">  
 			<div class="main-content"> 
      	
-     			<div th:replace="fragments/header :: header"></div>
+     			<div sec:authorize="hasAnyAuthority('FO','ADMIN')" th:replace="fragments/header :: header"></div>
  
 		        <div layout:fragment="content"></div>
         
