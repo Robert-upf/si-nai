@@ -14,15 +14,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.ModelAndView;
 import org.springframework.web.servlet.view.RedirectView;
 
-import edu.upf.nai.model.Assignatura;
-import edu.upf.nai.model.Curs;
 import edu.upf.nai.model.Edifici;
-import edu.upf.nai.model.Peticio;
-import edu.upf.nai.model.Professor;
-import edu.upf.nai.model.Programari;
-import edu.upf.nai.model.ProgramariSistemaOperatiu;
-import edu.upf.nai.model.SistemaOperatiu;
-import edu.upf.nai.model.SistemaOperatiuCurs;
 import edu.upf.nai.security.UserDetailsImpl;
 import edu.upf.nai.service.interfaces.AssignaturaService;
 import edu.upf.nai.service.interfaces.CursService;
@@ -75,7 +67,14 @@ public class DefaultController {
 	
     @RequestMapping()
     public ModelAndView inici() {
-    	
+    	List<Edifici> lEdificis = edificiService.getEdificisVisibles("S");
+    	log.info("************ PROVA ****************");
+    	if (lEdificis != null) {
+    		log.info("Edificis Visibles");
+    		for(Edifici edifici : lEdificis) {
+    			log.info("  -->  " + edifici.getDescEdifici());
+    		}
+    	}    	
         // Obtenim usuari logat (nom i nis)
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         UserDetailsImpl usuariLogat = (UserDetailsImpl) auth.getPrincipal();

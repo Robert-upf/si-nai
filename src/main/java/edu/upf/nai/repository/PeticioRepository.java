@@ -22,7 +22,7 @@ public interface PeticioRepository extends JpaRepository<Peticio, Integer> {
 			"from Peticio p " + 
 			"where p.codCurs = :codCurs and " + 
 			"(:codEdifici is null or p.codEdifici = :codEdifici) and " +
-			"(mBEspaiServidorProf > 0 or mBEspaiServidorEst > 0) and " +
+			"(mBEspaiServidorProf >= 0 or mBEspaiServidorEst >= 0) and " +
 			"((p.espaiServidorTrimestre1SN = :trimestre1SN) or " +
 			"(p.espaiServidorTrimestre2SN = :trimestre2SN) or " +
 			"(p.espaiServidorTrimestre3SN = :trimestre3SN)) order by p.codPeticio")

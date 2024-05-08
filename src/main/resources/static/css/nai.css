@@ -446,11 +446,12 @@ button.btn.btn-success:focus {
 }
 
 /* Checkbox per triar trimestre en formulari */
+/*
 .trimestres-programari input, .trimestres-espai input{
 	display: inline;
 	width: 32%;
 }
-
+*/
 /* Checkbox per triar trimestre en formulari */
 #modalDetallPeticio .trimestres-programari input, #modalDetallPeticio .trimestres-espai input{
 	display: inline;
@@ -458,11 +459,12 @@ button.btn.btn-success:focus {
 } 
 
 /* Checkbox per triar sistema operatiu en formulari */
+/*
 .sos-programari input{
 	display: inline;
 	width: 48%;
 }
-
+*/
 .text-col-trimestre{
 	display: inline-block;
 	width:30%;
@@ -470,8 +472,8 @@ button.btn.btn-success:focus {
 }
 
 .text-col-so{
-	display: inline-block;
-	width:48%;
+/*	display: inline-block;*/
+/*	width:48%;*/
 	font-size: xx-small;	
 }
 .text-mes-petit{

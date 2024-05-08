@@ -14,8 +14,11 @@ import org.springframework.web.servlet.ModelAndView;
 
 import edu.upf.nai.enums.AssignaturaEnum;
 import edu.upf.nai.model.Assignatura;
+import edu.upf.nai.model.Curs;
 import edu.upf.nai.service.interfaces.AssignaturaService;
-
+import edu.upf.nai.service.interfaces.CursService;
+import lombok.extern.slf4j.Slf4j;
+@Slf4j
 @Controller
 @RequestMapping(value = {"/assignatura"})
 public class AssignaturaController {
@@ -26,20 +29,19 @@ public class AssignaturaController {
 	@Autowired
 	private AssignaturaService assignaturaService;
 	
+	@Autowired
+	private CursService cursService;
+	
 		
     @GetMapping("/cerca")
     public ModelAndView inici(@RequestParam String criteriCerca) {
-        //List<Assignatura> lAssignatures = assignaturaService.cercarAssignaturesPerCodAssignatura(criteriCerca);
-    	/*
-    	Integer codAssignatura;
-    	try {
-    		codAssignatura = Integer.valueOf(criteriCerca);
-    	}catch(NumberFormatException e) {
-    		codAssignatura = 0;
-    	}
-    	*/
-    	List<Assignatura> lAssignatures = assignaturaService.cercarAssignaturesPerCodiODescripcio(criteriCerca, criteriCerca);
 
+    	// Obtenim l'any acadèmic del curs per defecte
+    	Curs oCursDefecte = cursService.getCursDefecteSn("S");
+    	Integer anyAcademic = oCursDefecte.getAnyAcademic();
+    	log.info("ABANS: " + criteriCerca);
+    	List<Assignatura> lAssignatures = assignaturaService.cercarAssignaturesPerCodiODescripcio(anyAcademic, criteriCerca, criteriCerca);
+    	log.info("DESPRÉS");
     	ModelAndView vista = new ModelAndView(AssignaturaEnum.CERCA.getView());
     	vista.addObject("numAssignatures", lAssignatures.size());
     	vista.addObject("lAssignatures", lAssignatures);

@@ -337,20 +337,20 @@ $("body").on("click", ".eliminarProgramariBtn",
 // Quan modifiqeum el trimrestre d'un programari modifiqeum l'input ocult que té la informació
 $("body").on("change", ".trimestres-programari input",
 	function() {
-		var valorTrimestres = $(this).parent().find("input[name=lTrim]");
+		var valorTrimestres = $(this).parent().parent().parent().find("input[name=lTrim]");
 		$(valorTrimestres).attr("value", "");
 		var nouValor = "";
-		if ($(this).parent().find("input[name=lTrim1]").is(":checked")) {
+		if ($(this).parent().parent().parent().find("input[name=lTrim1]").is(":checked")) {
 			nouValor += "S";
 		} else {
 			nouValor += "N";
 		}
-		if ($(this).parent().find("input[name=lTrim2]").is(":checked")) {
+		if ($(this).parent().parent().parent().find("input[name=lTrim2]").is(":checked")) {
 			nouValor += "S";
 		} else {
 			nouValor += "N";
 		}
-		if ($(this).parent().find("input[name=lTrim3]").is(":checked")) {
+		if ($(this).parent().parent().parent().find("input[name=lTrim3]").is(":checked")) {
 			nouValor += "S";
 		} else {
 			nouValor += "N";
@@ -362,11 +362,11 @@ $("body").on("change", ".trimestres-programari input",
 // Quan modifiqeum el sistema operatiu d'un programari modifiqeum l'input ocult que té la informació
 $("body").on("change", ".sos-programari input",
 	function() {
-		var valorSOs = $(this).parent().find("input[name=lSOs]");
+		var valorSOs = $(this).parent().parent().parent().find("input[name=lSOs]");
 		$(valorSOs).attr("value", "");
 		var nouValor = "";
 
-		$(this).parent().find("input[name=lSO]").each(function() {
+		$(this).parent().parent().parent().find("input[name=lSO]").each(function() {
 			if ($(this).is(":checked")) {
 				nouValor += $(this).attr("value") + "-"
 			}
