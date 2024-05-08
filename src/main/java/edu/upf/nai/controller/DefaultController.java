@@ -75,12 +75,23 @@ public class DefaultController {
 	
     @RequestMapping()
     public ModelAndView inici() {
-       
+    	
+        // Obtenim usuari logat (nom i nis)
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        UserDetailsImpl usuariLogat = (UserDetailsImpl) auth.getPrincipal();
+        
+        if(usuariLogat.getIdRolActual().equals("")) {
+        	String urlToRedirect = serverProperties.getServlet().getContextPath() + "/formNai";
+        	return new ModelAndView(new RedirectView(urlToRedirect));
+        }else {
+        	return new ModelAndView("inici");	
+        }
+        
     	/*
          * Per provar que funciona la connexió a la base de dades, fem unes queries i imprimim resultat per consola
          *
          */
-    	
+    	/*
     	Edifici oEdifici = edificiService.cercarEdificiPerCod(12);
     	log.info("************ PROVA ****************");
     	if (oEdifici != null) {
@@ -172,18 +183,6 @@ public class DefaultController {
             log.info("Assignatura amb cod_assignatura 20001 = " + oAssignatura.getDescAssignatura() + ", " + oAssignatura.getDescEstudi());
         };
         log.info("*******************************************************");
-        
-        
-     // Obtenim usuari logat (nom i nis)
-        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        UserDetailsImpl usuariLogat = (UserDetailsImpl) auth.getPrincipal();
-        
-        if(usuariLogat.getIdRolActual().equals("")) {
-        	String urlToRedirect = serverProperties.getServlet().getContextPath() + "/formNai";
-        	return new ModelAndView(new RedirectView(urlToRedirect));
-        }else {
-        	return new ModelAndView("inici");	
-        }
- 
+        */
     }
 }

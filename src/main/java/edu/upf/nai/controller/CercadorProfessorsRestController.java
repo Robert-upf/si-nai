@@ -89,6 +89,18 @@ public class CercadorProfessorsRestController {
     	
 	}
 	
+	public boolean estaUsuariAIdentitat(Integer nis) {
+		String criteriCerca = "?nis=" + nis;
+		String dadesUsuari = webClient.get().uri(apiUrlsProperties.getUriCercaPerNis() + criteriCerca).retrieve().bodyToMono(String.class).block();
+		try {
+			extreuDadesCercaProfessor(dadesUsuari,false).get(0);
+		}catch (Exception e) {
+			return  false;
+		}
+	
+		return true;
+	}
+	
 	private DadesProfessor extreuDadesProfessor(String dadesCridaApi) {
 		
 		JsonObject jsonResp = JsonParser.parseString(dadesCridaApi).getAsJsonObject();

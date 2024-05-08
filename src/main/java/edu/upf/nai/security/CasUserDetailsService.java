@@ -12,6 +12,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
+import edu.upf.nai.controller.CercadorProfessorsRestController;
 import edu.upf.nai.model.Rol;
 import edu.upf.nai.model.Usuari;
 import edu.upf.nai.security.pojo.AtributsCAS;
@@ -33,6 +34,9 @@ public class CasUserDetailsService implements AuthenticationUserDetailsService<C
  
     @Autowired
     private RolsService rolService;
+    
+    @Autowired
+    CercadorProfessorsRestController cercadorProfessors;
  
     public CasUserDetailsService() {
         super();
@@ -76,9 +80,7 @@ public class CasUserDetailsService implements AuthenticationUserDetailsService<C
         atributsCAS.setUserCAS(token.getPrincipal().toString());
  
         /* Aquí recuperariem els atributs si en tinguessim */
- 
-        log.info("1.1 Rebem del CAS: userCAS: " + atributsCAS.getUserCAS());
- 
+
         return(atributsCAS);
  
     }
@@ -93,6 +95,12 @@ public class CasUserDetailsService implements AuthenticationUserDetailsService<C
      */
     private UserDetailsImpl getUsuariAutenticat(AtributsCAS atributsCAS) {
  
+    	// Validem que l'usuari sigui PDI o PAS fent una cerca a identitat
+    	// Si no està a identitat no pot fer servir l'aplicació i retornem un usuari null
+    	if (!cercadorProfessors.estaUsuariAIdentitat(atributsCAS.getNis())) {
+    		return null;
+    	}
+    	
         List<GrantedAuthority> grantedAuthorities = new ArrayList<GrantedAuthority>();
         String nomComplet = "";
         Rol rol = null;
@@ -100,18 +108,16 @@ public class CasUserDetailsService implements AuthenticationUserDetailsService<C
         String descRol = "";
         Usuari usuariAutenticat = usuariService.cercarUsuariPerPk(atributsCAS.getNis());
 
- 
         if(usuariAutenticat != null){
             nomComplet = usuariAutenticat.getNom();
             rol = rolService.cercarRolPerPk(usuariAutenticat.getRol());
             rolId = rol.getId();
             descRol = rol.getDescripcio();
-            log.debug("2.2 Assignem rol per defecte " + usuariAutenticat.getRol());
+            // Assignem el rol que té a la base de dades
             grantedAuthorities.add(new SimpleGrantedAuthority(usuariAutenticat.getRol().toString()));
         }
  
- 
-        log.debug("2.3 Creem new UserDetailsImpl");
+        // Creem new UserDetailsImpl
         UserDetailsImpl userDetailsImpl = new UserDetailsImpl
         		(atributsCAS.getNis().toString(),
                 grantedAuthorities, 
@@ -121,7 +127,5 @@ public class CasUserDetailsService implements AuthenticationUserDetailsService<C
                 "ca");
         
         return userDetailsImpl;
- 
     }
- 
 }
