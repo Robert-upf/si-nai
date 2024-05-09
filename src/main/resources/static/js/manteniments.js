@@ -10,6 +10,7 @@ $(document).ready(function() {
 var languageDataTables = {url: '/nai/js/dataTable/ca.json'};
 var dataTableMantenimentOptions = {
 	language: languageDataTables,
+	columns: [null, null, null, { width: '5%' }],
 }
 
 
