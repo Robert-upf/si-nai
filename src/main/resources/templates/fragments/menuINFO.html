@@ -22,6 +22,7 @@
 			<li><a th:href="@{/mantSO}" th:title="#{menu.opcio.manteniment.sistemes.operatius}" th:text="#{menu.opcio.manteniment.sistemes.operatius}"></a></li>
 			<li><a th:href="@{/mantEdificis}" th:title="#{menu.opcio.manteniment.edificis}" th:text="#{menu.opcio.manteniment.edificis}"></a></li>
 			<li><a th:href="@{/mantCursos}" th:title="#{menu.opcio.manteniment.cursos}" th:text="#{menu.opcio.manteniment.cursos}"></a></li>
+			<li sec:authorize="hasAuthority('ADMIN')"><a th:href="@{/mantUsuaris}" th:title="#{menu.opcio.manteniment.usuaris}" th:text="#{menu.opcio.manteniment.usuaris}"></a></li>
 		</ul>
 		</div>
 	</div>

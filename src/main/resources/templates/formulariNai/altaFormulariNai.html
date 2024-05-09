@@ -42,8 +42,8 @@
 									data-th-text="#{formulari.assignatura.requerida}" hidden></span>
 							</div>
 							<div class="col-auto">
-								<button id="cercaAssigBtn" class="btn btn-success" th:data-url="@{/assignatura/cerca}" tabindex="2"
-									data-th-text="#{formulari.cerca.assignatura.button}"></button>
+								<button id="cercaAssigBtn" class="btn btn-success" th:data-url="@{/assignatura/cerca}"
+									tabindex="2" data-th-text="#{formulari.cerca.assignatura.button}"></button>
 							</div>
 						</div>
 						<div class="row assig-appear">
@@ -125,7 +125,7 @@
 							data-th-text="#{formulari.no.professors.afegits}" hidden></span>
 						<div class="row professor-head font-weight-bold">
 							<div class="col-3 nom-professor" data-th-text="#{formulari.label.nom.professor}"></div>
-							<div class="col-1 nis-professor" data-th-text="#{formulari.label.nis.professor}"></div>
+							<div class="col-1 nis-professor p-0" data-th-text="#{formulari.label.nis.professor}"></div>
 							<div class="col-2 telefon-professor" data-th-text="#{formulari.label.telefon.professor}">
 							</div>
 							<div class="col-2 despatx-professor" data-th-text="#{formulari.label.despatx.professor}">
@@ -137,7 +137,7 @@
 									data-th-text="${dadesProf.nomComplet}"></span><input name="lNomProfessor"
 									type="text" class="form-control d-none" data-th-value="${dadesProf.nomComplet}">
 							</div>
-							<div class="col-1 nis-professor align-self-center"><span
+							<div class="col-1 nis-professor align-self-center p-0"><span
 									data-th-text="${dadesProf.nis}"></span><input name="lNisProfessor" type="text"
 									class="form-control d-none" data-th-value="${dadesProf.nis}"></div>
 							<div class="col-2 telefon-professor align-self-center"><input name="lTelefonProfessor"
@@ -173,12 +173,20 @@
 								<span data-th-text="#{formulari.label.trimestres.programari}"></span><br>
 								<span class="text-mes-petit"
 									data-th-text="#{formulari.label.info.trimestres.programari}"></span><br>
-								<span class="text-col-trimestre"
-									data-th-text="#{formulari.label.primer.trimestre.programari}"></span>
-								<span class="text-col-trimestre"
-									data-th-text="#{formulari.label.segon.trimestre.programari}"></span>
-								<span class="text-col-trimestre"
-									data-th-text="#{formulari.label.tercer.trimestre.programari}"></span>
+								<div class="row">
+									<div class="col-4">
+										<span class="text-col-trimestre"
+											data-th-text="#{formulari.label.primer.trimestre.programari}"></span>
+									</div>
+									<div class="col-4">
+										<span class="text-col-trimestre"
+											data-th-text="#{formulari.label.segon.trimestre.programari}"></span>
+									</div>
+									<div class="col-4">
+										<span class="text-col-trimestre"
+											data-th-text="#{formulari.label.tercer.trimestre.programari}"></span>
+									</div>
+								</div>
 							</div>
 							<div class="col-3 sos-programari text-center align-self-center">
 								<span data-th-text="#{formulari.label.sos.programari}"></span><br>
@@ -190,16 +198,30 @@
 							<div class="col-5 nom-programari align-self-center"><input name="lProgramari" type="text"
 									class="form-control"></div>
 							<div class="col-3 trimestres-programari align-self-center">
-								<input name="lTrim1" type="checkbox" class="form-control" value="1">
-								<input name="lTrim2" type="checkbox" class="form-control" value="2">
-								<input name="lTrim3" type="checkbox" class="form-control" value="3">
+								<div class="row">
+									<div class="col-4 p-0">
+										<input name="lTrim1" type="checkbox" class="form-control" value="1">
+									</div>
+									<div class="col-4 p-0">
+										<input name="lTrim2" type="checkbox" class="form-control" value="2">
+									</div>
+									<div class="col-4 p-0">
+										<input name="lTrim3" type="checkbox" class="form-control" value="3">
+									</div>
+								</div>
 								<input name="lTrim" type="text" hidden value="NNN">
 							</div>
 							<div class="col-3 sos-programari align-self-center">
 								<th:block th:each="SODisponible,index : ${SODisponibles}">
-									<span class="text-col-so" data-th-text="${SODisponible['value']}"></span>
-									<input name="lSO" data-th-value="${SODisponible['key']}" type="checkbox"
-										class="form-control">
+									<div class="row">
+										<div class="col-8 p-0">
+											<span class="text-col-so" data-th-text="${SODisponible['value']}"></span>
+										</div>
+										<div class="col-4 p-0">
+											<input name="lSO" data-th-value="${SODisponible['key']}" type="checkbox"
+												class="form-control">
+										</div>
+									</div>
 								</th:block>
 								<input name="lSOs" type="text" hidden value="">
 							</div>
@@ -249,12 +271,20 @@
 								<span data-th-text="#{formulari.label.trimestres.programari}"></span><br>
 								<span class="text-mes-petit"
 									data-th-text="#{formulari.label.info.trimestres.programari}"></span><br>
-								<span class="text-col-trimestre"
-									data-th-text="#{formulari.label.primer.trimestre.programari}"></span>
-								<span class="text-col-trimestre"
-									data-th-text="#{formulari.label.segon.trimestre.programari}"></span>
-								<span class="text-col-trimestre"
-									data-th-text="#{formulari.label.tercer.trimestre.programari}"></span>
+								<div class="row">
+									<div class="col-4 p-0">
+										<span class="text-col-trimestre"
+											data-th-text="#{formulari.label.primer.trimestre.programari}"></span>
+									</div>
+									<div class="col-4 p-0">
+										<span class="text-col-trimestre"
+											data-th-text="#{formulari.label.segon.trimestre.programari}"></span>
+									</div>
+									<div class="col-4 p-0">
+										<span class="text-col-trimestre"
+											data-th-text="#{formulari.label.tercer.trimestre.programari}"></span>
+									</div>
+								</div>
 							</div>
 						</div>
 						<div class="row espai font-weight-bold">
@@ -281,9 +311,20 @@
 									value="0" readonly>
 							</div>
 							<div class="col-3 align-self-center trimestres-espai">
-								<input name="trimEspaiDisc1SN" type="checkbox" class="form-control" value="S" disabled>
-								<input name="trimEspaiDisc2SN" type="checkbox" class="form-control" value="S" disabled>
-								<input name="trimEspaiDisc3SN" type="checkbox" class="form-control" value="S" disabled>
+								<div class="row">
+									<div class="col-4 p-0">
+										<input name="trimEspaiDisc1SN" type="checkbox" class="form-control" value="S"
+											disabled>
+									</div>
+									<div class="col-4 p-0">
+										<input name="trimEspaiDisc2SN" type="checkbox" class="form-control" value="S"
+											disabled>
+									</div>
+									<div class="col-4 p-0">
+										<input name="trimEspaiDisc3SN" type="checkbox" class="form-control" value="S"
+											disabled>
+									</div>
+								</div>
 							</div>
 						</div>
 						<span class="info-form-error info-espi-demanat" data-th-text="#{formulari.espai.error}"
@@ -358,7 +399,8 @@
 						</div>
 						<div class="row center">
 							<div class="col-auto align-self-center">
-								<button id="cercaProfeNisBtn" class="btn btn-success" th:data-url="@{/cercadorProfessorsRest/cercaProfessor}" tabindex="2"
+								<button id="cercaProfeNisBtn" class="btn btn-success"
+									th:data-url="@{/cercadorProfessorsRest/cercaProfessor}" tabindex="2"
 									data-th-text="#{formulari.cerca.professor.button}"></button>
 								<br>
 								<span class="info-form-error info-cerca-professors"
