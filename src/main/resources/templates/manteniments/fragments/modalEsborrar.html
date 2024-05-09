@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<div th:fragment="modalEsborrar" class="modal fade" id="modalEsborrarEdifici" tabindex="-1" role="dialog" aria-labelledby="eliminarModalLabel" aria-hidden="true">
+	<div class="modal-dialog" role="document">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title" id="eliminarModalLabel">Confirmar Esborrar Edifici</h5>
+				<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+					<span aria-hidden="true">&times;</span>
+				</button>
+			</div>
+			<div class="modal-body">
+				¿Estàs segur de que vols eliminar aquest registre?
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-secondary" data-dismiss="modal"></span> 
+					Cancelar
+				</button>
+				<!--<button type="button" class="btn btn-primary" data-dismiss="modal">
+					<span class="oi oi-trash" title="Cancelar" aria-hidden="true"></span> Cancelar
+				</button>-->
+				<a id="btnEliminarEdifici" class="btn btn-danger btnEliminarEdifici" th:data-parametre="${codEdifici}">
+					<span class="oi oi-trash" title="Eliminar" aria-hidden="true"></span>
+				</a>
+			</div>
+		</div>
+	</div>
+</div>
+
+</html>

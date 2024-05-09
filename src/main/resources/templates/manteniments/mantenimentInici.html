@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout}">
+
+<head>
+	<meta charset="UTF-8">
+</head>
+
+<body>
+
+	<div layout:fragment="content" class="container">
+		<div class="main-content">
+				<div class="row container text-left mt-3">
+					<div class="col-lg-9">
+						<nav aria-label="breadcrumb">
+							<ol class="breadcrumb">
+								<li class="breadcrumb-item">
+									<a data-th-href="@{/}" data-th-text="#{breadcrump.inici}"></a>
+								</li>
+								<li class="breadcrumb-item active" aria-current="page"
+									data-th-text="#{breadcrump.manteniment.__${entitat}__}"></li>
+							</ol>
+						</nav>
+					</div>
+					<div class="col-lg-3 align-right">
+						<!-- Botó per l'alta Edifici -->
+						<button type="button" class="btn btn-primary" style="font-size: 12px;" data-toggle="modal"
+							data-target="#modalAltaEdifici" data-th-text="#{manteniment.alta}"></button>
+					</div>
+
+					<div class="col-lg-12 mt-3" id="llistatEdificis" style="margin-bottom: 40px;">
+						<div class="card">
+							<h6 class="card-header" data-th-text="#{manteniment.__${entitat}__.titol}"
+								style="font-size: 14px;"></h6>
+							<div class="card-body">
+								<div class="row" style="padding-left: 10px; padding-right: 10px;">
+									<div class="col-md-12">
+										<table th:replace="manteniments/fragments/__${entitatTable}__ :: __${entitatTable}__"></table>
+									</div> <!-- col-md-12 -->
+								</div> <!-- row -->
+							</div> <!-- card body -->
+						</div> <!-- card -->
+					</div> <!-- div llistatEdificis -->
+				</div> <!-- row container -->
+
+			<!-- Modal alta -->
+<!--			<div th:replace="manteniments/fragments/modalAlta :: modalAlta"></div>
+ -->			
+			<!-- Modal esborrar -->
+<!--			<div th:replace="manteniments/fragments/modalEsborrar :: modalEdicio"></div>			
+ -->
+			<!-- Modal edició -->
+<!--			<div th:replace="manteniments/fragments/modalEdicio :: modalEdicio"></div>
+ -->
+		</div> <!-- div main-content -->
+	</div> <!-- div content -->
+	
+</body>
+
+</html>

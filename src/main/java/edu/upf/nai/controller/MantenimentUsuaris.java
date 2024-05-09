@@ -1,5 +1,7 @@
 package edu.upf.nai.controller;
  
+import java.util.List;
+
 import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
 
@@ -9,6 +11,9 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.ModelAndView;
 
+import edu.upf.nai.enums.MantenimentEnum;
+import edu.upf.nai.model.Usuari;
+import edu.upf.nai.service.interfaces.UsuariService;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
@@ -20,14 +25,20 @@ public class MantenimentUsuaris {
     private EntityManager entityManager;
 	
 	@Autowired
-	/*private CursosService cursosService;*/
+	private UsuariService usuariService;
 	
     @GetMapping()
     public ModelAndView inici() {
+		
+		// Obtenim els usuaris
+    	List<Usuari> llistaUsuaris = usuariService.cercaTots();
     	
-    	log.info("Control·lador Manteniment Usuaris");
+    	ModelAndView vista = new ModelAndView(MantenimentEnum.MANTENIMENT_INICI.getView());
+    	vista.addObject("llistaUsuaris",llistaUsuaris);
+    	vista.addObject("entitat", "usuaris");
+    	vista.addObject("entitatTable", "usuarisTable");
     	
-        return new ModelAndView("usuaris/mantUsuaris");
+    	return vista;
  
     }
 }

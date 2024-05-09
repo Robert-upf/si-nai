@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<td th:fragment="botonsOpcions(id)">
+	<a href="#" class="editar-btn" data-toggle="modal" data-target="#modalEditar" th:data-id="${id}" >
+	  <span class="oi oi-pencil" th:title="#{manteniment.editar}" aria-hidden="true"></span>
+	</a>
+	<a href="#" class="eliminar-btn"  data-toggle="modal" data-target="#modalEsborrar" th:data-id="${id}" >
+	  <span class="oi oi-trash" th:title="#{manteniment.esborrar}" aria-hidden="true"></span>
+	</a>
+</td>				
+</html>
