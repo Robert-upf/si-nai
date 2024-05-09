@@ -65,16 +65,15 @@ public class CercadorProfessorsRestController {
     	// Ho fiquem enun try-catch per si falla la conversió del nis i per si retorna null la
     	// crida a extreureDadesCercaProfessor().get(0);
     	if(!nis.equals("")){
-    		String criteriCerca = "?nis=" + nis;
 	    	try {
-	    		String respostaCercaNis = webClient.get().uri(apiUrlsProperties.getUriCercaPerNis() + criteriCerca).retrieve().bodyToMono(String.class).block();
+	    		String respostaCercaNis = webClient.get().uri(apiUrlsProperties.getUriCercaPerNis() + nis).retrieve().bodyToMono(String.class).block();
 	    		DadesProfessor dadesProfessor = extreuDadesCercaProfessor(respostaCercaNis,false).get(0);
 	    		//Mirem que el professor cercat per NIS no s'hagi afegit amb la cerca per nom per evitar duplicar-lo
 	    		if(!existeixEnLlistat(dadesProfessor.getNis(), llistaProfessors)) {
 	    			llistaProfessors.add(dadesProfessor);
 	    		}
 	    	}catch(Exception e) {
-	    		log.error("Crida: " + apiUrlsProperties.getUriCercaPerNis() + criteriCerca);
+	    		log.error("Crida: " + apiUrlsProperties.getUriCercaPerNis() + nis);
 				log.error("Resposta: " + e.getMessage());
 				log.error("Revisar que el NIS sigui numèric o bé que no hi hagin resultats");
 	    	}
@@ -90,8 +89,7 @@ public class CercadorProfessorsRestController {
 	}
 	
 	public boolean estaUsuariAIdentitat(Integer nis) {
-		String criteriCerca = "?nis=" + nis;
-		String dadesUsuari = webClient.get().uri(apiUrlsProperties.getUriCercaPerNis() + criteriCerca).retrieve().bodyToMono(String.class).block();
+		String dadesUsuari = webClient.get().uri(apiUrlsProperties.getUriCercaPerNis() + nis).retrieve().bodyToMono(String.class).block();
 		try {
 			extreuDadesCercaProfessor(dadesUsuari,false).get(0);
 		}catch (Exception e) {

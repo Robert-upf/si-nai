@@ -35,5 +35,5 @@ Oauth:
   
 api-urls:
   UriDirectori: https://e1dkkj7r21.execute-api.eu-west-1.amazonaws.com/pre/persones/dadesdirectori/
-  UriCercaPerNom: https://gh9ovrye7l.execute-api.eu-west-1.amazonaws.com/pre/persones/pandora/cercapernom
-  UriCercaPerNis: https://gh9ovrye7l.execute-api.eu-west-1.amazonaws.com/pre/persones/pandora/cercapernis        
+  uriCercaPerNom: https://gh9ovrye7l.execute-api.eu-west-1.amazonaws.com/pre/personal
+  uriCercaPerNis: https://gh9ovrye7l.execute-api.eu-west-1.amazonaws.com/pre/personal/      
