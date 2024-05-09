@@ -20,7 +20,8 @@ public interface PeticioRepository extends JpaRepository<Peticio, Integer> {
     
 	@Query("select distinct p " + 
 			"from Peticio p " + 
-			"where p.codCurs = :codCurs and " + 
+			"where p.codCurs = :codCurs and " +
+			"p.codEdifici in (select codEdifici from Edifici e where e.visibleSn='S') and "  +
 			"(:codEdifici is null or p.codEdifici = :codEdifici) and " +
 			"(mBEspaiServidorProf >= 0 or mBEspaiServidorEst >= 0) and " +
 			"((p.espaiServidorTrimestre1SN = :trimestre1SN) or " +

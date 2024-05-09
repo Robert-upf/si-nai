@@ -25,8 +25,9 @@ public interface ProgramariRepository extends JpaRepository<Programari, Integer>
 	@Query("select distinct p " + 
 			"from Programari p, Peticio pet " + 
 			"where p.codCurs = :codCurs and " + 
-			"p.codPeticio = pet.codPeticio and " + 
-			"(:codEdifici is null or pet.codEdifici in (select codEdifici from Edifici e where e.visibleSn='S')) and " +		
+			"p.codPeticio = pet.codPeticio and " +
+			"pet.codEdifici in (select codEdifici from Edifici e where e.visibleSn='S') and "  +
+			"(:codEdifici is null or pet.codEdifici = :codEdifici) and " +		
 			"((p.trimestre1SN = :trimestre1SN) or " +
 			"(p.trimestre2SN = :trimestre2SN) or " +
 			"(p.trimestre3SN = :trimestre3SN)) order by p.codPeticio")
