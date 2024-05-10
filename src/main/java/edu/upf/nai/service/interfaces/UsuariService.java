@@ -10,4 +10,6 @@ public interface UsuariService {
     
     public List<Usuari> cercaTots();
     
+    public Usuari guardarUsuari(Usuari usuari);
+    
 }

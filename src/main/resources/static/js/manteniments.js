@@ -2,6 +2,42 @@ $(document).ready(function() {
 	$("#mantenimentTable").DataTable(dataTableMantenimentOptions);
 });
 
+$(".editar-btn").on({
+	click: function() {
+		var url = $(this).attr("data-url");
+		$("#modalEditar .modal-body").html(loadingImg);
+		$.get(url, function(data){
+			$("#modalEditar .modal-body").html(data);
+		});		
+	}
+});
+
+$("#guardarEntitatbtn").on({
+	click: function() {
+		$(".appear").removeClass("appear");
+		var url = $(".form-edit").attr("action");
+		var id = $(".form-edit").attr("data-id");
+		var formData = $('.form-edit').serialize();
+		$.ajax({
+			type: 'POST',
+			url: url,			
+        	data: formData,
+			success: function(data) {
+				$("#modalEditar").modal("toggle");
+				console.log($(data).filter("#filaUsuari").html());
+				$("tr[data-id='"+ id +"'").html($(data).filter("#filaUsuari").html());
+				$("tr[data-id='"+ id +"'").addClass("appear");
+			}
+		});
+	}
+});
+
+		
+		
+
+
+
+
 
 
 

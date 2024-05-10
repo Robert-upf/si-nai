@@ -23,5 +23,10 @@ public class UsuariServiceImpl implements UsuariService {
 	public List<Usuari> cercaTots() {
 		return usuariRepository.findAll();
 	}
+
+	@Override
+	public Usuari guardarUsuari(Usuari usuari) {
+		return usuariRepository.save(usuari); 
+	}
     
 }

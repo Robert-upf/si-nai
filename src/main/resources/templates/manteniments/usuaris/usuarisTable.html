@@ -12,7 +12,7 @@
 		</tr>
 	</thead>
 	<tbody>
-		<tr th:each="usuari : ${llistaUsuaris}">
+		<tr th:each="usuari : ${llistaUsuaris}" th:data-id="${usuari.nis}">
 			<td th:text="${usuari.nis}"></td>
 			<td th:text="${usuari.nom}"></td>
 			<td th:text="${usuari.rol}"></td>

@@ -1,5 +1,7 @@
 package edu.upf.nai.service;
  
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Configurable;
 import org.springframework.stereotype.Service;
@@ -17,7 +19,11 @@ public class RolsServiceImpl implements RolsService {
      
     @Override
     public Rol cercarRolPerPk(String idrol) {   
-
     	return rolRepository.findOneById(idrol);
     }
+
+	@Override
+	public List<Rol> cercarTots() {
+		return rolRepository.findAll();
+	}
 }

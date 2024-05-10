@@ -2,30 +2,26 @@
 
 <html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
-<div th:fragment="modalEdicio" class="modal fade" id="modalEditarEdifici" data-codiedifici="1" tabindex="-1" role="dialog" aria-labelledby="editarModalLabel" aria-hidden="true">
+<div th:fragment="modalEdicio" class="modal fade" id="modalEditar" tabindex="-1" role="dialog"
+	aria-labelledby="editarModalLabel" aria-hidden="true">
 	<div class="modal-dialog" role="document">
 		<div class="modal-content">
 			<div class="modal-header">
-				<h5 class="modal-title" id="eliminarModalLabel" data-th-text="#{manteniment.confirmacio.edicio(${entitat})}">Confirmar Editar Edifici</h5>
-				<button type="button" class="close" data-dismiss="modal" aria-label="Close">
-					<span aria-hidden="true">&times;</span>
-				</button>
+				<h5 class="modal-title" id="editarModalLabel"
+					data-th-text="#{manteniment.titol.edicio(${entitat})}"></h5>
 			</div>
 			<div class="modal-body">
-				<span data-th-text="#{manteniment.segur.vols.editar}"></span>
+				<!-- Aquí es carrega de forma dinàmica el formulari amb les dades de l'entitat corresponent -->
 			</div>
 			<div class="modal-footer">
-				<button type="button" class="btn btn-primary" data-dismiss="modal" data-th-text="#{manteniment.cancelar}">
+				<button type="button" class="btn btn-primary" data-dismiss="modal"
+					data-th-text="#{manteniment.cancelar}">
 				</button>
-				<button type="button" class="btn btn-secondary" data-dismiss="modal" data-th-text="#{manteniment.guardar}">
+				<button id="guardarEntitatbtn" type="button" class="btn btn-secondary" data-id=""
+					data-th-text="#{manteniment.guardar}">
 				</button>
-				Icono para confirmar la eliminación: ${edifici.codEdifici}
-				<!--<a id="eliminarEdifici" th:data-parametre="${edifici.codEdifici}" class="btn btn-danger">
-					<span class="oi oi-trash" title="Eliminar" aria-hidden="true"></span> Eliminar
-				</a>-->
 			</div>
 		</div>
 	</div>
 </div>
-
 </html>
