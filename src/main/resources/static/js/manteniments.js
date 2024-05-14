@@ -2,7 +2,21 @@ $(document).ready(function() {
 	$("#mantenimentTable").DataTable(dataTableMantenimentOptions);
 });
 
+// Posem la imatge de carregar en iniciar el llistat d'entitats
+// mentre que es genera la DataTable
+$("#llistatEntitats .card-body").prepend(loadingImg);
+
 $(".editar-btn").on({
+	click: function() {
+		var url = $(this).attr("data-url");
+		$("#modalEditar .modal-body").html(loadingImg);
+		$.get(url, function(data){
+			$("#modalEditar .modal-body").html(data);
+		});		
+	}
+});
+
+$(".alta-btn").on({
 	click: function() {
 		var url = $(this).attr("data-url");
 		$("#modalEditar .modal-body").html(loadingImg);
@@ -18,28 +32,19 @@ $("#guardarEntitatbtn").on({
 		var url = $(".form-edit").attr("action");
 		var id = $(".form-edit").attr("data-id");
 		var formData = $('.form-edit').serialize();
+
 		$.ajax({
 			type: 'POST',
 			url: url,			
         	data: formData,
 			success: function(data) {
 				$("#modalEditar").modal("toggle");
-				console.log($(data).filter("#filaUsuari").html());
-				$("tr[data-id='"+ id +"'").html($(data).filter("#filaUsuari").html());
+				$("tr[data-id='"+ id +"'").html($(data).filter("tr").html());
 				$("tr[data-id='"+ id +"'").addClass("appear");
 			}
 		});
 	}
 });
-
-		
-		
-
-
-
-
-
-
 
 
 /* ------ Opcions de DataTables ------- */
@@ -47,6 +52,10 @@ var languageDataTables = {url: '/nai/js/dataTable/ca.json'};
 var dataTableMantenimentOptions = {
 	language: languageDataTables,
 	columns: [null, null, null, { width: '5%' }],
+	initComplete: function(){
+		$(".div-loading").remove();
+		$("#mantenimentTable").css('visibility','visible');
+	}
 }
 
 

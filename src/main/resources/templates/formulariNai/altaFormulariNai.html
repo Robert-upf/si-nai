@@ -369,50 +369,20 @@
 		</div>
 
 		<!-- Modal cerca professors -->
-		<div class="modal fade" id="modalCercaProfessors" tabindex="-1" role="dialog"
-			aria-labelledby="modalCercaProfessors" aria-hidden="true">
-			<div class="modal-dialog">
-				<div class="modal-content">
-					<div class="modal-header">
-						<button type="button" class="close" data-dismiss="modal"><span
-								aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
-						<h4 class="modal-title" id="myModalLabel"
-							data-th-text="#{formulari.titol.modal.cerca.professors}"></h4>
-					</div>
-					<div class="modal-body">
-						<div class="row">
-							<div class="col-auto info-form-error align-self-center">
-								<span data-th-text="#{formulari.info.modal.cerca.professor}"></span>
-							</div>
-						</div>
-						<div
-							th:replace="formulariNai/fragments/labelMesInput :: labelMesInput(colLabel='col-4', id='professorSearchNis', label=#{formulari.label.nis.professor}, colInput='col-8')">
-						</div>
-						<div
-							th:replace="formulariNai/fragments/labelMesInput :: labelMesInput(colLabel='col-4', id='professorSearchNom', label=#{formulari.label.cerca.professor.nom}, colInput='col-8')">
-						</div>
-						<div
-							th:replace="formulariNai/fragments/labelMesInput :: labelMesInput(colLabel='col-4', id='professorSearchCognom1', label=#{formulari.label.cerca.professor.cognom1}, colInput='col-8')">
-						</div>
-						<div
-							th:replace="formulariNai/fragments/labelMesInput :: labelMesInput(colLabel='col-4', id='professorSearchCognom2', label=#{formulari.label.cerca.professor.cognom2}, colInput='col-8')">
-						</div>
-						<div class="row center">
-							<div class="col-auto align-self-center">
-								<button id="cercaProfeNisBtn" class="btn btn-success"
-									th:data-url="@{/cercadorProfessorsRest/cercaProfessor}" tabindex="2"
-									data-th-text="#{formulari.cerca.professor.button}"></button>
-								<br>
-								<span class="info-form-error info-cerca-professors"
-									data-th-text="#{formulari.no.professors.trobats}" hidden></span>
-							</div>
-						</div>
-						<div class="row resultats-cerca"></div>
-					</div>
-				</div>
+		<div th:fragment="formCercaUsuaris" class="modal fade" id="modalCercaProfessors" tabindex="-1" role="dialog"
+	aria-labelledby="modalCercaProfessors" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal"><span
+						aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+				<h4 class="modal-title" id="myModalLabel"
+					data-th-text="#{formulari.titol.modal.cerca.professors}"></h4>
 			</div>
+			<div th:replace="cercadorProfessorsRest/formCercaUsuaris :: formCercaUsuaris" class="modal-body"></div>
 		</div>
-
+	</div>
+</div>
 		<!-- Modal missatge informatiu -->
 		<div class="modal fade" id="modalMissatgeInformatiu" tabindex="-1" role="dialog"
 			aria-labelledby="modalMissatgeInformatiu" aria-hidden="true">

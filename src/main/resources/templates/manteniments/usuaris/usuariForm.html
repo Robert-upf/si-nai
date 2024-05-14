@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
 
+<div th:replace="cercadorProfessorsRest/formCercaUsuaris :: formCercaUsuaris"></div>
+
 <form id="formEditarUsuari" class="form-edit" th:object="${usuari}" th:data-id="${usuari.nis}" th:action="@{__${urlController}__/editar/__${usuari.nis}__}"
 	method="post">
 	<div class="form-group">

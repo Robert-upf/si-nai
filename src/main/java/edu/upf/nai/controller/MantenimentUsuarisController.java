@@ -7,6 +7,8 @@ import javax.persistence.PersistenceContext;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.web.ServerProperties;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -21,6 +23,7 @@ import edu.upf.nai.enums.UtilsEnum;
 import edu.upf.nai.form.UsuariForm;
 import edu.upf.nai.model.Rol;
 import edu.upf.nai.model.Usuari;
+import edu.upf.nai.security.UserDetailsImpl;
 import edu.upf.nai.service.interfaces.RolsService;
 import edu.upf.nai.service.interfaces.UsuariService;
 import lombok.extern.slf4j.Slf4j;
@@ -62,7 +65,15 @@ public class MantenimentUsuarisController {
     @GetMapping("/obtenir/{id}")
     public ModelAndView obtenirUsuari(@PathVariable Integer id) {
 
-    	Usuari usuari = usuariService.cercarUsuariPerPk(id);
+    	Usuari usuari = new Usuari();
+    	if (id.equals(0)) { // Alta d'usuari
+    		usuari.setNis(0);
+    		usuari.setNom("");
+    		usuari.setRol("FO");
+    	}else { // Edició d'usuari
+    		usuari = usuariService.cercarUsuariPerPk(id);
+    	}
+    	
     	List<Rol> lRols = rolsService.cercarTots();
     	ModelAndView vista = new ModelAndView(UsuariEnum.USUARI_FORM.getView());
     	vista.addObject("urlController", "/mantUsuaris");
@@ -75,12 +86,40 @@ public class MantenimentUsuarisController {
     
     @PostMapping("/editar/{id}")
     public ModelAndView editarUsuari(@PathVariable Integer id, UsuariForm usuariForm) {
-    	log.info("ARRIBO AL CONTROLLER");
-    	Usuari usuari = usuariService.cercarUsuariPerPk(id);
-    	usuari.setRol(usuariForm.getRol());
-    	usuariService.guardarUsuari(usuari);
-    	
+    	// Només podem modificar el rol ja que el nis i el nom s'obté del webervice
+    	// Validem però, que no sigui el mateix usuari que ha fet login el que s'està modificant
+    	// Així garantim que sempre hi hagi un admin i un usuari
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        UserDetailsImpl usuariLogat = (UserDetailsImpl) auth.getPrincipal();
+        
+      	Usuari usuari = usuariService.cercarUsuariPerPk(id);
+      	if (!usuariLogat.getNis().equals(usuari.getNis())) {
+      		usuari.setRol(usuariForm.getRol());
+      		usuariService.guardarUsuari(usuari);
+      	}
+
     	ModelAndView vista = new ModelAndView(UsuariEnum.USUARI_FILA.getView());
+    	vista.addObject("urlController", "/mantUsuaris");
+    	vista.addObject("usuari",usuari);
+    	
+    	return vista;
+	}
+
+    @PostMapping("/alta")
+    public ModelAndView altaUsuari(UsuariForm usuariForm) {
+
+        
+      	Usuari usuari = usuariService.cercarUsuariPerPk(16159);
+      	
+      	/*
+      	if (!usuariLogat.getNis().equals(usuari.getNis())) {
+      		usuari.setRol(usuariForm.getRol());
+      		usuariService.guardarUsuari(usuari);
+      	}
+
+*/
+    	ModelAndView vista = new ModelAndView(UsuariEnum.USUARI_FILA.getView());
+    	vista.addObject("urlController", "/mantUsuaris");
     	vista.addObject("usuari",usuari);
     	
     	return vista;

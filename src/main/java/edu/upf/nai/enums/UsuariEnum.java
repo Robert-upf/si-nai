@@ -3,7 +3,7 @@ package edu.upf.nai.enums;
 public enum UsuariEnum {
 
     USUARI_FORM("manteniments/usuaris/usuariForm"),
-    USUARI_FILA("manteniments/usuaris/filaUsuari");
+    USUARI_FILA("manteniments/usuaris/usuariFila");
     
     private String pagina;
      

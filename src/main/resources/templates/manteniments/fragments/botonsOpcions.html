@@ -2,11 +2,11 @@
 
 <html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
-<td th:fragment="botonsOpcions(id)">
-	<a href="#" class="editar-btn" data-toggle="modal" data-target="#modalEditar" th:data-url="@{__${urlController}__/obtenir/__${id}__}" >
+<td th:fragment="botonsOpcions(urlController,id)">
+	<a th:if="${#authentication.principal.nis != __${usuari.nis}__}" href="#" class="editar-btn" data-toggle="modal" data-target="#modalEditar" th:data-url="@{__${urlController}__/obtenir/__${id}__}">
 	  <span class="oi oi-pencil" th:title="#{manteniment.editar}" aria-hidden="true"></span>
 	</a>
-	<a href="#" class="eliminar-btn"  data-toggle="modal" data-target="#modalEsborrar" th:data-url="@{__${urlController}__/eliminar/__${id}__}" >
+	<a th:if="${#authentication.principal.nis != __${usuari.nis}__}" href="#" class="eliminar-btn" data-toggle="modal" data-target="#modalEsborrar" th:data-url="@{__${urlController}__/eliminar/__${id}__}">
 	  <span class="oi oi-trash" th:title="#{manteniment.esborrar}" aria-hidden="true"></span>
 	</a>
 </td>				

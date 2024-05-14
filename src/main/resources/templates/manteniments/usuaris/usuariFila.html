@@ -1,0 +1,6 @@
+<tr th:fragment="usuariFila" th:data-id="${usuari.nis}">
+	<td class="dt-type-numeric" th:text="${usuari.nis}"></td>
+	<td th:text="${usuari.nom}"></td>
+	<td th:text="${usuari.rol}"></td>
+	<td th:replace="manteniments/fragments/botonsOpcions :: botonsOpcions(urlController='__${urlController}__',id=__${usuari.nis}__)"></td>
+</tr>
