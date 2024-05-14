@@ -1,29 +1,29 @@
-<div th:fragment="formCercaUsuaris" id="modalBodyCercausuaris" class="modal-body">
+<div th:fragment="formCercaUsuaris(tipus)" id="modalBodyCercausuaris" class="modal-body">
 	<div class="row">
 		<div class="col-auto info-form-error align-self-center">
-			<span data-th-text="#{formulari.info.modal.cerca.professor}"></span>
+			<span data-th-text="#{formulari.info.modal.cerca.usuari}"></span>
 		</div>
 	</div>
 	<div
-		th:replace="formulariNai/fragments/labelMesInput :: labelMesInput(colLabel='col-4', id='professorSearchNis', label=#{formulari.label.nis.professor}, colInput='col-8')">
+		th:replace="formulariNai/fragments/labelMesInput :: labelMesInput(colLabel='col-4', id='usuariSearchNis', label=#{formulari.label.nis.usuari}, colInput='col-8')">
 	</div>
 	<div
-		th:replace="formulariNai/fragments/labelMesInput :: labelMesInput(colLabel='col-4', id='professorSearchNom', label=#{formulari.label.cerca.professor.nom}, colInput='col-8')">
+		th:replace="formulariNai/fragments/labelMesInput :: labelMesInput(colLabel='col-4', id='usuariSearchNom', label=#{formulari.label.cerca.usuari.nom}, colInput='col-8')">
 	</div>
 	<div
-		th:replace="formulariNai/fragments/labelMesInput :: labelMesInput(colLabel='col-4', id='professorSearchCognom1', label=#{formulari.label.cerca.professor.cognom1}, colInput='col-8')">
+		th:replace="formulariNai/fragments/labelMesInput :: labelMesInput(colLabel='col-4', id='usuariSearchCognom1', label=#{formulari.label.cerca.usuari.cognom1}, colInput='col-8')">
 	</div>
 	<div
-		th:replace="formulariNai/fragments/labelMesInput :: labelMesInput(colLabel='col-4', id='professorSearchCognom2', label=#{formulari.label.cerca.professor.cognom2}, colInput='col-8')">
+		th:replace="formulariNai/fragments/labelMesInput :: labelMesInput(colLabel='col-4', id='usuariSearchCognom2', label=#{formulari.label.cerca.usuari.cognom2}, colInput='col-8')">
 	</div>
 	<div class="row center">
 		<div class="col-auto align-self-center">
-			<button id="cercaProfeNisBtn" class="btn btn-success"
+			<button id="cercaUsuariNisBtn" class="btn btn-success"
 				th:data-url="@{/cercadorProfessorsRest/cercaProfessor}" tabindex="2"
-				data-th-text="#{formulari.cerca.professor.button}"></button>
+				data-th-text="#{formulari.cerca.__${tipus}__.button}"></button>
 			<br>
-			<span class="info-form-error info-cerca-professors"
-				data-th-text="#{formulari.no.professors.trobats}" hidden></span>
+			<span class="info-form-error info-cerca-usuaris"
+				data-th-text="#{formulari.no.usuaris.trobats}" hidden></span>
 		</div>
 	</div>
 	<div class="row resultats-cerca"></div>

@@ -125,7 +125,7 @@
 							data-th-text="#{formulari.no.professors.afegits}" hidden></span>
 						<div class="row professor-head font-weight-bold">
 							<div class="col-3 nom-professor" data-th-text="#{formulari.label.nom.professor}"></div>
-							<div class="col-1 nis-professor p-0" data-th-text="#{formulari.label.nis.professor}"></div>
+							<div class="col-1 nis-professor p-0" data-th-text="#{formulari.label.nis.usuari}"></div>
 							<div class="col-2 telefon-professor" data-th-text="#{formulari.label.telefon.professor}">
 							</div>
 							<div class="col-2 despatx-professor" data-th-text="#{formulari.label.despatx.professor}">
@@ -369,20 +369,21 @@
 		</div>
 
 		<!-- Modal cerca professors -->
-		<div th:fragment="formCercaUsuaris" class="modal fade" id="modalCercaProfessors" tabindex="-1" role="dialog"
-	aria-labelledby="modalCercaProfessors" aria-hidden="true">
-	<div class="modal-dialog">
-		<div class="modal-content">
-			<div class="modal-header">
-				<button type="button" class="close" data-dismiss="modal"><span
-						aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
-				<h4 class="modal-title" id="myModalLabel"
-					data-th-text="#{formulari.titol.modal.cerca.professors}"></h4>
+		<div class="modal fade" id="modalCercaProfessors" tabindex="-1" role="dialog"
+			aria-labelledby="modalCercaProfessors" aria-hidden="true">
+			<div class="modal-dialog">
+				<div class="modal-content">
+					<div class="modal-header">
+						<button type="button" class="close" data-dismiss="modal"><span
+								aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+						<h4 class="modal-title" id="myModalLabel"
+							data-th-text="#{formulari.titol.modal.cerca.professors}"></h4>
+					</div>
+					<div th:replace="cercadorProfessorsRest/formCercaUsuaris :: formCercaUsuaris(tipus='professor')" class="modal-body">
+					</div>
+				</div>
 			</div>
-			<div th:replace="cercadorProfessorsRest/formCercaUsuaris :: formCercaUsuaris" class="modal-body"></div>
 		</div>
-	</div>
-</div>
 		<!-- Modal missatge informatiu -->
 		<div class="modal fade" id="modalMissatgeInformatiu" tabindex="-1" role="dialog"
 			aria-labelledby="modalMissatgeInformatiu" aria-hidden="true">

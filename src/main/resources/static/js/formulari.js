@@ -172,22 +172,22 @@ $("#afegirProfessorBtn").on({
 });
 
 // 2.- Fem la cerca amb les dadse introduides
-$("body").on("click","#cercaProfeNisBtn",
+$("body").on("click","#cercaUsuariNisBtn",
 	function(event){
 		event.preventDefault();
 		// Posem animació de càrrega de dades
 		$("#modalBodyCercausuaris .resultats-cerca").html(loadingImg);
-		var url = $(this).attr("data-url") + "?nis=" + $("#professorSearchNis").val() + "&nom=" + $("#professorSearchNom").val() + "&cogNom1=" + $("#professorSearchCognom1").val() + "&cogNom2=" + $("#professorSearchCognom2").val();
+		var url = $(this).attr("data-url") + "?nis=" + $("#usuariSearchNis").val() + "&nom=" + $("#usuariSearchNom").val() + "&cogNom1=" + $("#usuariSearchCognom1").val() + "&cogNom2=" + $("#usuariSearchCognom2").val();
 		$.get(url, function(data) {
 			var numResultats = $(data).filter("#total-professors").text();
 			if (numResultats == 0) {
 				// Mostrem missatge informariu
-				$(".info-cerca-professors").removeAttr("hidden");
+				$(".info-cerca-usuaris").removeAttr("hidden");
 				// Traiem l'animació de càrrega de dades
 				$(".div-loading").remove();
 			} else {
 				// omplim el modal amb el resultat en format DataTable
-				$(".info-cerca-professors").attr("hidden", "hidden");
+				$(".info-cerca-usuaris").attr("hidden", "hidden");
 				$("#modalBodyCercausuaris .resultats-cerca").html($(data).filter("#lUsuaris").html());
 				$("#lUsuarisTable").DataTable(dataTableProfessorsOptions);
 			}
@@ -216,10 +216,10 @@ $("body").on("click", ".usuari-seleccionable",
 				afegirProfessor(dadesProfessor);
 
 				// Buidem els camps de cerca
-				$("#professorSearchNis").val("");
-				$("#professorSearchNom").val("");
-				$("#professorSearchCognom1").val("");
-				$("#professorSearchCognom2").val("");
+				$("#usuariSearchNis").val("");
+				$("#usuariSearchNom").val("");
+				$("#usuariSearchCognom1").val("");
+				$("#usuariSearchCognom2").val("");
 
 				// Eliminem els resultats de cerca
 				$("#modalCercaProfessors .modal-body .resultats-cerca").html("");
