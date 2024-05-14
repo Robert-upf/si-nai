@@ -570,3 +570,7 @@ textarea#observacionsProgr, textarea#observacionsEspai{
 #mantenimentTable{
 	visibility:hidden;
 }
+
+#lUsuarisTable{
+	visibility:hidden;
+}

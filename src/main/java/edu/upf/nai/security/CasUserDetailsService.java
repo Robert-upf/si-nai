@@ -12,7 +12,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
-import edu.upf.nai.controller.CercadorProfessorsRestController;
+import edu.upf.nai.controller.CercadorUsuarisController;
 import edu.upf.nai.model.Rol;
 import edu.upf.nai.model.Usuari;
 import edu.upf.nai.security.pojo.AtributsCAS;
@@ -36,7 +36,7 @@ public class CasUserDetailsService implements AuthenticationUserDetailsService<C
     private RolsService rolService;
     
     @Autowired
-    CercadorProfessorsRestController cercadorProfessors;
+    CercadorUsuarisController cercadorProfessors;
  
     public CasUserDetailsService() {
         super();

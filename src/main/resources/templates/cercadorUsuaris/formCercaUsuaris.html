@@ -1,4 +1,4 @@
-<div th:fragment="formCercaUsuaris(tipus)" id="modalBodyCercausuaris" class="modal-body">
+<div th:fragment="formCercaUsuaris(perfil,tipus)" id="modalBodyCercausuaris" class="modal-body">
 	<div class="row">
 		<div class="col-auto info-form-error align-self-center">
 			<span data-th-text="#{formulari.info.modal.cerca.usuari}"></span>
@@ -19,7 +19,7 @@
 	<div class="row center">
 		<div class="col-auto align-self-center">
 			<button id="cercaUsuariNisBtn" class="btn btn-success"
-				th:data-url="@{/cercadorProfessorsRest/cercaProfessor}" tabindex="2"
+				th:data-url="@{/cercadorUsuaris/cercaIdentitat/__${perfil}__}" tabindex="2"
 				data-th-text="#{formulari.cerca.__${tipus}__.button}"></button>
 			<br>
 			<span class="info-form-error info-cerca-usuaris"

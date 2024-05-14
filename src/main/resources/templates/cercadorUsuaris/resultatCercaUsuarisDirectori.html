@@ -3,11 +3,11 @@
 <html lang="ca" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
 	<headh></headh>
 	<body>
-		<span id="total-professors" data-th-text="${numResultats}"></span>
+		<span id="total-usuaris" data-th-text="${numResultats}"></span>
 		<span class="info-form info-cerca-usuaris" data-th-text="#{formulari.no.usuaris.trobats}" hidden></span>
 		<!--<p id="lAssignatures" class="d-none" data-th-text="${llistaProfessors}"></p>-->
 		<div id="lUsuaris">
-			<table id="lUsuarisTable" class="display" th:data-url="@{/cercadorProfessorsRest/cercaDirectori}" style="width:100%">
+			<table id="lUsuarisTable" class="display" th:data-url="@{/cercadorUsuaris/cercaDirectori}" style="width:100%">
 				<thead>
 					<tr>
 						<th data-th-text="#{formulari.resultats.cerca.usuaris.cognoms.nom}"></th>
@@ -15,12 +15,12 @@
 					</tr>
 				</thead>
 				<tbody>
-				<th:block th:each="professor,index : ${llistaProfessors}">
-				<tr th:id="${'professor-' + index.count}" class="usuari-seleccionable" th:data-nis="${professor.nis}">
-					<td  data-th-text="${professor.nomComplet}"></td>
+				<th:block th:each="usuari,index : ${llistaUsuaris}">
+				<tr th:id="${'usuari-' + index.count}" class="usuari-seleccionable" th:data-nis="${usuari.nis}">
+					<td class="nom-usuari" data-th-text="${usuari.nomComplet}"></td>
 					<td>
-						<span data-th-text="${professor.nis}">
-						</span><span class="nis-professor"  hidden data-th-text="${professor.nis}"></span>
+						<span data-th-text="${usuari.nis}">
+						</span><span class="nis-usuari"  hidden data-th-text="${usuari.nis}"></span>
 					</td>
 				</tr>
 				</th:block>

@@ -28,7 +28,7 @@ import edu.upf.nai.model.Professor;
 import edu.upf.nai.model.Programari;
 import edu.upf.nai.model.ProgramariSistemaOperatiu;
 import edu.upf.nai.model.SistemaOperatiuCurs;
-import edu.upf.nai.model.utils.DadesProfessor;
+import edu.upf.nai.model.utils.DadesUsuari;
 import edu.upf.nai.repository.PeticioRepository;
 import edu.upf.nai.repository.ProfessorRepository;
 import edu.upf.nai.repository.ProgramariRepository;
@@ -104,7 +104,7 @@ public class FormulariNaiController {
         UserDetailsImpl usuariLogat = (UserDetailsImpl) auth.getPrincipal();
         
         
-        DadesProfessor dadesProf = new DadesProfessor();
+        DadesUsuari dadesProf = new DadesUsuari();
         dadesProf.setNomComplet("");
         dadesProf.setNis(usuariLogat.getNis());
         dadesProf.setTelefon("");

@@ -1,9 +1,12 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
 
-<div th:replace="cercadorProfessorsRest/formCercaUsuaris :: formCercaUsuaris(tipus='usuari')"></div>
+<!-- Si és una alta d'usuari mostrem el formulari del cercador -->
+<th:block th:if="${usuari.nis == 0 }">
+	<div th:replace="cercadorUsuaris/formCercaUsuaris :: formCercaUsuaris(perfil='pas', tipus='usuari')"></div>
+</th:block>
 
-<form id="formEditarUsuari" class="form-edit" th:object="${usuari}" th:data-id="${usuari.nis}" th:action="@{__${urlController}__/editar/__${usuari.nis}__}"
+<form id="formEditarUsuari" th:attr="class=${usuari.nis == 0 ? 'form-edit d-none' : 'form-edit'}" th:object="${usuari}" th:data-id="${usuari.nis}" th:action="@{__${urlController}__/editar/__${usuari.nis}__}"
 	method="post">
 	<div class="form-group">
 		<label for="nis" th:text="#{manteniment.usuaris.nis}"></label>

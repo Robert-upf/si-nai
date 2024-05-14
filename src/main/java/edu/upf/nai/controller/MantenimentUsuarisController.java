@@ -23,6 +23,7 @@ import edu.upf.nai.enums.UtilsEnum;
 import edu.upf.nai.form.UsuariForm;
 import edu.upf.nai.model.Rol;
 import edu.upf.nai.model.Usuari;
+import edu.upf.nai.repository.UsuariRepository;
 import edu.upf.nai.security.UserDetailsImpl;
 import edu.upf.nai.service.interfaces.RolsService;
 import edu.upf.nai.service.interfaces.UsuariService;
@@ -91,12 +92,28 @@ public class MantenimentUsuarisController {
     	// Així garantim que sempre hi hagi un admin i un usuari
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         UserDetailsImpl usuariLogat = (UserDetailsImpl) auth.getPrincipal();
+
+        Usuari usuari;
         
-      	Usuari usuari = usuariService.cercarUsuariPerPk(id);
-      	if (!usuariLogat.getNis().equals(usuari.getNis())) {
-      		usuari.setRol(usuariForm.getRol());
-      		usuariService.guardarUsuari(usuari);
-      	}
+        if (id.equals(0)){// Alta d'usuari
+        	// Validem que no existeixi
+        	if (usuariService.cercarUsuariPerPk(id) == null) {
+	        	usuari = new Usuari();
+	        	usuari.setNis(usuariForm.getNis());
+	        	usuari.setNom(usuariForm.getNom());
+	        	usuari.setRol(usuariForm.getRol());
+	        	usuariService.guardarUsuari(usuari);
+        	}else { // Si ja existeix no el tornem a donar d'alta i retornem un usuari null
+        		usuari = null;
+        	}
+        }else { // Edició d'usuari
+        	usuari = usuariService.cercarUsuariPerPk(id);
+
+          	if (!usuariLogat.getNis().equals(usuari.getNis())) {
+          		usuari.setRol(usuariForm.getRol());
+          		usuariService.guardarUsuari(usuari);
+          	}	
+        }
 
     	ModelAndView vista = new ModelAndView(UsuariEnum.USUARI_FILA.getView());
     	vista.addObject("urlController", "/mantUsuaris");

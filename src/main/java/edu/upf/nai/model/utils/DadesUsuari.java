@@ -6,7 +6,7 @@ import lombok.Setter;
 
 @Getter
 @Setter
-public class DadesProfessor {
+public class DadesUsuari {
 
 	private String nomComplet;
 	private Integer nis;

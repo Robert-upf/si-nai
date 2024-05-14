@@ -120,7 +120,7 @@
 				<!-- PROFESSORS -->
 				<div id="cardProfessors" class="card">
 					<h5 class="card-header" data-th-text="#{formulari.titol.professors}"></h5>
-					<div id="professors" class="card-body" th:data-url="@{/cercadorProfessorsRest/cercaDirectori}">
+					<div id="professors" class="card-body" th:data-url="@{/cercadorUsuaris/cercaDirectori}">
 						<span class="info-form-error info-llista-professors"
 							data-th-text="#{formulari.no.professors.afegits}" hidden></span>
 						<div class="row professor-head font-weight-bold">
@@ -379,7 +379,7 @@
 						<h4 class="modal-title" id="myModalLabel"
 							data-th-text="#{formulari.titol.modal.cerca.professors}"></h4>
 					</div>
-					<div th:replace="cercadorProfessorsRest/formCercaUsuaris :: formCercaUsuaris(tipus='professor')" class="modal-body">
+					<div th:replace="cercadorUsuaris/formCercaUsuaris :: formCercaUsuaris(perfil='pdi', tipus='professor')" class="modal-body">
 					</div>
 				</div>
 			</div>

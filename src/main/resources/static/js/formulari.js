@@ -179,7 +179,7 @@ $("body").on("click","#cercaUsuariNisBtn",
 		$("#modalBodyCercausuaris .resultats-cerca").html(loadingImg);
 		var url = $(this).attr("data-url") + "?nis=" + $("#usuariSearchNis").val() + "&nom=" + $("#usuariSearchNom").val() + "&cogNom1=" + $("#usuariSearchCognom1").val() + "&cogNom2=" + $("#usuariSearchCognom2").val();
 		$.get(url, function(data) {
-			var numResultats = $(data).filter("#total-professors").text();
+			var numResultats = $(data).filter("#total-usuaris").text();
 			if (numResultats == 0) {
 				// Mostrem missatge informariu
 				$(".info-cerca-usuaris").removeAttr("hidden");
@@ -189,7 +189,7 @@ $("body").on("click","#cercaUsuariNisBtn",
 				// omplim el modal amb el resultat en format DataTable
 				$(".info-cerca-usuaris").attr("hidden", "hidden");
 				$("#modalBodyCercausuaris .resultats-cerca").html($(data).filter("#lUsuaris").html());
-				$("#lUsuarisTable").DataTable(dataTableProfessorsOptions);
+				$("#lUsuarisTable").DataTable(dataTableUsuarisOptions);
 			}
 		});
 	});
@@ -197,7 +197,7 @@ $("body").on("click","#cercaUsuariNisBtn",
 
 // 3.- En fer clic en una de les files resultants en el model, cridem l'api del directori per recuperar totes les dades
 // Amb les dades s'omple una nova fila de professors
-$("body").on("click", ".usuari-seleccionable",
+$("body").on("click", "#modalCercaProfessors .usuari-seleccionable",
 	function() {
 		var nis = $(this).attr("data-nis");
 		var url = $(this).parent().parent().attr("data-url") + "?nis=" + nis;
@@ -512,14 +512,14 @@ function carregaDadesUsuari(nis, desti) {
 	var url = $("#professors").attr("data-url") + "?nis=" + nis;
 	$.get(url, function(data) {
 		if (typeof data == "object") {
-			var dadesProfessor = $(data)[0];
-			$(desti).find(".nom-professor span").text(dadesProfessor.nomComplet);
-			$(desti).find(".nom-professor input").val(dadesProfessor.nomComplet);
-			$(desti).find(".nis-professor span").text(dadesProfessor.nis);
-			$(desti).find(".nis-professor input").val(dadesProfessor.nis);
-			$(desti).find(".telefon-professor input").val(dadesProfessor.telefon);
-			$(desti).find(".despatx-professor input").val(dadesProfessor.despatx);
-			$(desti).find(".email-professor input").val(dadesProfessor.email);
+			var dadesUsuari = $(data)[0];
+			$(desti).find(".nom-professor span").text(dadesUsuari.nomComplet);
+			$(desti).find(".nom-professor input").val(dadesUsuari.nomComplet);
+			$(desti).find(".nis-professor span").text(dadesUsuari.nis);
+			$(desti).find(".nis-professor input").val(dadesUsuari.nis);
+			$(desti).find(".telefon-professor input").val(dadesUsuari.telefon);
+			$(desti).find(".despatx-professor input").val(dadesUsuari.despatx);
+			$(desti).find(".email-professor input").val(dadesUsuari.email);
 		} else {
 			console.info("No usuari amb nis: " + nis);
 		}
@@ -564,8 +564,12 @@ var dataTableAssignaturesOptions = {
 	language: languageDataTables,
 
 }
-var dataTableProfessorsOptions = {
-	language: languageDataTables
+var dataTableUsuarisOptions = {
+	language: languageDataTables,
+	initComplete: function(){
+		$(".div-loading").remove();
+		$("#lUsuarisTable").css('visibility','visible');
+	}
 }
 var dataTableProgramariOptions = {
 	language: languageDataTables,

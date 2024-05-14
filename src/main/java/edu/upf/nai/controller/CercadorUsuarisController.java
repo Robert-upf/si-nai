@@ -7,6 +7,7 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -17,15 +18,15 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
-import edu.upf.nai.enums.CercaProfessorsEnum;
-import edu.upf.nai.model.utils.DadesProfessor;
+import edu.upf.nai.enums.CercaUsuarisEnum;
+import edu.upf.nai.model.utils.DadesUsuari;
 import edu.upf.nai.properties.ApiUrlsProperties;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
 @RestController
-@RequestMapping(path = "/cercadorProfessorsRest")
-public class CercadorProfessorsRestController {
+@RequestMapping(path = "/cercadorUsuaris")
+public class CercadorUsuarisController {
 	
 	@Autowired
 	private ApiUrlsProperties apiUrlsProperties;
@@ -34,24 +35,24 @@ public class CercadorProfessorsRestController {
 	WebClient webClient;
 	
 	@GetMapping("cercaDirectori")
-	public DadesProfessor cercaDirectori(@RequestParam Integer nis) {
+	public DadesUsuari cercaDirectori(@RequestParam Integer nis) {
 		
 		String respostaDirectori = webClient.get().uri(apiUrlsProperties.getUriDirectori() + nis).retrieve().bodyToMono(String.class).block();
 
-		return extreuDadesProfessor(respostaDirectori);
+		return extreuDadesUsuari(respostaDirectori);
 	}
 	
-	@GetMapping("cercaProfessor")
-	public ModelAndView cercaProfessor(@RequestParam String nis, @RequestParam String nom, @RequestParam String cogNom1, @RequestParam String cogNom2) {
+	@GetMapping("/cercaIdentitat/{perfil}")
+	public ModelAndView cercaIdentitat(@PathVariable String perfil, @RequestParam String nis, @RequestParam String nom, @RequestParam String cogNom1, @RequestParam String cogNom2) {
 
-		List<DadesProfessor> llistaProfessors = new ArrayList<DadesProfessor>();
+		List<DadesUsuari> llistaUsuaris = new ArrayList<DadesUsuari>();
 
     	// Primer mirem si fem la crida per nom i/o cognoms
     	if(!nom.equals("") || !cogNom1.equals("") || !cogNom2.equals("")) {
     		String criteriCerca = "?nom=" + nom + "&cognom1=" + cogNom1 + "&cognom2=" + cogNom2;
     		try {
     			String respostaCercaNomCognoms = webClient.get().uri(apiUrlsProperties.getUriCercaPerNom() + criteriCerca).retrieve().bodyToMono(String.class).block();
-    			llistaProfessors = extreuDadesCercaProfessor(respostaCercaNomCognoms,true);
+    			llistaUsuaris = extreuDadesCercaIdentitat(respostaCercaNomCognoms,true, perfil);
     		}catch(Exception e) {
     			// Un possible error es que el criteri de cerca és molt ampli i retorni més de 100 resultats.
     			log.error("Crida: " + apiUrlsProperties.getUriCercaPerNom() + criteriCerca);
@@ -62,15 +63,15 @@ public class CercadorProfessorsRestController {
 		
 		// Ara mirem si fem la crida per cercar per NIS que com a molt retorna un resultat
     	// Ho fiquem enun try-catch per si falla la conversió del nis i per si retorna null la
-    	// crida a extreureDadesCercaProfessor().get(0);
+    	// crida a extreureDadesCercaIdentitat().get(0);
     	if(!nis.equals("")){
     		String criteriCerca = "?nis=" + nis;
 	    	try {
 	    		String respostaCercaNis = webClient.get().uri(apiUrlsProperties.getUriCercaPerNis() + criteriCerca).retrieve().bodyToMono(String.class).block();
-	    		DadesProfessor dadesProfessor = extreuDadesCercaProfessor(respostaCercaNis,false).get(0);
+	    		DadesUsuari dadesUsuari = extreuDadesCercaIdentitat(respostaCercaNis, false, perfil).get(0);
 	    		//Mirem que el professor cercat per NIS no s'hagi afegit amb la cerca per nom per evitar duplicar-lo
-	    		if(!existeixEnLlistat(dadesProfessor.getNis(), llistaProfessors)) {
-	    			llistaProfessors.add(dadesProfessor);
+	    		if(!existeixEnLlistat(dadesUsuari.getNis(), llistaUsuaris)) {
+	    			llistaUsuaris.add(dadesUsuari);
 	    		}
 	    	}catch(Exception e) {
 	    		log.error("Crida: " + apiUrlsProperties.getUriCercaPerNis() + criteriCerca);
@@ -79,10 +80,10 @@ public class CercadorProfessorsRestController {
 	    	}
     	}
 
-    	//return llistaProfessors;
-    	ModelAndView vista = new ModelAndView(CercaProfessorsEnum.CERCA_DIRECTORI.getView());
-    	vista.addObject("numResultats", llistaProfessors.size());
-    	vista.addObject("llistaProfessors", llistaProfessors);
+    	//return llistaUsuaris;
+    	ModelAndView vista = new ModelAndView(CercaUsuarisEnum.CERCA_DIRECTORI.getView());
+    	vista.addObject("numResultats", llistaUsuaris.size());
+    	vista.addObject("llistaUsuaris", llistaUsuaris);
     	
     	return vista;
     	
@@ -92,7 +93,7 @@ public class CercadorProfessorsRestController {
 		String criteriCerca = "?nis=" + nis;
 		String dadesUsuari = webClient.get().uri(apiUrlsProperties.getUriCercaPerNis() + criteriCerca).retrieve().bodyToMono(String.class).block();
 		try {
-			extreuDadesCercaProfessor(dadesUsuari,false).get(0);
+			extreuDadesCercaIdentitat(dadesUsuari, false, "paspdi").get(0);
 		}catch (Exception e) {
 			return  false;
 		}
@@ -100,7 +101,7 @@ public class CercadorProfessorsRestController {
 		return true;
 	}
 	
-	private DadesProfessor extreuDadesProfessor(String dadesCridaApi) {
+	private DadesUsuari extreuDadesUsuari(String dadesCridaApi) {
 		
 		JsonObject jsonResp = JsonParser.parseString(dadesCridaApi).getAsJsonObject();
 		
@@ -128,18 +129,18 @@ public class CercadorProfessorsRestController {
 			}
 		}
 			
-		DadesProfessor dadesProfessor = new DadesProfessor();
-		dadesProfessor.setNomComplet(nomComplet);
-		dadesProfessor.setNis(nis);
-		dadesProfessor.setTelefon(telefon);
-		dadesProfessor.setDespatx(despatx);
-		dadesProfessor.setEMail(eMail);
+		DadesUsuari dadesUsuari = new DadesUsuari();
+		dadesUsuari.setNomComplet(nomComplet);
+		dadesUsuari.setNis(nis);
+		dadesUsuari.setTelefon(telefon);
+		dadesUsuari.setDespatx(despatx);
+		dadesUsuari.setEMail(eMail);
 		
-		return dadesProfessor;
+		return dadesUsuari;
 	}
 	
-	private List<DadesProfessor> extreuDadesCercaProfessor(String dadesCridaApi, boolean isArray) {
-		List<DadesProfessor> llistaProfessors = new ArrayList<DadesProfessor>();
+	private List<DadesUsuari> extreuDadesCercaIdentitat(String dadesCridaApi, boolean isArray, String perfil) {
+		List<DadesUsuari> llistaUsuaris = new ArrayList<DadesUsuari>();
 		
 
 		if(isArray) {
@@ -147,43 +148,50 @@ public class CercadorProfessorsRestController {
 			JsonArray jsonResp = JsonParser.parseString(dadesCridaApi).getAsJsonArray();
 
 			for(Integer i = 0 ; i<jsonResp.size() ; i++) {
-				DadesProfessor dadesProfessor = objectJsonToDadesProfessor((JsonObject)jsonResp.get(i));
-				if(dadesProfessor != null) {
-					llistaProfessors.add(dadesProfessor);
+				DadesUsuari dadesUsuari = objectJsonToDadesUsuari((JsonObject)jsonResp.get(i), perfil);
+				if(dadesUsuari != null) {
+					llistaUsuaris.add(dadesUsuari);
 				}
 			}
-			return llistaProfessors;
+			return llistaUsuaris;
 		}else {
 			// Tractem els resultats de la crida de cerca per nis que només retorna un resultat
 			JsonObject jsonResp = JsonParser.parseString(dadesCridaApi).getAsJsonObject();
-			llistaProfessors.add(objectJsonToDadesProfessor(jsonResp));
-			return llistaProfessors;
+			llistaUsuaris.add(objectJsonToDadesUsuari(jsonResp, perfil));
+			return llistaUsuaris;
 		}
 	}
 	
-	private DadesProfessor objectJsonToDadesProfessor(JsonObject objPersona) {
+	private DadesUsuari objectJsonToDadesUsuari(JsonObject objPersona, String perfil) {
 
-		DadesProfessor dadesProfessor = new DadesProfessor();
+		DadesUsuari dadesUsuari = new DadesUsuari();
+		String perfilCerca = "";
+		switch (perfil) {
+			case "pdi": perfilCerca = "D";
+						break;
+			case "pas": perfilCerca = "P";
+						break;						
+		}
 
-		if (objPersona.get("perfil").getAsString().equals("D")) {
+		if (objPersona.get("perfil").getAsString().equals(perfilCerca) || perfil.equals("paspedi")) {
 
 			String nomComplet = objPersona.get("cognom1").getAsString() + " " + objPersona.get("cognom2").getAsString() + 
 								", " + objPersona.get("nom").getAsString(); 
 			Integer nis = objPersona.get("nis").getAsInt();
 		
-			dadesProfessor.setNomComplet(nomComplet);
-			dadesProfessor.setNis(nis);
+			dadesUsuari.setNomComplet(nomComplet);
+			dadesUsuari.setNis(nis);
 
-			return dadesProfessor;
+			return dadesUsuari;
 		}
 		
 		return null;
 	}
 	
-	private boolean existeixEnLlistat(Integer nis, List<DadesProfessor> llistaProfessors){
+	private boolean existeixEnLlistat(Integer nis, List<DadesUsuari> llistaUsuaris){
 		boolean existeix = false;
-		for(Integer i=0 ; i<llistaProfessors.size() ; i++) {
-			if(llistaProfessors.get(i).getNis().equals(nis)) {
+		for(Integer i=0 ; i<llistaUsuaris.size() ; i++) {
+			if(llistaUsuaris.get(i).getNis().equals(nis)) {
 				existeix = true;
 				break;
 			}

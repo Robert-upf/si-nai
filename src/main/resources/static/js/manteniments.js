@@ -47,6 +47,16 @@ $("#guardarEntitatbtn").on({
 });
 
 
+$("body").on("click", "#modalEditar .usuari-seleccionable",
+	function() {
+		var nis = $(this).attr("data-nis");
+		var nom = $(this).find("td.nom-usuari").text();
+		$("#formEditarUsuari input[name='nis']").val(nis);
+		$("#formEditarUsuari input[name='nom']").val(nom);
+		$("#modalEditar .resultats-cerca").html("");
+		$("#formEditarUsuari").removeClass("d-none");
+});
+
 /* ------ Opcions de DataTables ------- */
 var languageDataTables = {url: '/nai/js/dataTable/ca.json'};
 var dataTableMantenimentOptions = {
@@ -58,16 +68,6 @@ var dataTableMantenimentOptions = {
 	}
 }
 
-
-//* Això vol dir que un cop el DOM estigui carregat faig les acions */
-/*
-$(document).ready(function() {
-	aplicarTaulaDataTable();
-	altaEdifici();
-	esborraEdifici();
-});
-
-*/
 
 
 function aplicarTaulaDataTable() {
@@ -104,71 +104,4 @@ function aplicarTaulaDataTable() {
     		},
 	}
     new DataTable('#taula', dataTableOptions);
-}	   
-
-function altaEdifici() {
-	$("#guardarEdificiBtn").click(function() {
-
-		// Recuperem les dades que ens venen del HTML
-		var formData = $('#formAltaEdifici').serialize();
-
-		$.ajax({
-			type: "POST",
-			url: "/mantEdificis/altaEdifici",
-			data: formData,
-			success: function(response) {
-				$("#modalAltaEdifici").modal("hide");
-				// Recarga la página después de ocultar el modal
-				location.reload();
-			},
-			error: function(xhr, status, error) {
-				var errorMessage = xhr.status + ': ' + xhr.statusText;
-				console.error('Error al realizar la solicitud:', errorMessage);
-				// Aquí puedes agregar el manejo del error, como mostrar un mensaje al usuario
-			}
-		});
-	});
-}
-
-
-function esborraEdifici() {
-
-	// Obtinc l'ID i el guardo mitjançant data-id.			
-	
-	$('.eliminar-btn').click(function() {
-	
-		var codedifici = $(this).data('codedifici'); // Obté l'ID del registre a eliminar
-		console.log(codedifici);
-		$('#modalEsborrarEdifici').data('codedifici', codedifici); // Guarda l'ID a la modal
-	
-	});
-	
-	
-	$(".btnEliminarEdifici").click(function() {
-		
-		var codedifici = $('#modalEsborrarEdifici').data('codedifici'); // Obté l'ID guardat a la modal
-		console.log(codedifici);
-		
-		let token = document.querySelector("meta[name='_csrf']").content;
-		$.ajax({
-			type: 'DELETE',
-			headers: {'X-CSRF-TOKEN': token},
-			url: '/nai/mantEdificis/eliminarEdifici/' + codedifici,
-			success: function(response) {
-				$("#modalEsborrarEdifici").modal("hide");
-				// Recarrega la pàgina
-				location.reload();
-			},
-			error: function(xhr, status, error) {
-
-				// Maneja qualsevol error que pugui ocórrer durant la sol·licitud AJAX
-
-				console.error("XHR:", xhr);
-			    console.error("XHR status:", xhr.status);
-    			console.error("Status:", status);
-    			console.error("Error:", error);
-			}
-	});
-});
-
 }
