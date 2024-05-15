@@ -571,6 +571,10 @@ textarea#observacionsProgr, textarea#observacionsEspai{
 	visibility:hidden;
 }
 
+.filaDestacada{
+	background-color: orange !important;
+}
+
 #lUsuarisTable{
 	visibility:hidden;
 }

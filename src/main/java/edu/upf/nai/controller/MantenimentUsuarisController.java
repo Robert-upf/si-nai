@@ -7,23 +7,23 @@ import javax.persistence.PersistenceContext;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.web.ServerProperties;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.servlet.ModelAndView;
 
 import edu.upf.nai.enums.MantenimentEnum;
 import edu.upf.nai.enums.UsuariEnum;
-import edu.upf.nai.enums.UtilsEnum;
 import edu.upf.nai.form.UsuariForm;
 import edu.upf.nai.model.Rol;
 import edu.upf.nai.model.Usuari;
-import edu.upf.nai.repository.UsuariRepository;
 import edu.upf.nai.security.UserDetailsImpl;
 import edu.upf.nai.service.interfaces.RolsService;
 import edu.upf.nai.service.interfaces.UsuariService;
@@ -122,24 +122,21 @@ public class MantenimentUsuarisController {
     	return vista;
 	}
 
-    @PostMapping("/alta")
-    public ModelAndView altaUsuari(UsuariForm usuariForm) {
-
+    @DeleteMapping("/eliminar/{id}")
+    @ResponseStatus(value = HttpStatus.OK)
+    public void altaUsuari(@PathVariable Integer id) {
+    	// Hem de validar que l'usuari a eliminar no és el que ha fet login
+    	Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        UserDetailsImpl usuariLogat = (UserDetailsImpl) auth.getPrincipal();
         
-      	Usuari usuari = usuariService.cercarUsuariPerPk(16159);
-      	
-      	/*
-      	if (!usuariLogat.getNis().equals(usuari.getNis())) {
-      		usuari.setRol(usuariForm.getRol());
-      		usuariService.guardarUsuari(usuari);
-      	}
-
-*/
-    	ModelAndView vista = new ModelAndView(UsuariEnum.USUARI_FILA.getView());
-    	vista.addObject("urlController", "/mantUsuaris");
-    	vista.addObject("usuari",usuari);
+        if (!usuariLogat.getNis().equals(id)) {
+        	// Si l'usuaria eliminar no és el qeu ha fet login el recuperem
+        	Usuari usuari = usuariService.cercarUsuariPerPk(id);
+        	if(usuari!=null) {
+        		usuariService.eliminarUsuari(usuari);
+        	}
+        }      	
     	
-    	return vista;
 	}
     
     

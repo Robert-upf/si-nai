@@ -12,4 +12,6 @@ public interface UsuariService {
     
     public Usuari guardarUsuari(Usuari usuari);
     
+    public void eliminarUsuari(Usuari usuari);
+    
 }

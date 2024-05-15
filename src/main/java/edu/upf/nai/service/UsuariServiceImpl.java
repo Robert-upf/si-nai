@@ -28,5 +28,10 @@ public class UsuariServiceImpl implements UsuariService {
 	public Usuari guardarUsuari(Usuari usuari) {
 		return usuariRepository.save(usuari); 
 	}
+
+	@Override
+	public void eliminarUsuari(Usuari usuari) {
+		usuariRepository.delete(usuari);
+	}
     
 }

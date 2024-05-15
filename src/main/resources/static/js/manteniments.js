@@ -1,51 +1,102 @@
 $(document).ready(function() {
-	$("#mantenimentTable").DataTable(dataTableMantenimentOptions);
+	//Instanciem les DataTables de cada menteniment
+	$("#mantenimentTable[name='usuaris-table']").DataTable(dataTableMantenimentUsuarisOptions);
+	
+	// Recuperem la taula i fem que esborri la classe .appear abans de cada cop que es reddibuixi
+	var table = $("#mantenimentTable").DataTable();
+	table.on('preDraw', function () {
+        $(".appear").removeClass("appear");
+    })
 });
 
 // Posem la imatge de carregar en iniciar el llistat d'entitats
 // mentre que es genera la DataTable
 $("#llistatEntitats .card-body").prepend(loadingImg);
 
-$(".editar-btn").on({
-	click: function() {
+$("body").on("click",".editar-btn, .alta-btn", function(){
+		if($(this).hasClass("editar-btn")){
+			$("#editarModalEditLabel").css("visibility","visible");
+			$("#altaModalEditLabel").css("visibility","hidden");	
+		}else{
+			$("#editarModalEditLabel").css("visibility","hidden");
+			$("#altaModalEditLabel").css("visibility","visible");	
+		}
+		
 		var url = $(this).attr("data-url");
 		$("#modalEditar .modal-body").html(loadingImg);
 		$.get(url, function(data){
 			$("#modalEditar .modal-body").html(data);
 		});		
-	}
 });
 
-$(".alta-btn").on({
-	click: function() {
-		var url = $(this).attr("data-url");
-		$("#modalEditar .modal-body").html(loadingImg);
-		$.get(url, function(data){
-			$("#modalEditar .modal-body").html(data);
-		});		
-	}
-});
-
-$("#guardarEntitatbtn").on({
-	click: function() {
-		$(".appear").removeClass("appear");
+$("body").on("click", "#guardarEntitatbtn", function(){
 		var url = $(".form-edit").attr("action");
 		var id = $(".form-edit").attr("data-id");
 		var formData = $('.form-edit').serialize();
-
+		let token = document.querySelector("meta[name='_csrf']").content;
 		$.ajax({
 			type: 'POST',
+			headers: {'X-CSRF-TOKEN': token},
 			url: url,			
         	data: formData,
 			success: function(data) {
 				$("#modalEditar").modal("toggle");
-				$("tr[data-id='"+ id +"'").html($(data).filter("tr").html());
-				$("tr[data-id='"+ id +"'").addClass("appear");
+			 	var table = $("#mantenimentTable").DataTable();
+				if($("tr[data-id='"+ id +"']").length != 0){
+					// Modificar fila
+					var tds = $(data).filter("tr").find("td");
+					var fila = [];
+					$(tds).each(function(index){
+						fila[index] = $(this).html();
+					});
+					
+					table.row("tr[data-id='"+ id +"']").data($(fila));
+					$("tr[data-id='"+ id +"']").addClass("appear");
+				}else{
+					 // Afegir fila
+					var fila = $(data).filter("tr");
+					table.row.add(fila);
+					table.draw();
+					$(fila).addClass("appear");
+				}
 			}
 		});
-	}
 });
 
+$("body").on("click", ".eliminar-btn", function(){
+		var url = $(this).attr("data-url");
+		var id = $(this).attr("data-id");
+		$("tr[data-id='"+ id +"'").addClass("filaDestacada");
+		$("#eliminarEntitatBtn").attr("data-url",url);
+		$("#eliminarEntitatBtn").attr("data-id",id);
+});
+
+$("body").on("click", "#eliminarEntitatBtn", function(){
+		let token = document.querySelector("meta[name='_csrf']").content;
+		var url = $(this).attr("data-url");
+		var id = $(this).attr("data-id");
+		$.ajax({
+			type: 'DELETE',
+			headers: {'X-CSRF-TOKEN': token},
+			url: url,			
+			success: function() {
+				$("#modalEsborrar").modal("toggle");
+				// Actualizar taula
+				// Obtenim la taula de manteniment
+				var table = $("#mantenimentTable").DataTable();
+				// Amaguem la fila a esborrar
+				$("tr[data-id='"+ id +"']").fadeOut(1000, function(){
+					// Ara esborremla fila del DataTable i actualitzem
+					table.row($("tr[data-id='"+ id +"']")).remove().draw();
+				});
+			}
+		});
+});
+
+
+$("#modalEsborrar").on("hidden.bs.modal", function () {
+    $(".filaDestacada").removeClass("filaDestacada");
+});
 
 $("body").on("click", "#modalEditar .usuari-seleccionable",
 	function() {
@@ -59,49 +110,13 @@ $("body").on("click", "#modalEditar .usuari-seleccionable",
 
 /* ------ Opcions de DataTables ------- */
 var languageDataTables = {url: '/nai/js/dataTable/ca.json'};
-var dataTableMantenimentOptions = {
+
+var dataTableMantenimentUsuarisOptions = {
 	language: languageDataTables,
 	columns: [null, null, null, { width: '5%' }],
+	order: [[1, 'asc']],
 	initComplete: function(){
 		$(".div-loading").remove();
 		$("#mantenimentTable").css('visibility','visible');
 	}
-}
-
-
-
-function aplicarTaulaDataTable() {
-	/* Opcions de la taula amb DataTable */
-	let dataTableOptions = {
-		pageLength: 10,
-		order: [[2, 'desc'], [1, 'asc']],
-		language: {
-        	"lengthMenu": "Mostra _MENU_ registres per pàgina",
-            "zeroRecords": "Res trobat - perdó",
-            "info": "Mostrant pàgina _PAGE_ de _PAGES_",
-            "infoEmpty": "Registres no disponibles",
-            "infoFiltered": "(filtered from _MAX_ total records)",
-            "search": "Cerca:"
-        },
-        columns: [null, null, null, { width: '5%' }],
-        columnDefs: [{
-                    	orderable: false,
-                    	className: 'select-checkbox', //checked
-                    	targets: 3, // columna 3 de la taula. El camp Opcions
-                    	sortable: false
-                    	}
-            ],
-		layout: {
-			        topStart: 'paging',
-			        topEnd: {
-			            search: {
-			                text: '_INPUT_',
-			                placeholder: 'Rechercher dans la liste'
-			            },
-			        },         
-			        bottomStart: 'info',
-			        bottomEnd: 'pageLength'
-    		},
-	}
-    new DataTable('#taula', dataTableOptions);
 }
