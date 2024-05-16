@@ -390,7 +390,7 @@
 			<div class="modal-dialog">
 				<div class="modal-content">
 					<div class="modal-body">
-						<p th:if="${novaPeticio == 's'}" data-th-text="#{peticio.guardada.fer.nova}"></p>
+						<p th:if="${novaPeticio == 's'}" data-th-utext="#{peticio.guardada.fer.nova(${cod_peticio})}"></p>
 						<p th:if="${novaPeticio == 'e'}" class="error"
 							data-th-text="#{peticio.guardada.amb.error.fer.nova}"></p>
 						<p>

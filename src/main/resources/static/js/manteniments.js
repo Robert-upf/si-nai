@@ -29,6 +29,19 @@ $("body").on("click",".editar-btn, .alta-btn", function(){
 		});		
 });
 
+
+$("body").on("click", "#testMail", function(){
+		let token = document.querySelector("meta[name='_csrf']").content;
+		$.ajax({
+			type: 'POST',
+			headers: {'X-CSRF-TOKEN': token},
+			url: "/nai/enviarCorreu/confirmacioPeticio/488",			
+			success: function(data) {
+				console.log("MAIL ENVIAT");
+			}
+		});
+});
+
 $("body").on("click", "#guardarEntitatbtn", function(){
 		var url = $(".form-edit").attr("action");
 		var id = $(".form-edit").attr("data-id");

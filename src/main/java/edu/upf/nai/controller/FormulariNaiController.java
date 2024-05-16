@@ -29,7 +29,6 @@ import edu.upf.nai.model.Programari;
 import edu.upf.nai.model.ProgramariSistemaOperatiu;
 import edu.upf.nai.model.SistemaOperatiuCurs;
 import edu.upf.nai.model.utils.DadesUsuari;
-import edu.upf.nai.repository.PeticioRepository;
 import edu.upf.nai.repository.ProfessorRepository;
 import edu.upf.nai.repository.ProgramariRepository;
 import edu.upf.nai.repository.ProgramariSistemaOperatiuRepository;
@@ -37,12 +36,14 @@ import edu.upf.nai.security.UserDetailsImpl;
 //import edu.upf.nai.security.UserDetailsImpl;
 import edu.upf.nai.service.interfaces.CursService;
 import edu.upf.nai.service.interfaces.EdificiService;
+import edu.upf.nai.service.interfaces.PeticioService;
 import edu.upf.nai.service.interfaces.ProfessorService;
 import edu.upf.nai.service.interfaces.ProgramariService;
 import edu.upf.nai.service.interfaces.ProgramariSistemaOperatiuService;
 import edu.upf.nai.service.interfaces.SistemaOperatiuCursService;
+import lombok.extern.slf4j.Slf4j;
 
-
+@Slf4j
 @Controller
 @RequestMapping(value = {"/formNai"})
 public class FormulariNaiController {
@@ -72,7 +73,7 @@ public class FormulariNaiController {
 	private SistemaOperatiuCursService sistemaOperatiuCursService;	
 	
 	@Autowired
-	private PeticioRepository peticioRepository;
+	private PeticioService peticioService;
 	
 	@Autowired
 	private ProfessorRepository professorRepository;
@@ -82,6 +83,9 @@ public class FormulariNaiController {
 	
 	@Autowired
 	private ProgramariSistemaOperatiuRepository programariSistemaOperatiuRepository;
+	
+	@Autowired
+	EnviarCorreuController enviarCorreu;
 	
 	
     @GetMapping("")
@@ -125,7 +129,7 @@ public class FormulariNaiController {
     	vista.addObject("dadesProf", dadesProf);
     	vista.addObject("SODisponibles", SODisponibles);
     	vista.addObject("novaPeticio", nova);
-    	
+    		
     	//vista.addObject("dadesUsuariLogat", dadesUsuariLogat);
         return vista;
  
@@ -160,8 +164,11 @@ public class FormulariNaiController {
     		eliminarEntitats(cod_peticio);
     	}
     	
-    	String urlToRedirect = serverProperties.getServlet().getContextPath() + "/formNai";
+    	// Enviem el missatge de confirmació als professors responsables
+    	enviarCorreu.confirmacioPeticio(cod_peticio);
     	
+    	// Redirigm a la vista de nova petició
+    	String urlToRedirect = serverProperties.getServlet().getContextPath() + "/formNai";
     	ModelAndView vista = new ModelAndView(new RedirectView(urlToRedirect),"nova",novaPeticio);
 
         return vista;
@@ -204,7 +211,7 @@ public class FormulariNaiController {
     	
     	// Guardem la petició i obtenim el seu cod_peticio
     	// per donar després d'alta la resta d'entitats
-    	Integer cod_peticio = peticioRepository.save(peticio).getCodPeticio();
+    	Integer cod_peticio = peticioService.guardarPeticio(peticio).getCodPeticio();
     	
     	return cod_peticio;
     }
@@ -310,8 +317,10 @@ public class FormulariNaiController {
     }
     
     private void eliminarEntitats(Integer codPeticio) {
+    	
+    	Peticio peticio = peticioService.cercarPeticioPerCodPeticio(codPeticio);
     	// Eliminem la petició
-		peticioRepository.deleteById(codPeticio);
+		peticioService.eliminarPeticio(peticio);
 		
 		// Eliminem els professors creats
 		for(Professor professor : professorService.cercarProfessorPerCodPeticio(codPeticio)) {

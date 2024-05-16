@@ -577,7 +577,8 @@ var dataTableProgramariOptions = {
         bottom2: {
             buttons: buttonsProgramari
         }
-    }
+    },
+    order: [[4, 'desc']],
 }
 var dataTableEspaiDiscOptions = {
 	language: languageDataTables,
@@ -585,6 +586,7 @@ var dataTableEspaiDiscOptions = {
         bottom2: {
             buttons: buttonsEspaiDisc
         }
-    }
+    },
+    order: [[5, 'desc']],
 }
 /* ----------------------------------- */

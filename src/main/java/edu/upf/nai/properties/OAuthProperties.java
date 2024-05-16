@@ -33,6 +33,9 @@ public class OAuthProperties {
     private String scopeIdentitat;
     
     @NonNull
+    private String scopeNotifications;
+    
+    @NonNull
     private String tokenUri;
      
 }

@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Configurable;
 import org.springframework.stereotype.Service;
 
 import edu.upf.nai.model.Peticio;
+import edu.upf.nai.model.Usuari;
 import edu.upf.nai.repository.PeticioRepository;
 import edu.upf.nai.service.interfaces.PeticioService;
  
@@ -37,4 +38,14 @@ public class PeticioServiceImpl implements PeticioService {
 		return peticioRepository.filtrarCursEdificiTrimestres(codCurs, codEdifici, trim1, trim2, trim3);
 	}    
     
+	@Override
+	public Peticio guardarPeticio(Peticio peticio) {
+		return peticioRepository.save(peticio); 
+	}
+
+	@Override
+	public void eliminarPeticio(Peticio peticio) {
+		peticioRepository.delete(peticio);
+		
+	}
 }
