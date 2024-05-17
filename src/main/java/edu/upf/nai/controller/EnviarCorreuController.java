@@ -9,6 +9,8 @@ import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.oauth2.client.web.reactive.function.client.ServerOAuth2AuthorizedClientExchangeFilterFunction;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -28,6 +30,7 @@ import edu.upf.nai.model.utils.EmailBody;
 import edu.upf.nai.properties.ApiUrlsProperties;
 import edu.upf.nai.properties.CorreuProperties;
 import edu.upf.nai.properties.OAuthProperties;
+import edu.upf.nai.security.UserDetailsImpl;
 import edu.upf.nai.service.interfaces.CursService;
 import edu.upf.nai.service.interfaces.EdificiService;
 import edu.upf.nai.service.interfaces.PeticioService;
@@ -92,20 +95,33 @@ public class EnviarCorreuController {
 		
 		body.setSource(correuProperties.getSource());
 		body.setDetailType(correuProperties.getDetailType());
-		body.setSender(correuProperties.getSender());
+		
+		// L'adreça d'enviament i de replay és la de l'edifici a on s'imparteix l'assignatura		
+		body.setSender(edificiPeticio.getCorreu());
+		
+//		List<String> lcorreusReplay = new ArrayList<String>();
+//		lcorreusReplay.add(edificiPeticio.getCorreu());
+//		body.setReplyToAddresses(lcorreusReplay);
 
-		List<String> lcorreusProfessors = new ArrayList<String>();
 		// Preparem la llista de destinataris
-		// Si estem en DES o INT, tindrem un valor fixat per l'adreça
-		// de destinatari per tal de no enviar mails als professors
-		// durant les proves
-		if(correuProperties.getToAddress().equals("")) {
-			for (Professor professor : lProfPet) {
-				lcorreusProfessors.add(professor.getCorreu());
-			}	
-		}else {
-			lcorreusProfessors.add(correuProperties.getToAddress());
-		}
+		List<String> lcorreusProfessors = new ArrayList<String>();
+
+		// El correu s'envia a la persona que ha omplert el formulari
+		// Serà la persona que faci login a l'aplicació
+        // Obtenim usuari logat (nom i nis)
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        UserDetailsImpl usuariLogat = (UserDetailsImpl) auth.getPrincipal();
+		lcorreusProfessors.add(usuariLogat.getCorreu());
+		log.info("Corrreu usuari logat: " + usuariLogat.getCorreu());
+		
+		// Si volem que també s'enviï a la llista de professors
+		// hem de descomentar les següents 3 línies:
+		/*		
+		for (Professor professor : lProfPet) {
+			lcorreusProfessors.add(professor.getCorreu());
+		}	
+		 */		
+		
 
 		body.setToAddresses(lcorreusProfessors);
 		body.setTemplate(correuProperties.getTemplateConfirmacioPeticio());

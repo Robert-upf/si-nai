@@ -88,15 +88,13 @@ public class CercadorUsuarisController {
     	
 	}
 	
-	public boolean estaUsuariAIdentitat(Integer nis) {
+	public DadesUsuari getUsuariAIdentitatPerNis(Integer nis) {
 		String dadesUsuari = webClient.get().uri(apiUrlsProperties.getUriCercaPerNis() + nis).retrieve().bodyToMono(String.class).block();
 		try {
-			extreuDadesCercaIdentitat(dadesUsuari, false, "paspdi").get(0);
+			return extreuDadesCercaIdentitat(dadesUsuari, false, "paspdi").get(0);
 		}catch (Exception e) {
-			return  false;
+			return null;
 		}
-	
-		return true;
 	}
 	
 	private DadesUsuari extreuDadesUsuari(String dadesCridaApi) {
@@ -139,8 +137,6 @@ public class CercadorUsuarisController {
 	
 	private List<DadesUsuari> extreuDadesCercaIdentitat(String dadesCridaApi, boolean isArray, String perfil) {
 		List<DadesUsuari> llistaUsuaris = new ArrayList<DadesUsuari>();
-		
-
 		if(isArray) {
 			//Tractem els resultats de la crida de cerca per nom i dcognoms que retorna un array
 			JsonArray jsonResp = JsonParser.parseString(dadesCridaApi).getAsJsonArray();
@@ -171,14 +167,16 @@ public class CercadorUsuarisController {
 						break;						
 		}
 
-		if (objPersona.get("perfil").getAsString().equals(perfilCerca) || perfil.equals("paspedi")) {
+		if (objPersona.get("perfil").getAsString().equals(perfilCerca) || perfil.equals("paspdi")) {
 
 			String nomComplet = objPersona.get("cognom1").getAsString() + " " + objPersona.get("cognom2").getAsString() + 
 								", " + objPersona.get("nom").getAsString(); 
 			Integer nis = objPersona.get("nis").getAsInt();
+			String correu = objPersona.get("email").getAsString();
 		
 			dadesUsuari.setNomComplet(nomComplet);
 			dadesUsuari.setNis(nis);
+			dadesUsuari.setEMail(correu);
 
 			return dadesUsuari;
 		}

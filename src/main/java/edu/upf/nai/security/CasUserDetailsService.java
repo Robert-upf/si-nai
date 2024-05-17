@@ -15,6 +15,7 @@ import org.springframework.stereotype.Service;
 import edu.upf.nai.controller.CercadorUsuarisController;
 import edu.upf.nai.model.Rol;
 import edu.upf.nai.model.Usuari;
+import edu.upf.nai.model.utils.DadesUsuari;
 import edu.upf.nai.security.pojo.AtributsCAS;
 import edu.upf.nai.service.interfaces.RolsService;
 import edu.upf.nai.service.interfaces.UsuariService;
@@ -97,8 +98,16 @@ public class CasUserDetailsService implements AuthenticationUserDetailsService<C
  
     	// Validem que l'usuari sigui PDI o PAS fent una cerca a identitat
     	// Si no està a identitat no pot fer servir l'aplicació i retornem un usuari null
-    	if (!cercadorProfessors.estaUsuariAIdentitat(atributsCAS.getNis())) {
+    	// Si està recuperem el seu correu electrònic
+    	String correu = "";
+    	DadesUsuari usuari = cercadorProfessors.getUsuariAIdentitatPerNis(atributsCAS.getNis());
+    	if (usuari == null) {
+    		log.info("USUARI NULL");    		
     		return null;
+    	}else {
+    		log.info("USUARI NO NULL: " + usuari.getEMail());
+    		// Si està recuperem el seu corr eulectrònic
+    		correu = usuari.getEMail();
     	}
     	
         List<GrantedAuthority> grantedAuthorities = new ArrayList<GrantedAuthority>();
@@ -121,7 +130,8 @@ public class CasUserDetailsService implements AuthenticationUserDetailsService<C
         UserDetailsImpl userDetailsImpl = new UserDetailsImpl
         		(atributsCAS.getNis().toString(),
                 grantedAuthorities, 
-                nomComplet, 
+                nomComplet,
+                correu,
                 rolId,
                 descRol, 
                 "ca");

@@ -29,7 +29,7 @@ $("body").on("click",".editar-btn, .alta-btn", function(){
 		});		
 });
 
-
+/*
 $("body").on("click", "#testMail", function(){
 		let token = document.querySelector("meta[name='_csrf']").content;
 		$.ajax({
@@ -41,8 +41,9 @@ $("body").on("click", "#testMail", function(){
 			}
 		});
 });
-
+*/
 $("body").on("click", "#guardarEntitatbtn", function(){
+		$(".appear").removeClass("appear");
 		var url = $(".form-edit").attr("action");
 		var id = $(".form-edit").attr("data-id");
 		var formData = $('.form-edit').serialize();
@@ -85,6 +86,7 @@ $("body").on("click", ".eliminar-btn", function(){
 });
 
 $("body").on("click", "#eliminarEntitatBtn", function(){
+		$(".appear").removeClass("appear");
 		let token = document.querySelector("meta[name='_csrf']").content;
 		var url = $(this).attr("data-url");
 		var id = $(this).attr("data-id");

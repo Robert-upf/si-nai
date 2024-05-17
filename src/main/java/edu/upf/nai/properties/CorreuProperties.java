@@ -18,13 +18,7 @@ public class CorreuProperties {
      
     @NonNull
     private String detailType;
-    
-    @NonNull
-    private String sender;
-    
-    @NonNull
-    private String toAddress;
-    
+  
     @NonNull
     private String templateConfirmacioPeticio;
 
