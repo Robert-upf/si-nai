@@ -33,9 +33,19 @@ o-auth:
   clientRegistrationId: si-nai
   scopeDirectori: api-directori/read
   scopeIdentitat: api-identitat/cerca-persones  
+  scopeNotifications: api-events/notificacions
   tokenUri: https://apps-pre-user-pool.auth.eu-west-1.amazoncognito.com/oauth2/token
 
 api-urls:
   uriDirectori: https://e1dkkj7r21.execute-api.eu-west-1.amazonaws.com/pre/persones/dadesdirectori/
   uriCercaPerNom: https://gh9ovrye7l.execute-api.eu-west-1.amazonaws.com/pre/personal
   uriCercaPerNis: https://gh9ovrye7l.execute-api.eu-west-1.amazonaws.com/pre/personal/
+  uriNotification: https://ihsmdomnee.execute-api.eu-west-1.amazonaws.com/pre/notificacio
+  
+# ------------------------------
+# Configuració enviament correus 
+# ------------------------------
+correu:
+  source: NAI
+  detailType: AltaNotificacio
+  templateConfirmacioPeticio: ConfirmacioPeticioNAI

@@ -410,7 +410,7 @@ button.btn.btn-success:focus {
 /* DatTable Assignatures en modal */
 
 
-#lProfessorsTable_wrapper{
+#lUsuarisTable_wrapper{
 	font-size: smaller;
 	width:100%;
 }
@@ -422,7 +422,7 @@ button.btn.btn-success:focus {
 	}
 }
 
-#lProfessorsTable td:hover{
+#lUsuarisTable td:hover{
 	cursor: pointer;
 }
 
@@ -563,5 +563,18 @@ textarea#observacionsProgr, textarea#observacionsEspai{
 #modalDetallPeticio #cardEspai input[type="radio"]:checked {
     background-color: #e7e6e7;
 }
+/* ---------------------------------------------*/
 
-/* ------------ Llistat Programari -------------*/
+
+/* ------------ Manteniments -------------*/
+#mantenimentTable{
+	visibility:hidden;
+}
+
+.filaDestacada{
+	background-color: orange !important;
+}
+
+#lUsuarisTable{
+	visibility:hidden;
+}

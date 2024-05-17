@@ -25,5 +25,8 @@ public class ApiUrlsProperties {
     
     @NonNull
     private String uriCercaPerNis;
+
+    @NonNull
+    private String uriNotification;
     
 }

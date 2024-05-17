@@ -120,12 +120,12 @@
 				<!-- PROFESSORS -->
 				<div id="cardProfessors" class="card">
 					<h5 class="card-header" data-th-text="#{formulari.titol.professors}"></h5>
-					<div id="professors" class="card-body" th:data-url="@{/cercadorProfessorsRest/cercaDirectori}">
+					<div id="professors" class="card-body" th:data-url="@{/cercadorUsuaris/cercaDirectori}">
 						<span class="info-form-error info-llista-professors"
 							data-th-text="#{formulari.no.professors.afegits}" hidden></span>
 						<div class="row professor-head font-weight-bold">
 							<div class="col-3 nom-professor" data-th-text="#{formulari.label.nom.professor}"></div>
-							<div class="col-1 nis-professor p-0" data-th-text="#{formulari.label.nis.professor}"></div>
+							<div class="col-1 nis-professor p-0" data-th-text="#{formulari.label.nis.usuari}"></div>
 							<div class="col-2 telefon-professor" data-th-text="#{formulari.label.telefon.professor}">
 							</div>
 							<div class="col-2 despatx-professor" data-th-text="#{formulari.label.despatx.professor}">
@@ -379,47 +379,18 @@
 						<h4 class="modal-title" id="myModalLabel"
 							data-th-text="#{formulari.titol.modal.cerca.professors}"></h4>
 					</div>
-					<div class="modal-body">
-						<div class="row">
-							<div class="col-auto info-form-error align-self-center">
-								<span data-th-text="#{formulari.info.modal.cerca.professor}"></span>
-							</div>
-						</div>
-						<div
-							th:replace="formulariNai/fragments/labelMesInput :: labelMesInput(colLabel='col-4', id='professorSearchNis', label=#{formulari.label.nis.professor}, colInput='col-8')">
-						</div>
-						<div
-							th:replace="formulariNai/fragments/labelMesInput :: labelMesInput(colLabel='col-4', id='professorSearchNom', label=#{formulari.label.cerca.professor.nom}, colInput='col-8')">
-						</div>
-						<div
-							th:replace="formulariNai/fragments/labelMesInput :: labelMesInput(colLabel='col-4', id='professorSearchCognom1', label=#{formulari.label.cerca.professor.cognom1}, colInput='col-8')">
-						</div>
-						<div
-							th:replace="formulariNai/fragments/labelMesInput :: labelMesInput(colLabel='col-4', id='professorSearchCognom2', label=#{formulari.label.cerca.professor.cognom2}, colInput='col-8')">
-						</div>
-						<div class="row center">
-							<div class="col-auto align-self-center">
-								<button id="cercaProfeNisBtn" class="btn btn-success"
-									th:data-url="@{/cercadorProfessorsRest/cercaProfessor}" tabindex="2"
-									data-th-text="#{formulari.cerca.professor.button}"></button>
-								<br>
-								<span class="info-form-error info-cerca-professors"
-									data-th-text="#{formulari.no.professors.trobats}" hidden></span>
-							</div>
-						</div>
-						<div class="row resultats-cerca"></div>
+					<div th:replace="cercadorUsuaris/formCercaUsuaris :: formCercaUsuaris(perfil='pdi', tipus='professor')" class="modal-body">
 					</div>
 				</div>
 			</div>
 		</div>
-
 		<!-- Modal missatge informatiu -->
 		<div class="modal fade" id="modalMissatgeInformatiu" tabindex="-1" role="dialog"
 			aria-labelledby="modalMissatgeInformatiu" aria-hidden="true">
 			<div class="modal-dialog">
 				<div class="modal-content">
 					<div class="modal-body">
-						<p th:if="${novaPeticio == 's'}" data-th-text="#{peticio.guardada.fer.nova}"></p>
+						<p th:if="${novaPeticio == 's'}" data-th-utext="#{peticio.guardada.fer.nova(${cod_peticio})}"></p>
 						<p th:if="${novaPeticio == 'e'}" class="error"
 							data-th-text="#{peticio.guardada.amb.error.fer.nova}"></p>
 						<p>

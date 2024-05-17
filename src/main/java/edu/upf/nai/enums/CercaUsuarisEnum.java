@@ -1,12 +1,12 @@
 package edu.upf.nai.enums;
 
-public enum CercaProfessorsEnum {
+public enum CercaUsuarisEnum {
 
-    CERCA_DIRECTORI("cercadorProfessorsRest/resultatCercaProfessorsDirectori");
+    CERCA_DIRECTORI("cercadorUsuaris/resultatCercaUsuarisDirectori");
     
     private String pagina;
      
-    private CercaProfessorsEnum(String pagina) {
+    private CercaUsuarisEnum(String pagina) {
         this.pagina = pagina;
     }
  

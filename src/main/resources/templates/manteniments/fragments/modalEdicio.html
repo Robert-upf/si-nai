@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<div th:fragment="modalEdicio" class="modal fade" id="modalEditar" tabindex="-1" role="dialog"
+	aria-labelledby="editarModalLabel" aria-hidden="true">
+	<div class="modal-dialog" role="document">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title" id="editarModalEditLabel"
+					data-th-text="#{manteniment.titol.edicio(${entitat})}"></h5>
+				<h5 class="modal-title" id="altaModalEditLabel"
+					data-th-text="#{manteniment.titol.alta(${entitat})}"></h5>					
+			</div>
+			<div class="modal-body">
+				<!-- Aquí es carrega de forma dinàmica el formulari amb les dades de l'entitat corresponent -->
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-primary" data-dismiss="modal"
+					data-th-text="#{manteniment.cancelar}">
+				</button>
+				<button id="guardarEntitatbtn" type="button" class="btn btn-secondary" data-id=""
+					data-th-text="#{manteniment.guardar}">
+				</button>
+			</div>
+		</div>
+	</div>
+</div>
+</html>

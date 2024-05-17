@@ -29,7 +29,7 @@ public class WebClientConfig {
 				.authorizationGrantType(AuthorizationGrantType.CLIENT_CREDENTIALS)
 				.clientId(oauthProperties.getClientID())
 				.clientSecret(oauthProperties.getSecretID())
-				.scope(oauthProperties.getScopeDirectori(), oauthProperties.getScopeIdentitat())
+				.scope(oauthProperties.getScopeDirectori(), oauthProperties.getScopeIdentitat(), oauthProperties.getScopeNotifications())
 				.tokenUri(oauthProperties.getTokenUri()).build());
 	}
 

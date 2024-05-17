@@ -39,9 +39,8 @@ public class AssignaturaController {
     	// Obtenim l'any acadèmic del curs per defecte
     	Curs oCursDefecte = cursService.getCursDefecteSn("S");
     	Integer anyAcademic = oCursDefecte.getAnyAcademic();
-    	log.info("ABANS: " + criteriCerca);
     	List<Assignatura> lAssignatures = assignaturaService.cercarAssignaturesPerCodiODescripcio(anyAcademic, criteriCerca, criteriCerca);
-    	log.info("DESPRÉS");
+
     	ModelAndView vista = new ModelAndView(AssignaturaEnum.CERCA.getView());
     	vista.addObject("numAssignatures", lAssignatures.size());
     	vista.addObject("lAssignatures", lAssignatures);
