@@ -112,7 +112,6 @@ public class EnviarCorreuController {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         UserDetailsImpl usuariLogat = (UserDetailsImpl) auth.getPrincipal();
 		lcorreusProfessors.add(usuariLogat.getCorreu());
-		log.info("Corrreu usuari logat: " + usuariLogat.getCorreu());
 		
 		// Si volem que també s'enviï a la llista de professors
 		// hem de descomentar les següents 3 línies:
@@ -172,8 +171,8 @@ public class EnviarCorreuController {
 			espai += peticio.getEspaiServidorTrimestre1SN().equals("S")? "&nbsp;<span style='background-color: rgba(0, 0, 0, 0.1)'>1</span>&nbsp;" : "";
 			espai += peticio.getEspaiServidorTrimestre2SN().equals("S")? "&nbsp;<span style='background-color: rgba(0, 0, 0, 0.1)'>2</span>&nbsp;" : "";
 			espai += peticio.getEspaiServidorTrimestre3SN().equals("S")? "&nbsp;<span style='background-color: rgba(0, 0, 0, 0.1)'>3</span>&nbsp;" : "";
-			espai+= "<br/><i>Observacions:</i>&nbsp;" + (!peticio.getObservacionsEspaiServidor().equals("")? peticio.getObservacionsEspaiServidor() : "No s'ha fet cap observació de l'espai de disc.<br/>");
 		}
+		espai+= "<br/><i>Observacions:</i>&nbsp;" + (!peticio.getObservacionsEspaiServidor().equals("")? peticio.getObservacionsEspaiServidor() : "No s'ha fet cap observació de l'espai de disc.<br/>");
 		
 		Map<String, String> values = new HashMap<String, String>();
 		values.put("cod_peticio",cod_peticio);
