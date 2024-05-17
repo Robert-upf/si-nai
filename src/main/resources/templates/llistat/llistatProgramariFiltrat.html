@@ -8,12 +8,12 @@
 		<table id="llistatTable" data-tipus-llistat="programari" class="display" style="width:100%">
 			<thead>
 				<tr>
-					<th data-th-text="#{llistat.columna.trimestre}"></th>
-					<th data-th-text="#{llistat.columna.descripcio}"></th>
-					<th data-th-text="#{llistat.columna.sistema.operatiu}"></th>
-					<th th:if="${codEdifici == null}" data-th-text="#{llistat.columna.edifici}"></th>
-					<th data-th-text="#{listat.columna.observacions}"></th>
-					<th data-th-text="#{listat.columna.peticio}"></th>
+					<th data-th-text="#{llistat.columna.trimestre}" class="col-print"></th>
+					<th data-th-text="#{llistat.columna.descripcio}" class="col-print"></th>
+					<th data-th-text="#{llistat.columna.sistema.operatiu}" class="col-print"></th>
+					<th th:if="${codEdifici == null}" data-th-text="#{llistat.columna.edifici}" class="col-print"></th>
+					<th data-th-text="#{llistat.columna.observacions}" class="col-print"></th>
+					<th data-th-text="#{llistat.columna.peticio}"></th>
 				</tr>
 			</thead>
 			<tbody>

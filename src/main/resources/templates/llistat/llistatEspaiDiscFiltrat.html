@@ -8,13 +8,13 @@
 		<table id="llistatTable" data-tipus-llistat="espai" class="display" style="width:100%">
 			<thead>
 				<tr>
-					<th data-th-text="#{llistat.columna.trimestre}"></th>
-					<th data-th-text="#{llistat.espai.disc.columna.descripcio}"></th>
-					<th data-th-text="#{llistat.espai.disc.columna.mb.prof}"></th>
-					<th data-th-text="#{llistat.espai.disc.columna.mb.est}"></th>
-					<th th:if="${codEdifici == null}" data-th-text="#{llistat.columna.edifici}"></th>
-					<th data-th-text="#{listat.columna.observacions}"></th>
-					<th data-th-text="#{listat.columna.peticio}"></th>
+					<th data-th-text="#{llistat.columna.trimestre}" class="col-print"></th>
+					<th data-th-text="#{llistat.espai.disc.columna.descripcio}" class="col-print"></th>
+					<th data-th-text="#{llistat.espai.disc.columna.mb.prof}" class="col-print"></th>
+					<th data-th-text="#{llistat.espai.disc.columna.mb.est}" class="col-print"></th>
+					<th th:if="${codEdifici == null}" data-th-text="#{llistat.columna.edifici}" class="col-print"></th>
+					<th data-th-text="#{llistat.columna.observacions}" class="col-print"></th>
+					<th data-th-text="#{llistat.columna.peticio}"></th>
 				</tr>
 			</thead>
 			<tbody>

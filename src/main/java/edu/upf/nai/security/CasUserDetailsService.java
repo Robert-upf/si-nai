@@ -102,10 +102,8 @@ public class CasUserDetailsService implements AuthenticationUserDetailsService<C
     	String correu = "";
     	DadesUsuari usuari = cercadorProfessors.getUsuariAIdentitatPerNis(atributsCAS.getNis());
     	if (usuari == null) {
-    		log.info("USUARI NULL");    		
     		return null;
     	}else {
-    		log.info("USUARI NO NULL: " + usuari.getEMail());
     		// Si està recuperem el seu corr eulectrònic
     		correu = usuari.getEMail();
     	}

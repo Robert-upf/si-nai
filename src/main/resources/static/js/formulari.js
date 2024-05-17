@@ -423,7 +423,7 @@ $("#espaiEstudiantsN").on("click", function() {
 // ----------------------
 
 
-// ----------- LLISTAT PROGRAMARI / ESPAI DE DISC FILTRAT -----------------------
+// ----------- LLISTAT FORMULARIS / PROGRAMARI / ESPAI DE DISC FILTRAT -----------------------
 // En fer clic al botó de llistar:
 // 1.- Validarem qeu s'ha seleccionat algun trimestre
 // 2.- Farem crida ajax per filtrar els resultats
@@ -452,11 +452,7 @@ $("#formFiltreLlistat").on({
 				.done(function(data) {
 					$("#llistatInici").html($(data).filter("#llistat").html());
 					var tipusLlistat = $(data).filter("#llistat").find("#llistatTable").attr("data-tipus-llistat");
-					if (tipusLlistat == "espai"){
-						$("#llistatTable").DataTable(dataTableEspaiDiscOptions);
-					}else{ // tipusLlistat == "programari"
-						$("#llistatTable").DataTable(dataTableProgramariOptions);
-					}
+					$("#llistatTable").DataTable(dataTableOptions(tipusLlistat));
 				})
 				.fail(function(data) {
 					$("#llistatInici").html($(data));
@@ -464,6 +460,7 @@ $("#formFiltreLlistat").on({
 		}
 	}
 });
+
 
 // --- Veure detall de la petició
 // En fer clic en veure el detall de la petició farem una crida ajax
@@ -529,64 +526,52 @@ function carregaDadesUsuari(nis, desti) {
 
 
 /* ------ Opcions de DataTables ------- */
-var languageDataTables = {url: '/nai/js/dataTable/ca.json'};
-var buttonsProgramari = [
-                {
-                    extend: 'excelHtml5',
-                    exportOptions: {
-                        columns: [0, 1, 2, 3]
-                    }
-                },
-                {
-                    extend: 'pdfHtml5',
-                    exportOptions: {
-                        columns: [0, 1, 2, 3]
-                    }
-                }
-            ];
- 
-var buttonsEspaiDisc = [
-                {
-                    extend: 'excelHtml5',
-                    exportOptions: {
-                        columns: [0, 1, 2, 3, 4]
-                    }
-                },
-                {
-                    extend: 'pdfHtml5',
-                    exportOptions: {
-                        columns: [0, 1, 2, 3, 4]
-                    }
-                }
-            ];
+
             
 var dataTableAssignaturesOptions = {
-	language: languageDataTables,
+	language: getLanguageDataTables(),
 
 }
 var dataTableUsuarisOptions = {
-	language: languageDataTables,
+	language: getLanguageDataTables(),
 	initComplete: function(){
 		$(".div-loading").remove();
 		$("#lUsuarisTable").css('visibility','visible');
 	}
 }
-var dataTableProgramariOptions = {
-	language: languageDataTables,
-	layout: {
-        bottom2: {
-            buttons: buttonsProgramari
-        }
-    },
-    order: [[4, 'desc']],
+
+// Funció per a obtnir les opcions de les ataules dels llistats
+function dataTableOptions(tipusLlistat){
+	var options = {
+		languages: getLanguageDataTables(),
+		layout: {bottom2: {buttons: getButtonsDataTable(tipusLlistat)}},
+		order: getOrderColumns(tipusLlistat)
+	}
+	return options;
 }
-var dataTableEspaiDiscOptions = {
-	language: languageDataTables,
-	layout: {
-        bottom2: {
-            buttons: buttonsEspaiDisc
-        }
-    },
-    order: [[5, 'desc']],
+
+function getLanguageDataTables(){
+	return {url: '/nai/js/dataTable/ca.json'};
+}
+
+function getButtonsDataTable(tipusLlistat){
+	// Calculem quantes colunes hem de mostrar
+	var columns = [];
+	$("table[data-tipus-llistat='" + tipusLlistat + "']").find("th.col-print").each(function(index){
+		columns[index] = $(this).index("table[data-tipus-llistat='" + tipusLlistat + "'] th");
+	});
+	
+	var buttons = [{extend: 'excelHtml5', exportOptions: {columns: columns}},
+                   {extend: 'pdfHtml5', exportOptions: {columns: columns}}];
+
+	return buttons;
+}
+
+function getOrderColumns(descTaula){
+	switch (descTaula){
+		case "formularis": return [[0, 'desc']];
+		case "programari": return [[1, 'asc']];
+		case "espai": return [[1, 'asc']];
+	}
 }
 /* ----------------------------------- */
