@@ -181,5 +181,44 @@ public class LlistatController {
     	vista.addObject("codEdifici", codEdifici);
 
     	return vista;
+	}
+	
+    @GetMapping("/formularis")
+    public ModelAndView llistatFormularis() {
+    	// La pantalla inicial del llistat de formularis tindrà un selector
+    	// de cursos i un d'edificis que s'han d'omplir amb les dades de la BD
+    	
+    	// Obtenim els cursos visibles
+    	List<Curs> lCursos = cursService.getCursosVisiblesSn("S");
+    	
+    	// Obtenim els edificis visibles
+    	List<Edifici> lEdificis = edificiService.getEdificisVisibles("S");
+    	
+		
+    	ModelAndView vista = new ModelAndView(LlistatEnum.LLISTAT_INICI.getView());
+    	vista.addObject("titol","llistat.formularis.titol");
+    	vista.addObject("actionForm","/llistat/formularis/filtrat");
+    	vista.addObject("lCursos", lCursos);
+    	vista.addObject("lEdificis", lEdificis);
+
+        return vista;
+    }
+	@GetMapping("/formularis/filtrat")
+    public ModelAndView llistatFormularisFiltrat(FiltreProgramariForm filtreProgramariForm) {
+		
+		Integer codCurs = filtreProgramariForm.getCodCurs();
+		Integer codEdifici = filtreProgramariForm.getCodEdifici() != 0 ? filtreProgramariForm.getCodEdifici() : null ;
+		String trim1 = filtreProgramariForm.getTrim1();
+		String trim2 = filtreProgramariForm.getTrim2();
+		String trim3 = filtreProgramariForm.getTrim3();
+
+		List<Peticio> lPeticio = peticioService.filtrarPerCursEdificiTrimestres(codCurs, codEdifici, trim1, trim2, trim3);
+				
+		ModelAndView vista = new ModelAndView(LlistatEnum.LLISTAT_FORMULARIS_FILTRAT.getView());
+    	vista.addObject("lPeticio", lPeticio);
+    	// Passem el codEdifici per saber si hem de mostrat la columna Edific
+    	vista.addObject("codEdifici", codEdifici);
+
+    	return vista;
 	}    
 }
