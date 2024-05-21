@@ -92,63 +92,70 @@ public class MantenimentCursosController {
     public ModelAndView editarCurs(@PathVariable Integer id, @Valid CursForm cursForm, BindingResult bindingResult, Locale locale) {
     	// Hem de controlar que només hi hagi un curs per defecte
     	// El curs per defecte ha de ser visible
+
+        // ----- Validacions tant per alta com per modificació-----
+    	
+        // Validem que el curs no existeixi
+        if (((id.equals(0)) && (cursService.cercarCursPerAnyAcademic(cursForm.getAnyAcademic()) != null) )
+    		|| ((!id.equals(0)) && (cursService.cercarCursPerCodCurs(id).getAnyAcademic().equals(cursForm.getAnyAcademic()))) ) {
+    		String errorAnyAcademic = messageSource.getMessage("error.curs.ja.existent",new Object[]{cursForm.getAnyAcademic()},locale);
+    		bindingResult.addError(new FieldError("formEditarCurs","anyAcademic",errorAnyAcademic));
+        }
         
-    	Curs curs;
-    	if(bindingResult.hasErrors()){
-    		// Primer tractem els errors anotats en la class CursForm
+        // Validem el format del curs acadèmic
+        
+    	// Validem si s'ha marcat per defecte i llavors exigim que sigui visible
+    	if (cursForm.getCursDefecteSN().equals("S") && cursForm.getVisibleSN().equals("N")) {
+    		String errorCursVisible = messageSource.getMessage("error.curs.defecte.visible",new Object[]{},locale);
+    		bindingResult.addError(new FieldError("formEditarCurs","visibleSN",errorCursVisible));
+    	}
+    	
+        // ----- FI validacions tant per alta com per modificació -----
+    	
+    	// ----- Validacions només per modificació de curs -----
+        if (!id.equals(0)){
+        	Curs cursActual = cursService.cercarCursPerAnyAcademic(id);
+        	// Validem que si el curs era el per defecte, no se li pot posar que NO
+        	if (cursActual.getCursDefecteSn().equals("S") && cursForm.getCursDefecteSN().equals("N")) {
+        		String errorCursDefeceSN = messageSource.getMessage("error.curs.ha.d.haver.curs.defecte",new Object[]{},locale);
+        		bindingResult.addError(new FieldError("formEditarCurs","cursDefecteSN",errorCursDefeceSN));
+        	}
+        }
+    	// ----- FI Validacions només per modificació de curs -----
+        
+        if (bindingResult.hasErrors()){
     		ModelAndView vista = new ModelAndView(CursEnum.CURS_FORM.getView());
         	vista.addObject("urlController", "/mantCursos");
         	vista.addObject("cursForm",cursForm);
         	return vista;
-    	}else {
-	        if (id.equals(0)){// Alta de curs
-	        	Boolean errors = false;
-	        	
-	        	// Validem que no existeixi un curs amb aquest any
-	        	if (cursService.cercarCursPerAnyAcademic(cursForm.getAnyAcademic()) != null) {
-	        		errors = true;
-	        		String errorAnyAcademic = messageSource.getMessage("error.curs.ja.existent",new Object[]{cursForm.getAnyAcademic()},locale);
-	        		bindingResult.addError(new FieldError("formEditarCurs","anyAcademic",errorAnyAcademic));
-	        	}
-	        	
-	        	// Validem el format del curs acadèmic
-	        	
-	        	
-	        	// Validem si s'ha marcat per defecte i llavors exigim que sigui visible
-	        	if (cursForm.getCursDefecteSN().equals("S") && cursForm.getVisibleSN().equals("N")) {
-	        		errors = true;
-	        		String errorCursVisible = messageSource.getMessage("error.curs.defecte.visible",new Object[]{},locale);
-	        		bindingResult.addError(new FieldError("formEditarCurs","visibleSN",errorCursVisible));
-	        	}
-	        	
-	        	if (!errors) {
-		        	curs = new Curs();
-		        	curs.setAnyAcademic(cursForm.getAnyAcademic());
-		        	curs.setCursAcademic(cursForm.getCursAcademic());
-		        	curs.setCursDefecteSn(cursForm.getCursDefecteSN());
-		        	curs.setVisibleSn(cursForm.getVisibleSN());
-		        	cursService.guardarCurs(curs);
-	        	}else { // Si ja existeix retornem a la vista d'edició informant
-	            	ModelAndView vista = new ModelAndView(CursEnum.CURS_FORM.getView());
-	            	vista.addObject("urlController", "/mantCursos");
-	            	vista.addObject("cursForm",cursForm);
-	            	return vista;
-	        	}
-	        }else { // Edició de curs
-	        	curs = cursService.cercarCursPerCodCurs(id);
-	        	curs.setAnyAcademic(cursForm.getAnyAcademic());
-	        	curs.setCursAcademic(cursForm.getCursAcademic());
-	        	curs.setCursDefecteSn(cursForm.getCursDefecteSN());
-	        	curs.setVisibleSn(cursForm.getVisibleSN());
-	        	cursService.guardarCurs(curs);
-	        }
+        }else {
+        	// Mirem si el nou curs o el modificat ara és el per defecte per fer que el 
+        	// que ho era abans, no ho sigui
+        	Curs cursDefecteActual = cursService.getCursDefecteSn("S");
+        	if (!cursDefecteActual.getAnyAcademic().equals(cursForm.getAnyAcademic())) {
+        		cursDefecteActual.setCursDefecteSn("N");
+        		cursService.guardarCurs(cursDefecteActual);
+        	}
+
+        	Curs curs;
+        	if (id.equals(0)){// Alta de curs
+        		curs = new Curs(); 
+            }else { // Modificació curs
+            	curs = cursService.cercarCursPerCodCurs(id);
+            }
+        	curs.setAnyAcademic(cursForm.getAnyAcademic());
+        	curs.setCursAcademic(cursForm.getCursAcademic());
+        	curs.setCursDefecteSn(cursForm.getCursDefecteSN());
+        	curs.setVisibleSn(cursForm.getVisibleSN());
+        	cursService.guardarCurs(curs);
+        	
+        	
 	        ModelAndView vista = new ModelAndView(CursEnum.CURS_FILA.getView());
 	    	vista.addObject("urlController", "/mantCursos");
 	    	vista.addObject("curs",curs);
 	    	
 	    	return vista;
-    	}
-    	
+        }
 	}
     
     
