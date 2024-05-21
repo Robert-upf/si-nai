@@ -372,6 +372,10 @@ button.btn.btn-success:focus {
 	font-size: smaller;
 }
 
+.form-input-error{
+	border-color: red;
+}
+
 /* Etiquetes de camps obligatoris */
 .is-required:after {
   content: '(*)';

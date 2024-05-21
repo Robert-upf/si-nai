@@ -1,6 +1,7 @@
 $(document).ready(function() {
 	//Instanciem les DataTables de cada menteniment
 	$("#mantenimentTable[name='usuaris-table']").DataTable(dataTableMantenimentUsuarisOptions);
+	$("#mantenimentTable[name='cursos-table']").DataTable(dataTableMantenimentCursosOptions);
 	
 	// Recuperem la taula i fem que esborri la classe .appear abans de cada cop que es reddibuixi
 	var table = $("#mantenimentTable").DataTable();
@@ -54,24 +55,30 @@ $("body").on("click", "#guardarEntitatbtn", function(){
 			url: url,			
         	data: formData,
 			success: function(data) {
-				$("#modalEditar").modal("toggle");
 			 	var table = $("#mantenimentTable").DataTable();
-				if($("tr[data-id='"+ id +"']").length != 0){
-					// Modificar fila
-					var tds = $(data).filter("tr").find("td");
-					var fila = [];
-					$(tds).each(function(index){
-						fila[index] = $(this).html();
-					});
-					
-					table.row("tr[data-id='"+ id +"']").data($(fila));
-					$("tr[data-id='"+ id +"']").addClass("appear");
+			 	if($(data).filter("form").length == 1){
+					 // En intentar editar o afegir hi ha un error en les dades
+					 // Llavors retornem els formulari amb els errors
+					$("#modalEditar .modal-body").html(data);
 				}else{
-					 // Afegir fila
-					var fila = $(data).filter("tr");
-					table.row.add(fila);
-					table.draw();
-					$(fila).addClass("appear");
+					$("#modalEditar").modal("toggle");
+					if($("tr[data-id='"+ id +"']").length != 0){
+						// Modificar fila
+						var tds = $(data).filter("tr").find("td");
+						var fila = [];
+						$(tds).each(function(index){
+							fila[index] = $(this).html();
+						});
+						
+						table.row("tr[data-id='"+ id +"']").data($(fila));
+						$("tr[data-id='"+ id +"']").addClass("appear");
+					}else{
+						 // Afegir fila
+						var fila = $(data).filter("tr");
+						table.row.add(fila);
+						table.draw();
+						$(fila).addClass("appear");
+					}					
 				}
 			}
 		});
@@ -130,6 +137,16 @@ var dataTableMantenimentUsuarisOptions = {
 	language: languageDataTables,
 	columns: [null, null, null, { width: '5%' }],
 	order: [[1, 'asc']],
+	initComplete: function(){
+		$(".div-loading").remove();
+		$("#mantenimentTable").css('visibility','visible');
+	}
+}
+
+var dataTableMantenimentCursosOptions = {
+	language: languageDataTables,
+	columns: [null, null, null, null, { width: '5%' }],
+	order: [[0, 'desc']],
 	initComplete: function(){
 		$(".div-loading").remove();
 		$("#mantenimentTable").css('visibility','visible');

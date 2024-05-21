@@ -130,7 +130,7 @@ public class MantenimentUsuarisController {
         UserDetailsImpl usuariLogat = (UserDetailsImpl) auth.getPrincipal();
         
         if (!usuariLogat.getNis().equals(id)) {
-        	// Si l'usuaria eliminar no és el qeu ha fet login el recuperem
+        	// Si l'usuaria eliminar no és el que ha fet login el recuperem
         	Usuari usuari = usuariService.cercarUsuariPerPk(id);
         	if(usuari!=null) {
         		usuariService.eliminarUsuari(usuari);

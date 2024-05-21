@@ -15,6 +15,9 @@ public interface CursRepository extends JpaRepository<Curs, Integer> {
      
     @Transactional(readOnly = true)
     public Curs findOneByCodCurs(@Param("codCurs") Integer codCurs);
+
+    @Transactional(readOnly = true)
+    public Curs findOneByAnyAcademic(@Param("anyAcedemic") Integer anyAcademic);
     
     @Transactional(readOnly = true)
     public Curs findOneByCursDefecteSn(@Param("cursDefecteSn") String cursDefecteSn);
