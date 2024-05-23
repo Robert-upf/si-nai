@@ -1,7 +1,15 @@
-<tr th:fragment="cursFila" th:data-id="${curs.codCurs}">
-	<td th:text="${curs.anyAcademic}"></td>
-	<td th:text="${curs.cursAcademic}"></td>
-	<td th:text="${curs.cursDefecteSn}"></td>
-	<td th:text="${curs.visibleSn}"></td>
+<tr th:fragment="cursFila" th:if="${curs!=null}" th:data-id="${curs.codCurs}" th:data-id-defecte="${codCursDefecte}">
+	<td th:text="${curs.anyAcademic}" class="align-content-center"></td>
+	<td th:text="${curs.cursAcademic}" class="align-content-center"></td>
+	<td th:text="${curs.cursDefecteSn}" class="align-content-center defecte"></td>
+	<td th:text="${curs.visibleSn}" class="align-content-center"></td>
+	<td class="align-content-center">
+		<th:block th:if="${lNomsSistemaOperatiuCurs != null}" th:each="nomSisOperCurs : ${lNomsSistemaOperatiuCurs}">
+			<span class="d-block" data-th-text="${nomSisOperCurs}"></span>
+		</th:block>
+		<th:block th:unless="${lNomsSistemaOperatiuCurs != null}" th:each="sisOperCurs : ${curs.lSistemaOperatiuCurs}">
+			<span class="d-block" data-th-text="${sisOperCurs.getSistemaOperatiu.getDescSistemaOperatiu}"></span>
+		</th:block>
+	</td>
 	<td th:replace="manteniments/fragments/botonsOpcions :: botonsOpcionsCurs(urlController='__${urlController}__',id=__${curs.codCurs}__)"></td>
 </tr>

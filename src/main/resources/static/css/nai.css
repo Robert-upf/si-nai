@@ -374,6 +374,7 @@ button.btn.btn-success:focus {
 
 .form-input-error{
 	border-color: red;
+	background-color: #f4e2e2;
 }
 
 /* Etiquetes de camps obligatoris */

@@ -19,5 +19,12 @@ public interface ProgramariSistemaOperatiuRepository extends JpaRepository<Progr
     
     @Transactional(readOnly = true)
     public List<ProgramariSistemaOperatiu> findByCodProgramari(@Param("codProgramar") Integer codProgramari);
-	
+
+    @Transactional(readOnly = true)
+    public List<ProgramariSistemaOperatiu> findByCodSistemaOperatiuCurs(@Param("codSistemaOperatiuCurs") Integer codSistemaOperatiuCurs);
+    
+    @Transactional(readOnly = true)
+    public Integer countByCodSistemaOperatiuCurs(@Param("codSistemaOperatiuCurs") Integer codSistemaOperatiuCurs);
+    
+    
 }

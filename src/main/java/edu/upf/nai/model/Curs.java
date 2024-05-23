@@ -72,7 +72,7 @@ public class Curs {
 	
 	@OneToMany(mappedBy = "curs")
 	private List<Peticio> lPeticio;
-
+		
     /************************************************************
      * Mètode que actualitza les dates d'alta i modificació
      ************************************************************/

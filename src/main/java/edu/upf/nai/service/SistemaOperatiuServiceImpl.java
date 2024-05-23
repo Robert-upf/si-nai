@@ -1,5 +1,7 @@
 package edu.upf.nai.service;
  
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Configurable;
 import org.springframework.stereotype.Service;
@@ -28,5 +30,10 @@ public class SistemaOperatiuServiceImpl implements SistemaOperatiuService {
     public SistemaOperatiu cercarSistemaOperatiuPerCodSistemaOperatiu(Integer codSistemaOperatiu) {   
     	return sistemaOperatiuRepository.findOneByCodSistemaOperatiu(codSistemaOperatiu);
     }
+
+	@Override
+	public List<SistemaOperatiu> cercaTots() {
+		return sistemaOperatiuRepository.findAll();
+	}
     
 }

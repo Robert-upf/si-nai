@@ -1,12 +1,14 @@
 package edu.upf.nai.form;
 
 import java.io.Serializable;
+import java.util.List;
 
 import javax.validation.constraints.Max;
 import javax.validation.constraints.Min;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 
+import edu.upf.nai.model.SistemaOperatiuCurs;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -27,5 +29,8 @@ public class CursForm implements Serializable {
 	
 	private String cursDefecteSN;
 	private String visibleSN;
+	
+	@NotNull(message = "{error.curs.sistemes.operatius.null}")
+	private List<Integer> lCodSistemaOperatiu;
 	
 }
