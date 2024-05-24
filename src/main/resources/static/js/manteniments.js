@@ -2,6 +2,7 @@ $(document).ready(function() {
 	//Instanciem les DataTables de cada menteniment
 	$("#mantenimentTable[name='usuaris-table']").DataTable(dataTableMantenimentUsuarisOptions);
 	$("#mantenimentTable[name='cursos-table']").DataTable(dataTableMantenimentCursosOptions);
+	$("#mantenimentTable[name='sistemes-operatius-table']").DataTable(dataTableMantenimentSistemesOperatiusOptions);
 	
 	// Recuperem la taula i fem que esborri la classe .appear abans de cada cop que es reddibuixi
 	var table = $("#mantenimentTable").DataTable();
@@ -176,6 +177,16 @@ var dataTableMantenimentCursosOptions = {
 	language: languageDataTables,
 	columns: [null, null, null, null, null, { width: '5%' }],
 	order: [[0, 'desc']],
+	initComplete: function(){
+		$(".div-loading").remove();
+		$("#mantenimentTable").css('visibility','visible');
+	}
+}
+
+var dataTableMantenimentSistemesOperatiusOptions = {
+	language: languageDataTables,
+	columns: [null, { width: '5%' }],
+	order: [[0, 'asc']],
 	initComplete: function(){
 		$(".div-loading").remove();
 		$("#mantenimentTable").css('visibility','visible');

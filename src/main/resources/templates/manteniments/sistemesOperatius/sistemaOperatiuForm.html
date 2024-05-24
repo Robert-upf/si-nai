@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+
+<form id="formEditarSistemaOperatiu" th:attr="class=${sistemaOperatiuForm.codSistemaOperatiu == 0 ? 'form-edit d-none' : 'form-edit'}" th:object="${sistemaOperatiuForm}" th:data-id="${sistemaOperatiuForm.codSistemaOperatiu}" th:action="@{__${urlController}__/editar/__${sistemaOperatiuForm.codSistemaOperatiu}__}"
+	method="post">
+	
+	<input hidden type="text" class="form-control" th:field="*{codSistemaOperatiu}" readonly>
+	
+	<div class="form-group">
+		<label for="nis" th:text="#{manteniment.sistemes.operatius.descripcio}"></label>
+		<input type="text" class="form-control" th:field="*{descSistemaOperatiu}">
+	</div>
+</form>
+
+</html>
