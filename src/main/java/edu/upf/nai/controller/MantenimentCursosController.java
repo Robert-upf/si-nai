@@ -311,28 +311,5 @@ public class MantenimentCursosController {
 		// Retornem la vista amb el missatge null
     	vista.addObject("missatge", null);
 		return vista;
-/*    	
-    	// Hem d'eliminar també els SistemaOperatiuCurs associats
-    	// però si tenen ProgramariSistemaOperatiu associat no podrem
-    	// eliminar ni els SistemesOperatiusCurs ni el curs
-    	for (SistemaOperatiuCurs sOpCurs : curs.getLSistemaOperatiuCurs()) {
-    		if (!programariSistemaOperatiuService.countPerCodSistemaOperatiuCurs(sOpCurs.getCodSistemaOperatiuCurs()).equals(0)) {
-    			esPotEliminar = false;
-    			break;
-    		}
-    	}
-    	
-    	if (esPotEliminar) {
-    		// eliminem SistemaOperatiCurs i Curs
-    		for (SistemaOperatiuCurs sOpCurs : curs.getLSistemaOperatiuCurs()) {
-    			log.info("Eliminem Sisopercurs: " + sOpCurs.getCodSistemaOperatiuCurs());
-    			sistemaOperatiuCursService.eliminar(sOpCurs);
-    		}
-    		log.info("Eliminem Curs: " + curs.getCodCurs());
-    		cursService.eliminarCurs(curs);
-    	}
-
-*/		
     }      	
-	
 }
