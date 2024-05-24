@@ -20,11 +20,13 @@ $("body").on("click",".editar-btn, .alta-btn", function(){
 			$("#altaModalEditLabel").css("visibility","hidden");
 			$("#errorModalErrorEditLabel").css("visibility","visible");
 			$("#errorModalAltaLabel").css("visibility","hidden");		
+			$("#errorModalEliminarLabel").css("visibility","hidden");		
 		}else{
 			$("#editarModalEditLabel").css("visibility","hidden");
 			$("#altaModalEditLabel").css("visibility","visible");
 			$("#errorModalErrorEditLabel").css("visibility","hidden");
-			$("#errorModalAltaLabel").css("visibility","visible");		
+			$("#errorModalAltaLabel").css("visibility","visible");
+			$("#errorModalEliminarLabel").css("visibility","hidden");	
 		}
 		
 		var url = $(this).attr("data-url");
@@ -118,16 +120,26 @@ $("body").on("click", "#eliminarEntitatBtn", function(){
 			type: 'DELETE',
 			headers: {'X-CSRF-TOKEN': token},
 			url: url,			
-			success: function() {
+			success: function(data) {
 				$("#modalEsborrar").modal("toggle");
-				// Actualizar taula
-				// Obtenim la taula de manteniment
-				var table = $("#mantenimentTable").DataTable();
-				// Amaguem la fila a esborrar
-				$("tr[data-id='"+ id +"']").fadeOut(1000, function(){
-					// Ara esborremla fila del DataTable i actualitzem
-					table.row($("tr[data-id='"+ id +"']")).remove().draw();
-				});
+				console.info("DATA: " + data);
+
+				if(data==""){
+					// Actualizar taula
+					// Obtenim la taula de manteniment
+					var table = $("#mantenimentTable").DataTable();
+					// Amaguem la fila a esborrar
+					$("tr[data-id='"+ id +"']").fadeOut(1000, function(){
+						// Ara esborremla fila del DataTable i actualitzem
+						table.row($("tr[data-id='"+ id +"']")).remove().draw();
+					});
+				}else{
+					$("#errorModalErrorEditLabel").css("visibility","hidden");
+					$("#errorModalAltaLabel").css("visibility","hidden");		
+					$("#errorModalEliminarLabel").css("visibility","visible");
+					$("#modalError").modal("toggle");
+					$("#modalError .modal-body").html(data);	
+				}
 			}
 		});
 });

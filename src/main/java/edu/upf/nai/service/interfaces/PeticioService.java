@@ -13,6 +13,8 @@ public interface PeticioService {
     
     public List<Peticio> filtrarPerCursEdifici(Integer codCurs, Integer codEdifici);
     
+    public Integer countPerCodCurs(Integer codCurs);
+    
     public Peticio guardarPeticio(Peticio peticio);
     
     public void eliminarPeticio(Peticio peticio);

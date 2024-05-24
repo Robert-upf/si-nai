@@ -1,6 +1,1 @@
-<!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
-
-<p th:text="${missatge}"></p>
-
-</html>
+<p th:if="${missatge != null}" th:text="#{__${missatge}__}"></p>

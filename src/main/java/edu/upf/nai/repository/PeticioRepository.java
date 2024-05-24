@@ -39,4 +39,8 @@ public interface PeticioRepository extends JpaRepository<Peticio, Integer> {
 	public List<Peticio> filtrarCursEdifici(@Param("codCurs") Integer codCurs, Integer codEdifici);
 
 	
+    @Transactional(readOnly = true)
+    public Integer countByCodCurs(@Param("codCurs") Integer codCurs);
+	
+	
 }

@@ -550,16 +550,17 @@ var dataTableUsuarisOptions = {
 
 // Funció per a obtenir les opcions de les ataules dels llistats
 function dataTableOptions(tipusLlistat){
+	console.log("agafant opcions");
 	var options = {
-		languages: getLanguageDataTables(),
+		languages: {url: '/nai/js/dataTable/ca.json'},
 		layout: {bottom2: {buttons: getButtonsDataTable(tipusLlistat)}},
 		order: getOrderColumns(tipusLlistat)
 	}
+	console.log(options);
 	return options;
 }
 
 function getLanguageDataTables(){
-	console.log("agafant idioma");
 	return {url: '/nai/js/dataTable/ca.json'};
 }
 

@@ -44,6 +44,11 @@ public class PeticioServiceImpl implements PeticioService {
 	}   
 	
 	@Override
+	public Integer countPerCodCurs(Integer codCurs) {
+		return peticioRepository.countByCodCurs(codCurs);
+	}
+	
+	@Override
 	public Peticio guardarPeticio(Peticio peticio) {
 		return peticioRepository.save(peticio); 
 	}

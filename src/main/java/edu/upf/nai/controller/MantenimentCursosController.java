@@ -25,11 +25,13 @@ import org.springframework.web.servlet.ModelAndView;
 
 import edu.upf.nai.enums.CursEnum;
 import edu.upf.nai.enums.MantenimentEnum;
+import edu.upf.nai.enums.UtilsEnum;
 import edu.upf.nai.form.CursForm;
 import edu.upf.nai.model.Curs;
 import edu.upf.nai.model.SistemaOperatiu;
 import edu.upf.nai.model.SistemaOperatiuCurs;
 import edu.upf.nai.service.interfaces.CursService;
+import edu.upf.nai.service.interfaces.PeticioService;
 import edu.upf.nai.service.interfaces.ProgramariSistemaOperatiuService;
 import edu.upf.nai.service.interfaces.SistemaOperatiuCursService;
 import edu.upf.nai.service.interfaces.SistemaOperatiuService;
@@ -57,6 +59,9 @@ public class MantenimentCursosController {
 
 	@Autowired
 	private ProgramariSistemaOperatiuService programariSistemaOperatiuService;
+	
+	@Autowired
+	private PeticioService peticioService;
 	
 	@Autowired
 	private MessageSource messageSource;
@@ -278,13 +283,56 @@ public class MantenimentCursosController {
     
     @DeleteMapping("/eliminar/{id}")
     @ResponseStatus(value = HttpStatus.OK)
-    public void eliminarCurs(@PathVariable Integer id) {
+    public ModelAndView eliminarCurs(@PathVariable Integer id) {
+    	// Primer hem de fer unes validacions abans d'eliminar
+   	
+    	ModelAndView vista = new ModelAndView(UtilsEnum.MISSATGE_INFORMATIU.getView());
+    	
     	// Hem de validar que el curs no sigui el per defecte
     	Curs curs = cursService.cercarCursPerCodCurs(id);
-    	   	
-    	if(!curs.getCursDefecteSn().equals("S")) {
+    	if(curs.getCursDefecteSn().equals("S")) {
+    		vista.addObject("missatge","manteniment.error.cursos.eliminar.defecte");
+    		return vista;
+    	}
+
+    	// Hem de validar que no h hi hagi peticions fetes pel curs seleccionat
+    	if(!peticioService.countPerCodCurs(id).equals(0)) {
+    		vista.addObject("missatge","manteniment.error.cursos.eliminar.so.associats");
+    		return vista;
+    	}
+    	
+    	// Si hem arribat aquí és que podem eliminar
+    	// Lavors eliminem els SistemaOperatiuCurs i el Curs
+		for (SistemaOperatiuCurs sOpCurs : curs.getLSistemaOperatiuCurs()) {
+			sistemaOperatiuCursService.eliminar(sOpCurs);
+		}
+		cursService.eliminarCurs(curs);
+    	
+		// Retornem la vista amb el missatge null
+    	vista.addObject("missatge", null);
+		return vista;
+/*    	
+    	// Hem d'eliminar també els SistemaOperatiuCurs associats
+    	// però si tenen ProgramariSistemaOperatiu associat no podrem
+    	// eliminar ni els SistemesOperatiusCurs ni el curs
+    	for (SistemaOperatiuCurs sOpCurs : curs.getLSistemaOperatiuCurs()) {
+    		if (!programariSistemaOperatiuService.countPerCodSistemaOperatiuCurs(sOpCurs.getCodSistemaOperatiuCurs()).equals(0)) {
+    			esPotEliminar = false;
+    			break;
+    		}
+    	}
+    	
+    	if (esPotEliminar) {
+    		// eliminem SistemaOperatiCurs i Curs
+    		for (SistemaOperatiuCurs sOpCurs : curs.getLSistemaOperatiuCurs()) {
+    			log.info("Eliminem Sisopercurs: " + sOpCurs.getCodSistemaOperatiuCurs());
+    			sistemaOperatiuCursService.eliminar(sOpCurs);
+    		}
+    		log.info("Eliminem Curs: " + curs.getCodCurs());
     		cursService.eliminarCurs(curs);
     	}
+
+*/		
     }      	
 	
 }
