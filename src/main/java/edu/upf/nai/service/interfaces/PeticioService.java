@@ -11,6 +11,8 @@ public interface PeticioService {
     
     public List<Peticio> filtrarPerCursEdificiTrimestres(Integer codCurs, Integer codEdifici, String trim1, String trim2, String trim3);
     
+    public List<Peticio> filtrarPerCursEdifici(Integer codCurs, Integer codEdifici);
+    
     public Peticio guardarPeticio(Peticio peticio);
     
     public void eliminarPeticio(Peticio peticio);

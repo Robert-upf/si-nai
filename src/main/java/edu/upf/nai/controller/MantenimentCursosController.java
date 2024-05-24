@@ -278,7 +278,7 @@ public class MantenimentCursosController {
     
     @DeleteMapping("/eliminar/{id}")
     @ResponseStatus(value = HttpStatus.OK)
-    public void altaCurs(@PathVariable Integer id) {
+    public void eliminarCurs(@PathVariable Integer id) {
     	// Hem de validar que el curs no sigui el per defecte
     	Curs curs = cursService.cercarCursPerCodCurs(id);
     	   	

@@ -39,6 +39,11 @@ public class PeticioServiceImpl implements PeticioService {
 	}    
     
 	@Override
+	public List<Peticio> filtrarPerCursEdifici(Integer codCurs, Integer codEdifici) {
+		return peticioRepository.filtrarCursEdifici(codCurs, codEdifici);
+	}   
+	
+	@Override
 	public Peticio guardarPeticio(Peticio peticio) {
 		return peticioRepository.save(peticio); 
 	}
