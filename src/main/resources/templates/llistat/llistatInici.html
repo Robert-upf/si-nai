@@ -14,7 +14,7 @@
 			<h2 data-th-text="#{__${titol}__}"></h2>
 		</div>
 		<div id="filtreLlistat" class="container header-filtre-llistat">
-			<form id="formFiltreLlistat" data-th-action="@{__${actionForm}__}" method="post">
+			<form id="formFiltreLlistat" data-th-action="@{/llistat/__${tipusLlistat}__/filtrat}" method="post" th:data-tipus="${tipusLlistat}">
 				<div class="row">
 					<span class="font-weight-bold pl-3 pb-3" data-th-text="#{llistat.info.filtrar}"></span>
 				</div>

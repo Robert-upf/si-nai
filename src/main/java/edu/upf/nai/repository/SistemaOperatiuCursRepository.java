@@ -18,6 +18,9 @@ public interface SistemaOperatiuCursRepository extends JpaRepository<SistemaOper
     public SistemaOperatiuCurs findOneByCodSistemaOperatiuCurs(@Param("codSistemaOperatiuCurs") Integer codSistemaOperatiuCurs);
     
     @Transactional(readOnly = true)
-    public List<SistemaOperatiuCurs> findByCodCursOrderByOrdreAsc(@Param("codCurs") Integer codCurs);
-	
+    public List<SistemaOperatiuCurs> findByCodCurs(@Param("codCurs") Integer codCurs);
+    
+    @Transactional(readOnly = true)
+    public SistemaOperatiuCurs findOneByCodSistemaOperatiuAndCodCurs(@Param("codSistemaOperatiu") Integer codSistemaOperatiu, @Param("codCurs") Integer codCurs);
+
 }

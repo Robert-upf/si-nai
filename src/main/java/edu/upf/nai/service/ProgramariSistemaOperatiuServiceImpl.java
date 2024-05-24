@@ -35,5 +35,16 @@ public class ProgramariSistemaOperatiuServiceImpl implements ProgramariSistemaOp
 	public List<ProgramariSistemaOperatiu> cercarProgramariSistemaOperatiuPerCodProgramari(Integer codProgramari) {
 		return programariSistemaOperatiuRepository.findByCodProgramari(codProgramari);
 	}
+
+	@Override
+	public List<ProgramariSistemaOperatiu> cercarProgramariSistemaOperatiuPerCodSistemaOperatiuCurs(
+			Integer codSistemaOperatiuCurs) {
+		return programariSistemaOperatiuRepository.findByCodSistemaOperatiuCurs(codSistemaOperatiuCurs);
+	}
+
+	@Override
+	public Integer countPerCodSistemaOperatiuCurs(Integer codSistemaOperatiuCurs) {
+		return programariSistemaOperatiuRepository.countByCodSistemaOperatiuCurs(codSistemaOperatiuCurs);
+	}
     
 }

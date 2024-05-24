@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Configurable;
 import org.springframework.stereotype.Service;
 
 import edu.upf.nai.model.Curs;
+import edu.upf.nai.model.Usuari;
 import edu.upf.nai.repository.CursRepository;
 import edu.upf.nai.service.interfaces.CursService;
  
@@ -32,6 +33,11 @@ public class CursServiceImpl implements CursService {
     }
 
 	@Override
+	public Curs cercarCursPerAnyAcademic(Integer anyAcademic) {
+		return cursRepository.findOneByAnyAcademic(anyAcademic);
+	}    
+    
+	@Override
 	public Curs getCursDefecteSn(String cursDefecte) {
 		return cursRepository.findOneByCursDefecteSn(cursDefecte);
 	}
@@ -40,5 +46,20 @@ public class CursServiceImpl implements CursService {
 	public List<Curs> getCursosVisiblesSn(String visibleSn) {
 		return cursRepository.findByVisibleSnOrderByCodCursDesc(visibleSn);
 	}
+
+	@Override
+	public List<Curs> cercaTots() {
+		return cursRepository.findAll();
+	}
     
+	@Override
+	public Curs guardarCurs(Curs curs) {
+		return cursRepository.save(curs); 
+	}
+
+	@Override
+	public void eliminarCurs(Curs curs) {
+		cursRepository.delete(curs);
+	}
+	
 }

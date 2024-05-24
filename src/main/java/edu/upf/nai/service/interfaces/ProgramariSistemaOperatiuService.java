@@ -10,5 +10,9 @@ public interface ProgramariSistemaOperatiuService {
     public ProgramariSistemaOperatiu cercarProgramariSistemaOperatiuPerCodProgramariSistemaOperatiu(Integer codProgramariSistemaOperatiu);
     
     public List<ProgramariSistemaOperatiu> cercarProgramariSistemaOperatiuPerCodProgramari(Integer codProgramari);
+    
+    public List<ProgramariSistemaOperatiu> cercarProgramariSistemaOperatiuPerCodSistemaOperatiuCurs(Integer codSistemaOperatiuCurs);
+    
+    public Integer countPerCodSistemaOperatiuCurs(Integer codSistemaOperatiuCurs);
 
 }

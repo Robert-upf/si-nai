@@ -30,5 +30,17 @@ public interface PeticioRepository extends JpaRepository<Peticio, Integer> {
 	@Transactional(readOnly = true)
 	public List<Peticio> filtrarCursEdificiTrimestres(@Param("codCurs") Integer codCurs, Integer codEdifici, @Param("trimestre1SN") String trimestre1SN, @Param("trimestre2SN") String trimestre2SN, @Param("trimestre3SN") String trimestre3SN);
 
+	@Query("select distinct p " + 
+			"from Peticio p " + 
+			"where p.codCurs = :codCurs and " +
+			"p.codEdifici in (select codEdifici from Edifici e where e.visibleSn='S') and "  +
+			"(:codEdifici is null or p.codEdifici = :codEdifici)")
+	@Transactional(readOnly = true)
+	public List<Peticio> filtrarCursEdifici(@Param("codCurs") Integer codCurs, Integer codEdifici);
+
+	
+    @Transactional(readOnly = true)
+    public Integer countByCodCurs(@Param("codCurs") Integer codCurs);
+	
 	
 }

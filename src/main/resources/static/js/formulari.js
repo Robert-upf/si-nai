@@ -430,12 +430,20 @@ $("#espaiEstudiantsN").on("click", function() {
 $("#formFiltreLlistat").on({
 	submit: function(event) {
 		event.preventDefault();
-		if (!$("input[name=trim1]").is(":checked") &&
-			!$("input[name=trim2]").is(":checked") &&
-			!$("input[name=trim3]").is(":checked")) {
+		var tipusLlistat = $("#formFiltreLlistat").attr("data-tipus");
+		var validForm = true;
 
-			$(".info-filtre-llistat-trimestre").removeAttr("hidden").addClass("d-block");
-		} else {
+		if (tipusLlistat != "formularis"){
+			if (!$("input[name=trim1]").is(":checked") &&
+				!$("input[name=trim2]").is(":checked") &&
+				!$("input[name=trim3]").is(":checked")) {
+	
+				$(".info-filtre-llistat-trimestre").removeAttr("hidden").addClass("d-block");
+				validForm = false;
+			}	
+		}
+	
+		if (validForm) {
 			// Posem logo de loading...
 			$("#llistatInici").html(loadingImg);
 
@@ -540,13 +548,15 @@ var dataTableUsuarisOptions = {
 	}
 }
 
-// Funció per a obtnir les opcions de les ataules dels llistats
+// Funció per a obtenir les opcions de les ataules dels llistats
 function dataTableOptions(tipusLlistat){
+	console.log("agafant opcions");
 	var options = {
-		languages: getLanguageDataTables(),
+		languages: {url: '/nai/js/dataTable/ca.json'},
 		layout: {bottom2: {buttons: getButtonsDataTable(tipusLlistat)}},
 		order: getOrderColumns(tipusLlistat)
 	}
+	console.log(options);
 	return options;
 }
 

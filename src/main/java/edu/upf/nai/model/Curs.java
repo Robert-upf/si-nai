@@ -9,11 +9,15 @@ import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.OneToMany;
+import javax.persistence.PrePersist;
+import javax.persistence.PreUpdate;
 import javax.persistence.SequenceGenerator;
 import javax.persistence.Table;
 
 import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.security.core.context.SecurityContextHolder;
 
+import edu.upf.nai.security.UserDetailsImpl;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NonNull;
@@ -68,5 +72,26 @@ public class Curs {
 	
 	@OneToMany(mappedBy = "curs")
 	private List<Peticio> lPeticio;
+		
+    /************************************************************
+     * Mètode que actualitza les dates d'alta i modificació
+     ************************************************************/
+    @PrePersist
+    public void onPrePersist() {
+        UserDetailsImpl upfUserDetails = (UserDetailsImpl) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        if (upfUserDetails != null) {
+            setUseralta(upfUserDetails.getIdUsuari());
+        }
+        setDataalta(LocalDateTime.now());
+    }
+    
+    @PreUpdate
+    public void onPreUpdate() {
+        UserDetailsImpl upfUserDetails = (UserDetailsImpl) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        if (upfUserDetails != null) {
+            setUsermodi(upfUserDetails.getIdUsuari());
+        }
+        setDatamodi(LocalDateTime.now());
+    }	
 	
 }

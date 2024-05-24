@@ -25,7 +25,9 @@ import edu.upf.nai.service.interfaces.CursService;
 import edu.upf.nai.service.interfaces.EdificiService;
 import edu.upf.nai.service.interfaces.PeticioService;
 import edu.upf.nai.service.interfaces.ProgramariService;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 @Controller
 @RequestMapping(value = {"/llistat"})
 public class LlistatController {
@@ -60,7 +62,7 @@ public class LlistatController {
 		
     	ModelAndView vista = new ModelAndView(LlistatEnum.LLISTAT_INICI.getView());
     	vista.addObject("titol","llistat.programari.titol");
-    	vista.addObject("actionForm","/llistat/programari/filtrat");
+    	vista.addObject("tipusLlistat","programari");
     	vista.addObject("lCursos", lCursos);
     	vista.addObject("lEdificis", lEdificis);
 
@@ -128,7 +130,7 @@ public class LlistatController {
 		
     	ModelAndView vista = new ModelAndView(LlistatEnum.LLISTAT_INICI.getView());
     	vista.addObject("titol","llistat.espa.disc.titol");
-    	vista.addObject("actionForm","/llistat/espai-disc/filtrat");
+    	vista.addObject("tipusLlistat","espai-disc");
     	vista.addObject("lCursos", lCursos);
     	vista.addObject("lEdificis", lEdificis);
 
@@ -197,7 +199,7 @@ public class LlistatController {
 		
     	ModelAndView vista = new ModelAndView(LlistatEnum.LLISTAT_INICI.getView());
     	vista.addObject("titol","llistat.formularis.titol");
-    	vista.addObject("actionForm","/llistat/formularis/filtrat");
+    	vista.addObject("tipusLlistat","formularis");
     	vista.addObject("lCursos", lCursos);
     	vista.addObject("lEdificis", lEdificis);
 
@@ -208,12 +210,14 @@ public class LlistatController {
 		
 		Integer codCurs = filtreProgramariForm.getCodCurs();
 		Integer codEdifici = filtreProgramariForm.getCodEdifici() != 0 ? filtreProgramariForm.getCodEdifici() : null ;
-		String trim1 = filtreProgramariForm.getTrim1();
-		String trim2 = filtreProgramariForm.getTrim2();
-		String trim3 = filtreProgramariForm.getTrim3();
 
-		List<Peticio> lPeticio = peticioService.filtrarPerCursEdificiTrimestres(codCurs, codEdifici, trim1, trim2, trim3);
-				
+
+		List<Peticio> lPeticio = peticioService.filtrarPerCursEdifici(codCurs, codEdifici);
+		log.info("CodCurs: " + codCurs);
+		log.info("codEdifici: " + codEdifici);
+
+		log.info("SIZE: " + lPeticio.size());
+		
 		ModelAndView vista = new ModelAndView(LlistatEnum.LLISTAT_FORMULARIS_FILTRAT.getView());
     	vista.addObject("lPeticio", lPeticio);
     	// Passem el codEdifici per saber si hem de mostrat la columna Edific

@@ -1,6 +1,7 @@
 $(document).ready(function() {
 	//Instanciem les DataTables de cada menteniment
 	$("#mantenimentTable[name='usuaris-table']").DataTable(dataTableMantenimentUsuarisOptions);
+	$("#mantenimentTable[name='cursos-table']").DataTable(dataTableMantenimentCursosOptions);
 	
 	// Recuperem la taula i fem que esborri la classe .appear abans de cada cop que es reddibuixi
 	var table = $("#mantenimentTable").DataTable();
@@ -16,10 +17,16 @@ $("#llistatEntitats .card-body").prepend(loadingImg);
 $("body").on("click",".editar-btn, .alta-btn", function(){
 		if($(this).hasClass("editar-btn")){
 			$("#editarModalEditLabel").css("visibility","visible");
-			$("#altaModalEditLabel").css("visibility","hidden");	
+			$("#altaModalEditLabel").css("visibility","hidden");
+			$("#errorModalErrorEditLabel").css("visibility","visible");
+			$("#errorModalAltaLabel").css("visibility","hidden");		
+			$("#errorModalEliminarLabel").css("visibility","hidden");		
 		}else{
 			$("#editarModalEditLabel").css("visibility","hidden");
-			$("#altaModalEditLabel").css("visibility","visible");	
+			$("#altaModalEditLabel").css("visibility","visible");
+			$("#errorModalErrorEditLabel").css("visibility","hidden");
+			$("#errorModalAltaLabel").css("visibility","visible");
+			$("#errorModalEliminarLabel").css("visibility","hidden");	
 		}
 		
 		var url = $(this).attr("data-url");
@@ -46,6 +53,7 @@ $("body").on("click", "#guardarEntitatbtn", function(){
 		$(".appear").removeClass("appear");
 		var url = $(".form-edit").attr("action");
 		var id = $(".form-edit").attr("data-id");
+		var formId = $(".form-edit").attr("id");
 		var formData = $('.form-edit').serialize();
 		let token = document.querySelector("meta[name='_csrf']").content;
 		$.ajax({
@@ -54,28 +62,46 @@ $("body").on("click", "#guardarEntitatbtn", function(){
 			url: url,			
         	data: formData,
 			success: function(data) {
-				$("#modalEditar").modal("toggle");
 			 	var table = $("#mantenimentTable").DataTable();
-				if($("tr[data-id='"+ id +"']").length != 0){
-					// Modificar fila
-					var tds = $(data).filter("tr").find("td");
-					var fila = [];
-					$(tds).each(function(index){
-						fila[index] = $(this).html();
-					});
-					
-					table.row("tr[data-id='"+ id +"']").data($(fila));
-					$("tr[data-id='"+ id +"']").addClass("appear");
+			 	if($(data).filter("form").length == 1){
+					 // En intentar editar o afegir hi ha un error en les dades
+					 // Llavors retornem els formulari amb els errors
+					$("#modalEditar .modal-body").html(data);
 				}else{
-					 // Afegir fila
-					var fila = $(data).filter("tr");
-					table.row.add(fila);
-					table.draw();
-					$(fila).addClass("appear");
+					$("#modalEditar").modal("toggle");
+					if($("tr[data-id='"+ id +"']").length != 0){
+						// Modificar fila
+						var tds = $(data).filter("tr").find("td");
+						var fila = [];
+						$(tds).each(function(index){
+							fila[index] = $(this).html();
+						});
+						
+						table.row("tr[data-id='"+ id +"']").data($(fila));
+						$("tr[data-id='"+ id +"']").addClass("appear");
+						switch (formId){
+							case "formEditarCurs":  // Si es modifica el curs per defecte, recarreguem ja que modifica més d'una fila
+													var idDefecte = $(data).filter("tr").attr("data-id-defecte");
+													if (idDefecte != 0) location.reload();
+													break;
+						}
+					}else{
+						 // Afegir fila
+						 var fila = $(data).filter("tr");
+						 if($(fila).length != 0){ 
+						 console.log(fila);
+							table.row.add(fila);
+							table.draw();
+							$(fila).addClass("appear");
+						 }else{// Hi ha hagut un error en guardar les dades
+							 $("#modalError").modal("toggle");
+						 }
+					}					
 				}
 			}
 		});
 });
+
 
 $("body").on("click", ".eliminar-btn", function(){
 		var url = $(this).attr("data-url");
@@ -94,16 +120,26 @@ $("body").on("click", "#eliminarEntitatBtn", function(){
 			type: 'DELETE',
 			headers: {'X-CSRF-TOKEN': token},
 			url: url,			
-			success: function() {
+			success: function(data) {
 				$("#modalEsborrar").modal("toggle");
-				// Actualizar taula
-				// Obtenim la taula de manteniment
-				var table = $("#mantenimentTable").DataTable();
-				// Amaguem la fila a esborrar
-				$("tr[data-id='"+ id +"']").fadeOut(1000, function(){
-					// Ara esborremla fila del DataTable i actualitzem
-					table.row($("tr[data-id='"+ id +"']")).remove().draw();
-				});
+				console.info("DATA: " + data);
+
+				if(data==""){
+					// Actualizar taula
+					// Obtenim la taula de manteniment
+					var table = $("#mantenimentTable").DataTable();
+					// Amaguem la fila a esborrar
+					$("tr[data-id='"+ id +"']").fadeOut(1000, function(){
+						// Ara esborremla fila del DataTable i actualitzem
+						table.row($("tr[data-id='"+ id +"']")).remove().draw();
+					});
+				}else{
+					$("#errorModalErrorEditLabel").css("visibility","hidden");
+					$("#errorModalAltaLabel").css("visibility","hidden");		
+					$("#errorModalEliminarLabel").css("visibility","visible");
+					$("#modalError").modal("toggle");
+					$("#modalError .modal-body").html(data);	
+				}
 			}
 		});
 });
@@ -130,6 +166,16 @@ var dataTableMantenimentUsuarisOptions = {
 	language: languageDataTables,
 	columns: [null, null, null, { width: '5%' }],
 	order: [[1, 'asc']],
+	initComplete: function(){
+		$(".div-loading").remove();
+		$("#mantenimentTable").css('visibility','visible');
+	}
+}
+
+var dataTableMantenimentCursosOptions = {
+	language: languageDataTables,
+	columns: [null, null, null, null, null, { width: '5%' }],
+	order: [[0, 'desc']],
 	initComplete: function(){
 		$(".div-loading").remove();
 		$("#mantenimentTable").css('visibility','visible');
