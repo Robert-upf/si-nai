@@ -1,14 +1,15 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
 
-<form id="formEditarSistemaOperatiu" th:attr="class=${sistemaOperatiuForm.codSistemaOperatiu == 0 ? 'form-edit d-none' : 'form-edit'}" th:object="${sistemaOperatiuForm}" th:data-id="${sistemaOperatiuForm.codSistemaOperatiu}" th:action="@{__${urlController}__/editar/__${sistemaOperatiuForm.codSistemaOperatiu}__}"
+<form id="formEditarSistemaOperatiu" class="form-edit" th:object="${sistemaOperatiuForm}" th:data-id="${sistemaOperatiuForm.codSistemaOperatiu}" th:action="@{__${urlController}__/editar/__${sistemaOperatiuForm.codSistemaOperatiu}__}"
 	method="post">
 	
 	<input hidden type="text" class="form-control" th:field="*{codSistemaOperatiu}" readonly>
 	
 	<div class="form-group">
-		<label for="nis" th:text="#{manteniment.sistemes.operatius.descripcio}"></label>
-		<input type="text" class="form-control" th:field="*{descSistemaOperatiu}">
+		<label for="descSistemaOperatiu" th:text="#{manteniment.sistemes.operatius.descripcio}" class="is-required"></label>
+		<input type="text" th:attr="class=${!#fields.hasErrors('descSistemaOperatiu') ? 'form-control' : 'form-control form-input-error'}" th:field="*{descSistemaOperatiu}">
+		<span class="info-form-error" th:if="${#fields.hasErrors('descSistemaOperatiu')}" th:errors="*{descSistemaOperatiu}"></span>
 	</div>
 </form>
 

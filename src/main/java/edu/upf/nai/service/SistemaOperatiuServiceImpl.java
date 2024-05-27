@@ -47,5 +47,10 @@ public class SistemaOperatiuServiceImpl implements SistemaOperatiuService {
 		sistemaOperatiuRepository.delete(sistemaOperatiu);
 		
 	}
+
+	@Override
+	public SistemaOperatiu cercarSistemaOperatiuPerDescripcioIgnoreCase(String descSistemaOperatiu) {
+		return sistemaOperatiuRepository.findOneByDescSistemaOperatiuIgnoreCase(descSistemaOperatiu);
+	}
     
 }

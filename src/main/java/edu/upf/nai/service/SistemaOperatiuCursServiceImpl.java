@@ -52,6 +52,12 @@ public class SistemaOperatiuCursServiceImpl implements SistemaOperatiuCursServic
 			Integer codCurs) {
 		return sistemaOperatiuCursRepository.findOneByCodSistemaOperatiuAndCodCurs(codSistemaOperatiuCurs, codCurs);
 	}
+
+	@Override
+	public Integer countPerCodSistemaOperatiu(Integer codSistemaOperatiu) {
+		return sistemaOperatiuCursRepository.countByCodSistemaOperatiu(codSistemaOperatiu);
+	}
+	
 	
 	@Override
 	public SistemaOperatiuCurs guardar(SistemaOperatiuCurs sistemaOperatiuCurs) {

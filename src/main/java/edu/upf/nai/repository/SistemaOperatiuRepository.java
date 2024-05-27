@@ -20,4 +20,7 @@ public interface SistemaOperatiuRepository extends JpaRepository<SistemaOperatiu
     @Transactional(readOnly = true)
     public List<SistemaOperatiu> findAll();
     
+    @Transactional(readOnly = true)
+    public SistemaOperatiu findOneByDescSistemaOperatiuIgnoreCase(@Param("descSistemaOperatiu") String descSistemaOperatiu);
+    
 }

@@ -15,5 +15,7 @@ public interface SistemaOperatiuService {
     public SistemaOperatiu guardarSistemaOperatiu(SistemaOperatiu sistemaOperatiu);
     
     public void eliminarSistemaOperatiu(SistemaOperatiu sistemaOperatiu);
+    
+    public SistemaOperatiu cercarSistemaOperatiuPerDescripcioIgnoreCase(String descSistemaOperatiu);
 
 }

@@ -71,6 +71,7 @@ $("body").on("click", "#guardarEntitatbtn", function(){
 				}else{
 					$("#modalEditar").modal("toggle");
 					if($("tr[data-id='"+ id +"']").length != 0){
+						console.info("EDITAR FILA");
 						// Modificar fila
 						var tds = $(data).filter("tr").find("td");
 						var fila = [];
@@ -95,7 +96,11 @@ $("body").on("click", "#guardarEntitatbtn", function(){
 							table.draw();
 							$(fila).addClass("appear");
 						 }else{// Hi ha hagut un error en guardar les dades
-							 $("#modalError").modal("toggle");
+						 console.info("ALTA ERROR");
+					 	 	$("#errorModalErrorEditLabel").css("visibility","hidden");
+							$("#errorModalAltaLabel").css("visibility","visible");		
+							$("#errorModalEliminarLabel").css("visibility","hidden");
+							$("#modalError").modal("toggle");
 						 }
 					}					
 				}
