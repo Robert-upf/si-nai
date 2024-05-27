@@ -3,7 +3,6 @@ package edu.upf.nai.service.interfaces;
  
 import java.util.List;
 
-import edu.upf.nai.model.Curs;
 import edu.upf.nai.model.SistemaOperatiuCurs;
  
 public interface SistemaOperatiuCursService {
@@ -15,6 +14,8 @@ public interface SistemaOperatiuCursService {
     public List<Integer> cercarCodSistemaOperatiuPerCodCurs(Integer codSistemaOperatiuCurs);
     
     public SistemaOperatiuCurs cercarSistemaOperatiuCursPerCodSistemaOperatiuICodCurs(Integer codSistemaOperatiuCurs, Integer codCurs);
+    
+    public Integer countPerCodSistemaOperatiu(Integer codSistemaOperatiu);
     
     public SistemaOperatiuCurs guardar(SistemaOperatiuCurs sistemaOperatiuCurs);
     

@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Configurable;
 import org.springframework.stereotype.Service;
 
 import edu.upf.nai.model.SistemaOperatiu;
+import edu.upf.nai.model.Usuari;
 import edu.upf.nai.repository.SistemaOperatiuRepository;
 import edu.upf.nai.service.interfaces.SistemaOperatiuService;
  
@@ -34,6 +35,22 @@ public class SistemaOperatiuServiceImpl implements SistemaOperatiuService {
 	@Override
 	public List<SistemaOperatiu> cercaTots() {
 		return sistemaOperatiuRepository.findAll();
+	}
+
+	@Override
+	public SistemaOperatiu guardarSistemaOperatiu(SistemaOperatiu sistemaOperatiu) {
+		return sistemaOperatiuRepository.save(sistemaOperatiu);
+	}
+
+	@Override
+	public void eliminarSistemaOperatiu(SistemaOperatiu sistemaOperatiu) {
+		sistemaOperatiuRepository.delete(sistemaOperatiu);
+		
+	}
+
+	@Override
+	public SistemaOperatiu cercarSistemaOperatiuPerDescripcioIgnoreCase(String descSistemaOperatiu) {
+		return sistemaOperatiuRepository.findOneByDescSistemaOperatiuIgnoreCase(descSistemaOperatiu);
 	}
     
 }
