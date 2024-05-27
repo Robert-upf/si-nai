@@ -39,6 +39,9 @@ public class SistemaOperatiu {
 	@Column(name = "desc_sistema_operatiu")
 	private String descSistemaOperatiu;
 
+	@Column(name = "visible_sn")
+	private String visibleSN;
+	
 	@NonNull
     @Column(name = "useralta")
     private String useralta;

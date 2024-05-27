@@ -16,5 +16,7 @@ public class SistemaOperatiuForm implements Serializable {
 	
 	@NotBlank(message = "{error.sisop.descripcio.null}")
 	private String descSistemaOperatiu;
+	
+	private String visibleSN;
 		
 }

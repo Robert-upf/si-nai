@@ -71,10 +71,12 @@ public class MantenimentSistemesOperatiusController {
     	if (id.equals(0)) { // Alta de sistema operatiu
     		sistemaOperatiuForm.setCodSistemaOperatiu(id);
     		sistemaOperatiuForm.setDescSistemaOperatiu("");
+    		sistemaOperatiuForm.setVisibleSN("N");
     	}else { // Edició de sistema operatiu
     		SistemaOperatiu sisOp = sistemaOperatiuService.cercarSistemaOperatiuPerCodSistemaOperatiu(id);
     		sistemaOperatiuForm.setCodSistemaOperatiu(id);
     		sistemaOperatiuForm.setDescSistemaOperatiu(sisOp.getDescSistemaOperatiu());
+    		sistemaOperatiuForm.setVisibleSN(sisOp.getVisibleSN());
     	}
     	
     	ModelAndView vista = new ModelAndView(SistemaOperatiuEnum.SIS_OP_FORM.getView());
@@ -111,6 +113,7 @@ public class MantenimentSistemesOperatiusController {
             }
         	
         	sistemaOperatiu.setDescSistemaOperatiu(sistemaOperatiuForm.getDescSistemaOperatiu());
+        	sistemaOperatiu.setVisibleSN(sistemaOperatiuForm.getVisibleSN());
         	sistemaOperatiuService.guardarSistemaOperatiu(sistemaOperatiu);
         	
         	ModelAndView vista = new ModelAndView(SistemaOperatiuEnum.SIS_OP_FILA.getView());

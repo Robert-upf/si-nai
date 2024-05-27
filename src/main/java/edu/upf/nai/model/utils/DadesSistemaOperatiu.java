@@ -9,5 +9,6 @@ import lombok.Setter;
 public class DadesSistemaOperatiu {
 
 	private String descSistemaOperatiu;
+	private String visibleSN;
 
 }

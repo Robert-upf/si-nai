@@ -11,6 +11,15 @@
 		<input type="text" th:attr="class=${!#fields.hasErrors('descSistemaOperatiu') ? 'form-control' : 'form-control form-input-error'}" th:field="*{descSistemaOperatiu}">
 		<span class="info-form-error" th:if="${#fields.hasErrors('descSistemaOperatiu')}" th:errors="*{descSistemaOperatiu}"></span>
 	</div>
+	
+	<div class="form-group">
+		<label for="visibleSN" th:text="#{manteniment.sistemes.operatius.visible}"></label>
+		<select th:attr="class=${!#fields.hasErrors('visibleSN') ? 'form-control' : 'form-control form-input-error'}" th:field="*{visibleSN}">
+			<option value="N" th:text="#{opcioSN.no}" th:selected="${sistemaOperatiuForm.visibleSN == 'N'}"></option>
+			<option value="S" th:text="#{opcioSN.si}" th:selected="${sistemaOperatiuForm.visibleSN == 'S'}"></option>
+		</select>
+		<span class="info-form-error" th:if="${#fields.hasErrors('visibleSN')}" th:errors="*{visibleSN}"></span>
+	</div>
 </form>
 
 </html>

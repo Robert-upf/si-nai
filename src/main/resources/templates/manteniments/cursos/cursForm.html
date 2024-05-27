@@ -37,8 +37,9 @@
 	
 	<div class="form-group">
 		<label for="lCodSistemaOperatiu" th:text="#{manteniment.cursos.sistemes.operatius}" class="is-required"></label>
+		<!-- Hem passat a la vista tots els Sistemes operatius però només mostrarem els visibles o els que estiguin assignats -->
 		<th:block th:each="sistemaOperatiu : ${lSistemaOperatiu}">
-			<div th:attr="class=${!#fields.hasErrors('lCodSistemaOperatiu') ? 'row' : 'row form-input-error'}">
+			<div th:if="${sistemaOperatiu.visibleSN == 'S' || #lists.contains(cursForm.lCodSistemaOperatiu,sistemaOperatiu.codSistemaOperatiu)}" th:attr="class=${!#fields.hasErrors('lCodSistemaOperatiu') ? 'row' : 'row form-input-error'}">
 				<div class="col-8 p-0">
 					<span class="text-col-so" data-th-text="${sistemaOperatiu.descSistemaOperatiu}"></span>
 				</div>

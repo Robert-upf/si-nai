@@ -190,8 +190,8 @@ var dataTableMantenimentCursosOptions = {
 
 var dataTableMantenimentSistemesOperatiusOptions = {
 	language: languageDataTables,
-	columns: [null, { width: '5%' }],
-	order: [[0, 'asc']],
+	columns: [null, { width: '30%' }, { width: '5%' }],
+	order: [[1, 'desc']],
 	initComplete: function(){
 		$(".div-loading").remove();
 		$("#mantenimentTable").css('visibility','visible');
