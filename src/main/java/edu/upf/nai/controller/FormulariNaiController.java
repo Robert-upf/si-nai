@@ -102,6 +102,14 @@ public class FormulariNaiController {
 
     	// Obtenim el formulari de petició
     	FormulariNaiAltaForm formulariNaiAltaForm = new FormulariNaiAltaForm();
+    	formulariNaiAltaForm.setCodPeticio(0);
+    	formulariNaiAltaForm.setEspaiServidorProfSN("N");
+    	formulariNaiAltaForm.setEspaiServidorEstSN("N");
+    	formulariNaiAltaForm.setMBEspaiServidorProf(0);
+    	formulariNaiAltaForm.setMBEspaiServidorEst(0);
+    	formulariNaiAltaForm.setTrimEspaiDisc1SN("N");
+    	formulariNaiAltaForm.setTrimEspaiDisc2SN("N");
+    	formulariNaiAltaForm.setTrimEspaiDisc3SN("N");
     	
     	// Obtenim usuari logat (nom i nis)
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
@@ -123,7 +131,7 @@ public class FormulariNaiController {
     	}
     	
     	ModelAndView vista = new ModelAndView(FormulariNaiEnum.ALTA.getView());
-    	vista.addObject("formulariNaiAltaForm", formulariNaiAltaForm);
+    	vista.addObject("formulariForm", formulariNaiAltaForm);
     	vista.addObject("cursAcademic", oCursDefecte);
     	vista.addObject("edificis", lEdificis);
     	vista.addObject("dadesProf", dadesProf);
@@ -188,9 +196,9 @@ public class FormulariNaiController {
     	peticio.setDescAssignatura(formulariNaiAltaForm.getDescAssignatura());
     	peticio.setObservacionsProgramari(formulariNaiAltaForm.getObservacionsProgr());    	
     	peticio.setEspaiServidorProfSN(formulariNaiAltaForm.getEspaiServidorProfSN());
-    	peticio.setMBEspaiServidorProf(formulariNaiAltaForm.getMBEespaiServidorProf());
+    	peticio.setMBEspaiServidorProf(formulariNaiAltaForm.getMBEspaiServidorProf());
     	peticio.setEspaiServidorEstSN(formulariNaiAltaForm.getEspaiServidorEstSN());
-    	peticio.setMBEspaiServidorEst(formulariNaiAltaForm.getMBEespaiServidorEst());
+    	peticio.setMBEspaiServidorEst(formulariNaiAltaForm.getMBEspaiServidorEst());
     	if(formulariNaiAltaForm.getTrimEspaiDisc1SN() == null) {
     		peticio.setEspaiServidorTrimestre1SN("N");
     	}else {

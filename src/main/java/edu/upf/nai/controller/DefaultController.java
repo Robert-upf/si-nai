@@ -67,14 +67,7 @@ public class DefaultController {
 	
     @RequestMapping()
     public ModelAndView inici() {
-    	List<Edifici> lEdificis = edificiService.getEdificisVisibles("S");
-    	log.info("************ PROVA ****************");
-    	if (lEdificis != null) {
-    		log.info("Edificis Visibles");
-    		for(Edifici edifici : lEdificis) {
-    			log.info("  -->  " + edifici.getDescEdifici());
-    		}
-    	}    	
+
         // Obtenim usuari logat (nom i nis)
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         UserDetailsImpl usuariLogat = (UserDetailsImpl) auth.getPrincipal();

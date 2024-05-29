@@ -1,0 +1,13 @@
+<div class="row">
+	<div class="col-3">
+		<span class="col-form-label font-weight-bold" data-th-text="#{formulari.label.assig}"></span>
+	</div>
+	<div class="col-auto align-self-center">
+		<span id="desc-assignatura" data-th-text="${peticioEspaiDiscForm.codAssignatura + ' - ' + peticioEspaiDiscForm.descAssignatura}"></span>
+	</div>
+</div>
+<form id="formEditarPeticioEspaiDisc" class="form-edit" th:object="${peticioEspaiDiscForm}" th:data-id="${peticioEspaiDiscForm.codPeticio}" th:action="@{__${urlController}__/editar-espai-disc/__${peticioEspaiDiscForm.codPeticio}__}"
+	method="post">
+	<input hidden type="text" class="form-control" th:field="*{codPeticio}" readonly>
+	<div th:replace="formulariNai/fragments/espaiDeDisc :: espaiDeDisc"></div>
+</form>	

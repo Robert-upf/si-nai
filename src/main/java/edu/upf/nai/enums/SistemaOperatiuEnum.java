@@ -2,7 +2,7 @@ package edu.upf.nai.enums;
 
 public enum SistemaOperatiuEnum {
 
-    SIS_OP_FORM("manteniments/sistemesOperatius/sistemaoperatiuForm"),
+    SIS_OP_FORM("manteniments/sistemesOperatius/sistemaOperatiuForm"),
     SIS_OP_FILA("manteniments/sistemesOperatius/sistemaOperatiuFila");
     
     private String pagina;

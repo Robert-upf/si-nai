@@ -28,6 +28,9 @@
 
 		<!-- Modal mostar detall petició -->
 		<div th:replace="llistat/fragments/modalPeticio :: modalPeticio"> </div>
+		
+		<!-- Modal edició / alta -->
+		<div th:if="${entitat != null}" th:replace="manteniments/fragments/modalEdicio :: modalEdicio"></div>
 	</div>
 
 </body>

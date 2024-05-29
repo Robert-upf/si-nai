@@ -112,6 +112,10 @@ $("#formFormulariAlta").on("submit", function(event) {
 	});
 
 	// Validació d'espai
+	if (!validarEspaiDisc()){
+		errors = true;
+	}
+	/*
 	if ($("#espaiProfessorS").is(":checked") || $("#espaiEstudiantsS").is(":checked")) {
 		if (!$("input[name=trimEspaiDisc1SN]").is(":checked") &&
 			!$("input[name=trimEspaiDisc2SN]").is(":checked") &&
@@ -122,6 +126,7 @@ $("#formFormulariAlta").on("submit", function(event) {
 			errors = true;
 		}
 	}
+	*/
 
 	if (!errors) {
 		$("#formFormulariAlta")[0].submit();
@@ -130,6 +135,24 @@ $("#formFormulariAlta").on("submit", function(event) {
 		$(window).scrollTop(0);
 	}
 });
+
+// Funció per validar la petició d'espai
+// Fem funció ja que validem tant en formulari de petició com en edició d'espai
+function validarEspaiDisc(){
+	var valid = true;
+	if ($("#espaiProfessorS").is(":checked") || $("#espaiEstudiantsS").is(":checked")) {
+		if (!$("input[name=trimEspaiDisc1SN]").is(":checked") &&
+			!$("input[name=trimEspaiDisc2SN]").is(":checked") &&
+			!$("input[name=trimEspaiDisc3SN]").is(":checked")) {
+
+			$(".info-espi-demanat").removeAttr("hidden");
+			$("#cardEspai .card-body").addClass("card-error");
+			valid = false;
+		}
+	}
+	return valid;
+}
+
 
 // Traiem la class appear-error quan fem clic en una card
 // d'aquesta forma si li hem de tornar a assignar farà l'edefte.
@@ -393,33 +416,49 @@ function buidarDadesProgramari(programari) {
 // ------- ESPAI DE DISC --------
 
 // Si fem clic en SÍ volem espai de disc llavors activem el camp d'espai i de trimestre
+$("body").on("click", "#espaiProfessorS", function(){
+	$("input[name=mBEspaiServidorProf]").attr("readonly", false);
+	$(".trimestres-espai input").attr("disabled", false);
+});
+
+$("body").on("click", "#espaiEstudiantsS", function(){
+	$("input[name=mBEspaiServidorEst]").attr("readonly", false);
+	$(".trimestres-espai input").attr("disabled", false);
+});
+
+/*
 $("#espaiProfessorS").on("click", function() {
-	$("input[name=mBEespaiServidorProf]").attr("readonly", false);
+	$("input[name=mBEspaiServidorProf]").attr("readonly", false);
 	$(".trimestres-espai input").attr("disabled", false);
 });
+
 $("#espaiEstudiantsS").on("click", function() {
-	$("input[name=mBEespaiServidorEst]").attr("readonly", false);
+	$("input[name=mBEspaiServidorEst]").attr("readonly", false);
 	$(".trimestres-espai input").attr("disabled", false);
 });
+*/
 
 // Si fem clic en NO volem espai de disc llavors desactivem el camp d'espai
 // corresponent i el de trimestre sempre i quan no tinguem SÍ en l'altre radio
-$("#espaiProfessorN").on("click", function() {
-	$("input[name=mBEespaiServidorProf]").attr("readonly", true);
-	$("input[name=mBEespaiServidorProf]").val(0);
+
+$("body").on("click", "#espaiProfessorN", function(){
+	$("input[name=mBEspaiServidorProf]").attr("readonly", true);
+	$("input[name=mBEspaiServidorProf]").val(0);
 
 	if (!$("#espaiEstudiantsS").is(":checked")) {
 		$(".trimestres-espai input").attr("disabled", true).prop("checked", false);
-	}
+	}	
 });
-$("#espaiEstudiantsN").on("click", function() {
-	$("input[name=mBEespaiServidorEst]").attr("readonly", true);
-	$("input[name=mBEespaiServidorEst]").val(0);
+
+$("body").on("click", "#espaiEstudiantsN", function(){
+	$("input[name=mBEspaiServidorEst]").attr("readonly", true);
+	$("input[name=mBEspaiServidorEst]").val(0);
 
 	if (!$("#espaiProfessorS").is(":checked")) {
 		$(".trimestres-espai input").attr("disabled", true).prop("checked", false);
-	};
+	};	
 });
+
 // ----------------------
 
 
@@ -550,13 +589,11 @@ var dataTableUsuarisOptions = {
 
 // Funció per a obtenir les opcions de les ataules dels llistats
 function dataTableOptions(tipusLlistat){
-	console.log("agafant opcions");
 	var options = {
 		languages: {url: '/nai/js/dataTable/ca.json'},
 		layout: {bottom2: {buttons: getButtonsDataTable(tipusLlistat)}},
 		order: getOrderColumns(tipusLlistat)
 	}
-	console.log(options);
 	return options;
 }
 

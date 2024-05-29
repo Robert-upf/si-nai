@@ -15,19 +15,12 @@
 					<th th:if="${codEdifici == null}" data-th-text="#{llistat.columna.edifici}" class="col-print"></th>
 					<th data-th-text="#{llistat.columna.observacions}" class="col-print"></th>
 					<th data-th-text="#{llistat.columna.peticio}"></th>
+					<th data-th-text="#{manteniment.opcions}"></th>
 				</tr>
 			</thead>
 			<tbody>
 				<th:block th:each="peticio : ${lPeticio}">
-					<tr th:id="${'peticio-' + peticio.codPeticio}">
-						<td data-th-text="${peticio.trimestre}" class="text-center"></td>
-						<td data-th-text="${peticio.codAssignatura + ' - ' + peticio.descAssignatura}"></td>
-						<td data-th-text="${peticio.mBProf}" class="text-right"></td>
-						<td data-th-text="${peticio.mBEst}" class="text-right"></td>
-						<td th:if="${codEdifici == null}" data-th-text="${peticio.descEdifici}"></td>
-						<td data-th-text="${peticio.observacionsEspai}"></td>
-						<td th:replace="llistat/fragments/btnVeurePeticio :: btnVeurePeticio(codPeticio=${peticio.codPeticio})"></td>
-					</tr>
+					<tr th:replace="manteniments/espaiDisc/peticioEspaiDiscFila :: peticioEspaiDiscFila"></tr>
 				</th:block>
 			</tbody>
 		</table>

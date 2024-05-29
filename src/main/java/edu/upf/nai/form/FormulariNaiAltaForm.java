@@ -9,6 +9,7 @@ import lombok.Setter;
 @Setter
 public class FormulariNaiAltaForm {
 	
+	private Integer codPeticio;
 	private Integer codCurs;
 	private String codAssignatura;
 	private String descAssignatura;
@@ -28,8 +29,8 @@ public class FormulariNaiAltaForm {
 	private String observacionsProgr;
 	private String espaiServidorProfSN;
 	private String espaiServidorEstSN;
-	private Integer mBEespaiServidorProf;
-	private Integer mBEespaiServidorEst;
+	private Integer mBEspaiServidorProf;
+	private Integer mBEspaiServidorEst;
 	private String trimEspaiDisc1SN;
 	private String trimEspaiDisc2SN;
 	private String trimEspaiDisc3SN;
