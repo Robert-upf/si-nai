@@ -583,3 +583,10 @@ textarea#observacionsProgr, textarea#observacionsEspai{
 #lUsuarisTable{
 	visibility:hidden;
 }
+
+/* Amplada del modal d'edició de petició per espai de disc */
+@media (min-width: 576px){
+	.editar-peticions .modal-dialog {
+	    max-width: 700px;
+	}
+}

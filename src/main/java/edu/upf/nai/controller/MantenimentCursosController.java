@@ -95,6 +95,7 @@ public class MantenimentCursosController {
     		cursForm.setCursAcademic("");
     		cursForm.setCursDefecteSN("N");
     		cursForm.setVisibleSN("N");
+    		cursForm.setLCodSistemaOperatiu(sistemaOperatiuCursService.cercarCodSistemaOperatiuPerCodCurs(id));
     	}else { // Edició d'usuari
     		Curs curs = cursService.cercarCursPerCodCurs(id);
     		cursForm.setCodCurs(id);

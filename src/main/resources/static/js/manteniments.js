@@ -63,7 +63,12 @@ $("body").on("click", "#guardarEntitatbtn", function(){
 			url: url,			
         	data: formData,
 			success: function(data) {
-			 	var table = $("#mantenimentTable").DataTable();
+				if($("#mantenimentTable").length == 1){
+			 		var table = $("#mantenimentTable").DataTable();
+		 		}else{
+					 var table = $("#llistatTable").DataTable();
+				 }
+
 			 	if($(data).filter("form").length == 1){
 					 // En intentar editar o afegir hi ha un error en les dades
 					 // Llavors retornem els formulari amb els errors
@@ -71,32 +76,41 @@ $("body").on("click", "#guardarEntitatbtn", function(){
 				}else{
 					$("#modalEditar").modal("toggle");
 					if($("tr[data-id='"+ id +"']").length != 0){
-						console.info("EDITAR FILA");
 						// Modificar fila
+						// Preparem un array amb les dades rebudes
 						var tds = $(data).filter("tr").find("td");
 						var fila = [];
 						$(tds).each(function(index){
 							fila[index] = $(this).html();
 						});
-						
-						table.row("tr[data-id='"+ id +"']").data($(fila));
-						$("tr[data-id='"+ id +"']").addClass("appear");
+
+						// Mirem si tenim peculiaritats en funció del formulari
 						switch (formId){
 							case "formEditarCurs":  // Si es modifica el curs per defecte, recarreguem ja que modifica més d'una fila
 													var idDefecte = $(data).filter("tr").attr("data-id-defecte");
 													if (idDefecte != 0) location.reload();
 													break;
+							case "formEditarPeticioEspaiDisc":
+													// Com partim d'una taula de llistat, hem de mirar si tenim la columna Edifici
+													if($("#llistatTable th").length == 7){
+														// Si tenim 7 columnes és que no mostrem l'edifici i llavors l'hem de treure del resultat
+														let indexEdifici = 4
+														var fila2 = [...fila.slice(0,indexEdifici), ...fila.slice(indexEdifici+=1, fila.lenght)]
+														fila = fila2;
+														fila[0] = "";
+													} 
 						}
+						// Actualitzem la fila en la taula
+						table.row("tr[data-id='"+ id +"']").data($(fila));
+						$("tr[data-id='"+ id +"']").addClass("appear");
 					}else{
 						 // Afegir fila
 						 var fila = $(data).filter("tr");
 						 if($(fila).length != 0){ 
-						 console.log(fila);
 							table.row.add(fila);
 							table.draw();
 							$(fila).addClass("appear");
 						 }else{// Hi ha hagut un error en guardar les dades
-						 console.info("ALTA ERROR");
 					 	 	$("#errorModalErrorEditLabel").css("visibility","hidden");
 							$("#errorModalAltaLabel").css("visibility","visible");		
 							$("#errorModalEliminarLabel").css("visibility","hidden");
@@ -128,7 +142,6 @@ $("body").on("click", "#eliminarEntitatBtn", function(){
 			url: url,			
 			success: function(data) {
 				$("#modalEsborrar").modal("toggle");
-				console.info("DATA: " + data);
 
 				if(data==""){
 					// Actualizar taula

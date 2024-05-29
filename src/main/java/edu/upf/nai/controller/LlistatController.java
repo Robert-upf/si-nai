@@ -133,6 +133,8 @@ public class LlistatController {
     	vista.addObject("tipusLlistat","espai-disc");
     	vista.addObject("lCursos", lCursos);
     	vista.addObject("lEdificis", lEdificis);
+    	// Passem l'entitat que ens serà útil pel modal d'edició
+    	vista.addObject("entitat", "peticions");
 
         return vista;
     }
@@ -179,6 +181,8 @@ public class LlistatController {
 				
 		ModelAndView vista = new ModelAndView(LlistatEnum.LLISTAT_ESPAI_DISC_FILTRAT.getView());
     	vista.addObject("lPeticio", lPeticioLlistat);
+    	// Passem la url del controller que farà falta per l'edició
+    	vista.addObject("urlController", "/peticio");
     	// Passem el codEdifici per saber si hem de mostrat la columna Edific
     	vista.addObject("codEdifici", codEdifici);
 
