@@ -3,8 +3,8 @@ package edu.upf.nai.enums;
 public enum PeticioEnum {
 
     VEURE("peticio/veurePeticio"),
-	PETICIO_ESPAI_DISC_FORM("manteniments/espaidisc/peticioEspaiDiscForm"),
-	PETICIO_ESPAI_DISC_FILA("manteniments/espaidisc/peticioEspaiDiscFila");
+	PETICIO_ESPAI_DISC_FORM("manteniments/espaiDisc/peticioEspaiDiscForm"),
+	PETICIO_ESPAI_DISC_FILA("manteniments/espaiDisc/peticioEspaiDiscFila");
     
     private String pagina;
      
