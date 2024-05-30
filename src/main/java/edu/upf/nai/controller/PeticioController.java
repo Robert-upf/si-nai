@@ -1,6 +1,5 @@
 package edu.upf.nai.controller;
  
-import java.util.List;
 import java.util.Locale;
 
 import javax.persistence.EntityManager;
@@ -13,7 +12,6 @@ import org.springframework.stereotype.Controller;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.FieldError;
-import org.springframework.validation.ObjectError;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -21,11 +19,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
 
-import edu.upf.nai.enums.CursEnum;
 import edu.upf.nai.enums.PeticioEnum;
 import edu.upf.nai.form.PeticioEspaiDiscForm;
 import edu.upf.nai.model.Peticio;
-import edu.upf.nai.model.SistemaOperatiu;
 import edu.upf.nai.model.utils.PeticioLlistat;
 import edu.upf.nai.service.interfaces.PeticioService;
 import edu.upf.nai.service.interfaces.SistemaOperatiuService;
