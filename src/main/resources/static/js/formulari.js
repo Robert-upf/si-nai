@@ -499,7 +499,11 @@ $("#formFiltreLlistat").on({
 				.done(function(data) {
 					$("#llistatInici").html($(data).filter("#llistat").html());
 					var tipusLlistat = $(data).filter("#llistat").find("#llistatTable").attr("data-tipus-llistat");
-					$("#llistatTable").DataTable(dataTableOptions(tipusLlistat));
+//					var table = $("#llistatTable").DataTable(dataTableOptions(tipusLlistat));
+					$("#llistatTable").DataTable({language:getLanguageDataTables(),
+												  layout: {bottom2: {buttons: getButtonsDataTable(tipusLlistat)}},
+												  order: getOrderColumns(tipusLlistat)});
+					
 				})
 				.fail(function(data) {
 					$("#llistatInici").html($(data));
@@ -585,16 +589,6 @@ var dataTableUsuarisOptions = {
 		$(".div-loading").remove();
 		$("#lUsuarisTable").css('visibility','visible');
 	}
-}
-
-// Funció per a obtenir les opcions de les ataules dels llistats
-function dataTableOptions(tipusLlistat){
-	var options = {
-		languages: {url: '/nai/js/dataTable/ca.json'},
-		layout: {bottom2: {buttons: getButtonsDataTable(tipusLlistat)}},
-		order: getOrderColumns(tipusLlistat)
-	}
-	return options;
 }
 
 function getLanguageDataTables(){
