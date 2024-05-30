@@ -1,4 +1,93 @@
 <div th:fragment="espaiDeDisc" id="cardEspai" class="card">
+
+	<h5 class="card-header" data-th-text="#{formulari.titol.requeriments.espai}"></h5>
+	<div class="card-body">
+		<div class="row espai-head font-weight-bold">
+			<div class="col-2 text-center align-self-center">
+			</div>
+			<div class="col-1 text-center align-self-center">
+				<span class="" data-th-text="#{formulari.label.si}"></span>
+			</div>
+			<div class="col-1 text-center align-self-center">
+				<span class="" data-th-text="#{formulari.label.no}"></span>
+			</div>
+			<div class="col-2 text-center align-self-center">
+				<span data-th-text="#{formulari.label.quantitat.espai}"></span>
+			</div>
+			<div class="col-3 text-center align-self-center">
+				<span data-th-text="#{formulari.label.trimestres.programari}"></span><br>
+				<span class="text-mes-petit"
+					data-th-text="#{formulari.label.info.trimestres.programari}"></span><br>
+				<div class="row">
+					<div class="col-4 p-0">
+						<span class="text-col-trimestre"
+							data-th-text="#{formulari.label.primer.trimestre.programari}"></span>
+					</div>
+					<div class="col-4 p-0">
+						<span class="text-col-trimestre"
+							data-th-text="#{formulari.label.segon.trimestre.programari}"></span>
+					</div>
+					<div class="col-4 p-0">
+						<span class="text-col-trimestre"
+							data-th-text="#{formulari.label.tercer.trimestre.programari}"></span>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="row espai font-weight-bold">
+			<div class="col-2 align-self-center">
+				<label class="col-form-label font-weight-bold"
+					data-th-text="#{formulari.label.espai.professor}"></label><br>
+				<label class="col-form-label font-weight-bold"
+					data-th-text="#{formulari.label.espai.estudiants}"></label>
+			</div>
+			<div class="col-1 align-self-center text-center">
+				<input type="radio" id="espaiProfessorS" name="espaiServidorProfSN" value="S">
+				<br>
+				<input type="radio" id="espaiEstudiantsS" name="espaiServidorEstSN" value="S">
+			</div>
+			<div class="col-1 align-self-center text-center">
+				<input type="radio" id="espaiProfessorN" name="espaiServidorProfSN" value="N" checked>
+				<br>
+				<input type="radio" id="espaiEstudiantsN" name="espaiServidorEstSN" value="N" checked>
+			</div>
+			<div class="col-2 align-self-center">
+				<input type="number" name="mBEspaiServidorProf" class="form-control espai-disc"
+					value="0" readonly>
+				<input type="number" name="mBEspaiServidorEst" class="form-control espai-disc"
+					value="0" readonly>
+			</div>
+			<div class="col-3 align-self-center trimestres-espai">
+				<div class="row">
+					<div class="col-4 p-0">
+						<input name="trimEspaiDisc1SN" type="checkbox" class="form-control" value="S"
+							disabled>
+					</div>
+					<div class="col-4 p-0">
+						<input name="trimEspaiDisc2SN" type="checkbox" class="form-control" value="S"
+							disabled>
+					</div>
+					<div class="col-4 p-0">
+						<input name="trimEspaiDisc3SN" type="checkbox" class="form-control" value="S"
+							disabled>
+					</div>
+				</div>
+			</div>
+		</div>
+		<span class="info-form-error info-espi-demanat" data-th-text="#{formulari.espai.error}"
+			hidden></span>
+		<br>
+		<div class="row observacions-espai">
+			<div class="col-2 align-self-center">
+				<label class="col-form-label font-weight-bold"
+					data-th-text="#{formulari.label.observacions}"></label>
+			</div>
+			<div class="col-10 align-self-center">
+				<textarea id="observacionsEspai" name="observacionsEspai"></textarea>
+			</div>
+		</div>
+	</div>
+<!--	
 	<h5 th:if="${peticioEspaiDiscForm.codPeticio == 0}" class="card-header" data-th-text="#{formulari.titol.requeriments.espai}"></h5>
 	<div class="card-body">
 		<div class="row espai-head font-weight-bold">
@@ -119,4 +208,5 @@
 			</div>
 		</div>
 	</div>
+-->
 </div>
