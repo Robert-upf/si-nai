@@ -27,11 +27,11 @@
 					<h5 class="card-header" data-th-text="#{formulari.titol.assig.edifici}"></h5>
 					<div class="card-body">
 						<div class="row">
-							<div class="col-auto">
+							<div class="col-sm-12 col-md-6 col-lg-4">
 								<label for="assignaturaSearch" class="col-form-label is-required"
 									data-th-text="#{formulari.label.cerca.assig}"></label>
 							</div>
-							<div class="col-auto">
+							<div class="col-6 col-md-3">
 								<input id="assignaturaSearch" type="text" class="form-control" tabindex="1">
 								<span class="info-form-error info-cerca-assig"
 									data-th-text="#{formulari.no.assignatures.trobades}" hidden></span>
@@ -41,49 +41,49 @@
 								<span class="info-form-error info-assig-requerit"
 									data-th-text="#{formulari.assignatura.requerida}" hidden></span>
 							</div>
-							<div class="col-auto">
+							<div class="col-6 col-md-3">
 								<button id="cercaAssigBtn" class="btn btn-success" th:data-url="@{/assignatura/cerca}"
 									tabindex="2" data-th-text="#{formulari.cerca.assignatura.button}"></button>
 							</div>
 						</div>
 						<div class="row assig-appear">
-							<div class="col-2">
+							<div class="col-3 col-md-2">
 								<label for="cod-assignatura" class="col-form-label font-weight-bold"
 									data-th-text="#{formulari.label.codi}"></label>
 							</div>
-							<div class="col-auto">
+							<div class="col-9 align-self-center">
 								<span id="cod-assignatura"></span>
 							</div>
 						</div>
 						<div class="row assig-appear">
-							<div class="col-2">
+							<div class="col-3 col-md-2">
 								<label for="assignatura" class="col-form-label font-weight-bold"
 									data-th-text="#{formulari.label.assig}"></label>
 							</div>
-							<div class="col-auto">
+							<div class="col-9 align-self-center">
 								<span id="desc-assignatura"></span>
 							</div>
 						</div>
 						<div class="row assig-appear">
-							<div class="col-2">
+							<div class="col-3 col-md-2">
 								<label class="col-form-label font-weight-bold"
 									data-th-text="#{formulari.label.centre}"></label>
 							</div>
-							<div class="col-auto">
+							<div class="col-9 align-self-center">
 								<span id="centre-assignatura"></span>
 							</div>
 						</div>
 						<div class="row assig-appear">
-							<div class="col-2">
+							<div class="col-3 col-md-2">
 								<label class="col-form-label font-weight-bold"
 									data-th-text="#{formulari.label.estudi}"></label>
 							</div>
-							<div class="col-auto">
+							<div class="col-9 align-self-center">
 								<span id="estudi-assignatura"></span>
 							</div>
 						</div>
-						<div class="row g-3 align-items-center">
-							<div class="col-auto">
+						<div class="row align-items-center">
+							<div class="col-5 col-sm-6 col-lg-4">
 								<label for="edificiAssig" class="col-form-label font-weight-bold is-required"
 									data-th-text="#{formulari.label.edificiAssig}"></label>
 							</div>
@@ -123,7 +123,7 @@
 					<div id="professors" class="card-body" th:data-url="@{/cercadorUsuaris/cercaDirectori}">
 						<span class="info-form-error info-llista-professors"
 							data-th-text="#{formulari.no.professors.afegits}" hidden></span>
-						<div class="row professor-head font-weight-bold">
+						<div class="row professor-head font-weight-bold d-none d-lg-flex">
 							<div class="col-3 nom-professor" data-th-text="#{formulari.label.nom.professor}"></div>
 							<div class="col-1 nis-professor p-0" data-th-text="#{formulari.label.nis.usuari}"></div>
 							<div class="col-2 telefon-professor" data-th-text="#{formulari.label.telefon.professor}">
@@ -132,23 +132,25 @@
 							</div>
 							<div class="col-3 email-professor" data-th-text="#{formulari.label.email.professor}"></div>
 						</div>
-						<div class="row professor">
-							<div class="col-3 nom-professor align-self-center"><span
-									data-th-text="${dadesProf.nomComplet}"></span><input name="lNomProfessor"
-									type="text" class="form-control d-none" data-th-value="${dadesProf.nomComplet}">
-							</div>
-							<div class="col-1 nis-professor align-self-center p-0"><span
-									data-th-text="${dadesProf.nis}"></span><input name="lNisProfessor" type="text"
-									class="form-control d-none" data-th-value="${dadesProf.nis}"></div>
-							<div class="col-2 telefon-professor align-self-center"><input name="lTelefonProfessor"
-									type="text" class="form-control" data-th-value="${dadesProf.telefon}"></div>
-							<div class="col-2 despatx-professor align-self-center"><input name="lDespatxProfessor"
-									type="text" class="form-control" data-th-value="${dadesProf.despatx}"></div>
-							<div class="col-3 email-professor align-self-center"><input name="lEmailProfessor"
-									type="email" class="form-control" data-th-value="${dadesProf.eMail}"></div>
-							<div class="col-1 nis-professor align-self-center"><button
-									class="btn btn-primary eliminarProfessorBtn"
-									data-th-text="#{formulari.eliminar.professor.button}"></button></div>
+						<div class="row professor pt-3 pb-3">
+							<div th:replace="formulariNai/fragments/responsive :: campProfe(false, '3', 'nom-professor', 'formulari.label.nom.professor', '__${dadesProf.nomComplet}__', 'lNomProfessor')"></div>
+
+							<div th:replace="formulariNai/fragments/responsive :: campProfe(false, '1', 'nis-professor', 'formulari.label.nis.usuari', '__${dadesProf.nis}__', 'lNisProfessor')"></div>
+
+							<div th:replace="formulariNai/fragments/responsive :: campProfe(true, '2', 'telefon-professor', 'formulari.label.telefon.professor', '__${dadesProf.telefon}__', 'lTelefonProfessor')"></div>
+
+							<div th:replace="formulariNai/fragments/responsive :: campProfe(true, '2', 'despatx-professor', 'formulari.label.despatx.professor', '__${dadesProf.despatx}__', 'lDespatxProfessor')"></div>
+
+							<div th:replace="formulariNai/fragments/responsive :: campProfe(true, '3', 'email-professor', 'formulari.label.email.professor', '__${dadesProf.eMail}__', 'lEmailProfessor')"></div>
+
+							<div class="col-12 col-lg-1 align-self-center pb-2 pt-0 p-0">
+								<div class="row">
+									<div class="col-4 p-0">
+										<button class="btn btn-primary eliminarProfessorBtn" data-th-text="#{formulari.eliminar.professor.button}"></button>
+									</div>
+								</div>
+							</div>														
+							
 						</div>
 					</div>
 					<div class="row pb-3">

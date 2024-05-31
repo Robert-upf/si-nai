@@ -509,6 +509,10 @@ textarea#observacionsProgr, textarea#observacionsEspai{
 	border-color: rgb(206,212,218);
 }
 
+/* Cebrat en files de professors */
+.professor:nth-child(even) { background:whitesmoke }
+.professor:nth-child(odd) { background:white }
+
 /* Cebrat en files de programari */
 .programari-zebrat:nth-child(even) { background:whitesmoke }
 .programari-zebrat:nth-child(odd) { background:white}
