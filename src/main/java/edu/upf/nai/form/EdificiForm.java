@@ -12,10 +12,10 @@ import lombok.Setter;
 
 @Getter
 @Setter
-public class EdificisForm implements Serializable {
+public class EdificiForm implements Serializable {
 	
 	private static final long serialVersionUID = 1L;
-	private Integer codEdific;
+	private Integer codEdifici;
 	private String  desc_edifici;
 	private String  correu;
 	private String  visibleSN;
