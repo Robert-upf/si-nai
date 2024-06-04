@@ -31,14 +31,14 @@ Oauth:
   clientRegistrationId: si-nai
   scopeDirectori: api-directori/read
   scopeIdentitat: api-identitat/cerca-persones
-  scopeNotifications: api-events/notificacions  
-  tokenUri: https://apps-pro-user-pool.auth.eu-west-1.amazoncognito.com/oauth2/token
+  scopeNotifications: api-events/notificacions
+  tokenUri: https://apps-pro-user-pool.auth.eu-west-1.amazoncognito.com//oauth2/token
   
 api-urls:
-  uriDirectori: https://e1dkkj7r21.execute-api.eu-west-1.amazonaws.com/pro/persones/dadesdirectori/
-  uriCercaPerNom: https://gh9ovrye7l.execute-api.eu-west-1.amazonaws.com/pro/personal
-  uriCercaPerNis: https://gh9ovrye7l.execute-api.eu-west-1.amazonaws.com/pro/personal/
-  uriNotification: https://ihsmdomnee.execute-api.eu-west-1.amazonaws.com/pro/notificacio          
+  uriDirectori: https://yrloovka61.execute-api.eu-west-1.amazonaws.com/pro/persones/dadesdirectori/ 
+  uriCercaPerNom: https://ychv0128mk.execute-api.eu-west-1.amazonaws.com/pro/personal
+  uriCercaPerNis: https://ychv0128mk.execute-api.eu-west-1.amazonaws.com/pro/personal/
+  uriNotification: https://v9wgbum6ii.execute-api.eu-west-1.amazonaws.com/notificacio
   
 # ------------------------------
 # Configuració enviament correus 
