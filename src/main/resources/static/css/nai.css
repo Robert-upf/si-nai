@@ -510,12 +510,12 @@ textarea#observacionsProgr, textarea#observacionsEspai{
 }
 
 /* Cebrat en files de professors */
-.professor:nth-child(even) { background:whitesmoke }
-.professor:nth-child(odd) { background:white }
+.professor:nth-child(even) { background:#e0e0e0 }
+.professor:nth-child(odd) { background:whitesmoke }
 
 /* Cebrat en files de programari */
-.programari-zebrat:nth-child(even) { background:whitesmoke }
-.programari-zebrat:nth-child(odd) { background:white}
+.programari-zebrat:nth-child(even) { background:#e0e0e0 }
+.programari-zebrat:nth-child(odd) { background:whitesmoke}
 
 /* Efecte per veure que s'ha afegit informació */ 
 .appear {

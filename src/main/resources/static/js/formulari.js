@@ -261,19 +261,13 @@ function afegirProfessor(dadesProfessor) {
 	var telefon = dadesProfessor.telefon;
 	var despatx = dadesProfessor.despatx;
 	var email = dadesProfessor.email;
-	var nouProfessor = $('<div class="row professor pt-3 pb-3">' +
+	var nouProfessor = $('<div class="row professor pt-3 pb-2 pr-lg-3">' +
 		'<div class="col-12 col-lg-3 nom-professor align-self-center pb-2"><div class="row"><div class="col-4 d-lg-none font-weight-bold align-self-center">Cognoms, Nom</div><div class="col-8 col-lg-12 d-lg-flex p-0 align-self-center"><span></span><input name="lNomProfessor"	type="text" class="form-control d-none" value=""></div></div></div>' +
 		'<div class="col-12 col-lg-1 nis-professor align-self-center pb-2"><div class="row"><div class="col-4 d-lg-none font-weight-bold align-self-center">NIS</div><div class="col-8 col-lg-12 d-lg-flex p-0 align-self-center"><span></span><input name="lNisProfessor" type="text" class="form-control d-none" value=""></div></div></div>' +
 		'<div class="col-12 col-lg-2 telefon-professor align-self-center pb-2"><div class="row"><div class="col-4 d-lg-none font-weight-bold align-self-center">Telèfon</div><div class="col-8 col-lg-12 d-lg-flex p-0 align-self-center"><input name="lTelefonProfessor" type="text" class="form-control" value=""></div></div></div>' +
 		'<div class="col-12 col-lg-2 despatx-professor align-self-center pb-2"><div class="row"><div class="col-4 d-lg-none font-weight-bold align-self-center">Despatx</div><div class="col-8 col-lg-12 d-lg-flex p-0 align-self-center"><input name="lDespatxProfessor" type="text" class="form-control" value=""></div></div></div>' +
 		'<div class="col-12 col-lg-3 email-professor align-self-center pb-2"><div class="row"><div class="col-4 d-lg-none font-weight-bold align-self-center">Adreça electrònica</div><div class="col-8 col-lg-12 d-lg-flex p-0 align-self-center"><input name="lEmailProfessor" type="text" class="form-control" value=""></div></div></div>' +
-		'<div class="col-12 col-lg-1 align-self-center pb-2 pt-0 p-0"><div class="row"><div class="col-4 p-0"><button class="btn btn-primary eliminarProfessorBtn">Eliminar</button></div></div></div>' +     
-//		'<div class="col-3 nom-professor align-self-center"><span></span><input name="lNomProfessor" type="text" class="form-control d-none" value=""></div>' +
-//		'<div class="col-1 v-professor align-self-center p-0"><span></span><input name="lNisProfessor" type="text" class="form-control d-none" value=""></div>' +
-//		'<div class="col-2 telefon-professor align-self-center"><input name="lTelefonProfessor" type="text" class="form-control"></div>' +
-//		'<div class="col-2 despatx-professor align-self-center"><input name="lDespatxProfessor" type="text" class="form-control"></div>' +
-//		'<div class="col-3 email-professor align-self-center"><input name="lEmailProfessor" type="text" class="form-control"></div>' +
-//		'<div class="col-1 nis-professor align-self-center"><button class="btn btn-primary eliminarProfessorBtn">Eliminar</button></div>' +
+		'<div class="col-12 col-lg-1 align-self-center pb-2 pt-0 pl-4 pl-lg-0 pl-xl-3"><div class="row"><div class="col-4 p-0"><button class="btn btn-primary eliminarProfessorBtn">Eliminar</button></div></div></div>' +     
 		'</div>');
 
 	$(nouProfessor).find(".nom-professor span").text(nom);
@@ -297,7 +291,10 @@ $("body").on("click", ".eliminarProfessorBtn",
 			// I mostrem missatge informatiu
 			$(".info-llista-professors").removeAttr("hidden");
 		}
-		$(this).parent().parent().remove();
+		indexBtn = $(this).index('.eliminarProfessorBtn');
+		console.info("INDEX: " + indexBtn);
+		//$(this).parent().parent().remove();
+		$(".professor").get(indexBtn).remove();
 	});
 
 
