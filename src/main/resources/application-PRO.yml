@@ -16,8 +16,34 @@ spring:
         ssl: true
     datasource:
       driver-class-name: org.postgresql.Driver
-      jdbc-url: jdbc:postgresql://pre-aurora-pg.cluster-crydberte7np.eu-west-1.rds.amazonaws.com:5432/preavaldoval
+      jdbc-url: jdbc:postgresql://pro-aurora-pg.cluster-crydberte7np.eu-west-1.rds.amazonaws.com:5432/pronai
       username: ${ENVDBUSUARI}
       password: ${ENVDBCLAU}
       hikari:
         maximumPoolSize: 5
+        
+# -----------------
+# Crides contra AWS 
+# ----------------
+Oauth:
+  clientID: ${OAUTHCLIENTID}
+  secretID: ${OAUTHCLIENTSECRET}
+  clientRegistrationId: si-nai
+  scopeDirectori: api-directori/read
+  scopeIdentitat: api-identitat/cerca-persones
+  scopeNotifications: api-events/notificacions  
+  tokenUri: https://apps-pro-user-pool.auth.eu-west-1.amazoncognito.com/oauth2/token
+  
+api-urls:
+  uriDirectori: https://e1dkkj7r21.execute-api.eu-west-1.amazonaws.com/pro/persones/dadesdirectori/
+  uriCercaPerNom: https://gh9ovrye7l.execute-api.eu-west-1.amazonaws.com/pro/personal
+  uriCercaPerNis: https://gh9ovrye7l.execute-api.eu-west-1.amazonaws.com/pro/personal/
+  uriNotification: https://ihsmdomnee.execute-api.eu-west-1.amazonaws.com/pro/notificacio          
+  
+# ------------------------------
+# Configuració enviament correus 
+# ------------------------------
+correu:
+  source: NAI
+  detailType: AltaNotificacio
+  templateConfirmacioPeticio: ConfirmacioPeticioNAI         
