@@ -2,7 +2,6 @@ package edu.upf.nai.enums;
 
 public enum EdificisEnum {
 	
-	//EDIFICIS_HTML("mantEdificis");
 	EDI_FORM("manteniments/edificis/edificiForm"),
     EDI_FILA("manteniments/edificis/edificiFila");
 	
