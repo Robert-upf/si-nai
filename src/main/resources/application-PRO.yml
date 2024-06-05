@@ -32,7 +32,7 @@ Oauth:
   scopeDirectori: api-directori/read
   scopeIdentitat: api-identitat/cerca-persones
   scopeNotifications: api-events/notificacions
-  tokenUri: https://apps-pro-user-pool.auth.eu-west-1.amazoncognito.com//oauth2/token
+  tokenUri: https://apps-pro-user-pool.auth.eu-west-1.amazoncognito.com/oauth2/token
   
 api-urls:
   uriDirectori: https://yrloovka61.execute-api.eu-west-1.amazonaws.com/pro/persones/dadesdirectori/ 
