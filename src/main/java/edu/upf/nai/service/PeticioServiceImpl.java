@@ -58,4 +58,10 @@ public class PeticioServiceImpl implements PeticioService {
 		peticioRepository.delete(peticio);
 		
 	}
+	
+	@Override
+	public Integer countPerEdifici(Integer codEdifici) {
+		return peticioRepository.countByCodEdifici(codEdifici);
+	}
+	
 }

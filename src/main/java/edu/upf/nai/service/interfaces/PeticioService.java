@@ -18,5 +18,7 @@ public interface PeticioService {
     public Peticio guardarPeticio(Peticio peticio);
     
     public void eliminarPeticio(Peticio peticio);
+    
+    public Integer countPerEdifici(Integer codEdifici);
 
 }

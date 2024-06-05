@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import edu.upf.nai.model.Edifici;
+import edu.upf.nai.model.SistemaOperatiu;
 import edu.upf.nai.repository.EdificiRepository;
 import edu.upf.nai.service.interfaces.EdificiService;
  
@@ -38,5 +39,19 @@ public class EdificiServiceImpl implements EdificiService {
 	public List<Edifici> getEdificisVisibles(String visibleSn) {
 		return edificiRepository.findByVisibleSn(visibleSn);
 	}
- 
+	
+	@Override
+	public Edifici cercarEdificiPerDescricpioIgnoreCase(String descEdifici) {
+		return edificiRepository.findOneByDescEdificiIgnoreCase(descEdifici);
+	}
+	
+	@Override
+	public Edifici guardarEdifici(Edifici edifici) {
+		return edificiRepository.save(edifici);
+	}
+		
+	@Override
+	public void eliminarEdifici(Edifici edifici) {
+		edificiRepository.delete(edifici);
+	}
 }
