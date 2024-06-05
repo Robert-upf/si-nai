@@ -136,7 +136,7 @@ public class EnviarCorreuController {
 		
 		String professors = "";
 		for (Professor professor : lProfPet) {
-			professors += professor.getNomComplet() + " (" + professor.getNis() + ")<br/>";
+			professors += professor.getNomComplet() + " (" + professor.getNis() + ") - " + professor.getCorreu() + "<br/>";
 		}
 
 		String programari = "";
@@ -187,9 +187,10 @@ public class EnviarCorreuController {
 		extraInfo.put("peticio", cod_peticio);
 		body.setExtraInfo(extraInfo);
 		
-
+		log.debug("--------------> Abans d'enviar correu.");
 		String resposta = webClient.post().uri(apiUrlsProperties.getUriNotification())
 		.attributes(ServerOAuth2AuthorizedClientExchangeFilterFunction.clientRegistrationId(oauthProperties.getClientRegistrationId()))
 		.bodyValue(body).retrieve().bodyToMono(String.class).block();
+		log.debug("--------------> Després d'enviar correu. Resposta: " + resposta);
 	}
 }
