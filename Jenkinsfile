@@ -70,7 +70,7 @@ pipeline {
     }
 	stage('Docker') {
 	  when {
-				anyOf { branch 'integracio'; branch 'feature/*' }
+				anyOf { branch 'integracio'; branch 'release/*' }
 			}
 		steps {
 			echo 'Starting to build docker image'
@@ -85,7 +85,7 @@ pipeline {
   
 	stage('Kubernetes') {
 					when {
-						anyOf { branch 'integracio'; branch 'feature/*' }
+						anyOf { branch 'integracio'; branch 'release/*' }
 					}
           steps {
               echo 'Stage Kubernetes: creant el pod'
@@ -98,7 +98,7 @@ pipeline {
       }
 	stage('Post-deploy') {
          when {
-			anyOf { branch 'integracio'; branch 'feature/*' }
+			anyOf { branch 'integracio'; branch 'release/*' }
 		}		  
 		  steps {
               echo 'Stage Post-deploy: comprovem si deploy OK'
