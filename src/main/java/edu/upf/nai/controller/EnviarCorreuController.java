@@ -187,10 +187,10 @@ public class EnviarCorreuController {
 		extraInfo.put("peticio", cod_peticio);
 		body.setExtraInfo(extraInfo);
 		
-		log.debug("--------------> Abans d'enviar correu.");
+		log.warn("--------------> Abans d'enviar correu.");
 		String resposta = webClient.post().uri(apiUrlsProperties.getUriNotification())
 		.attributes(ServerOAuth2AuthorizedClientExchangeFilterFunction.clientRegistrationId(oauthProperties.getClientRegistrationId()))
 		.bodyValue(body).retrieve().bodyToMono(String.class).block();
-		log.debug("--------------> Després d'enviar correu. Resposta: " + resposta);
+		log.warn("--------------> Després d'enviar correu. Resposta: " + resposta);
 	}
 }
