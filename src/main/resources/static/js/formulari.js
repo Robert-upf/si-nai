@@ -292,8 +292,6 @@ $("body").on("click", ".eliminarProfessorBtn",
 			$(".info-llista-professors").removeAttr("hidden");
 		}
 		indexBtn = $(this).index('.eliminarProfessorBtn');
-		console.info("INDEX: " + indexBtn);
-		//$(this).parent().parent().remove();
 		$(".professor").get(indexBtn).remove();
 	});
 
