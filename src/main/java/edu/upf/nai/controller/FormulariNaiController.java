@@ -172,8 +172,16 @@ public class FormulariNaiController {
     		eliminarEntitats(cod_peticio);
     	}
     	
-    	// Enviem el missatge de confirmació als professors responsables
-    	enviarCorreu.confirmacioPeticio(cod_peticio);
+    	// Enviem el missatge de confirmació a l'usuari que ha emplenat el formulari
+    	// i a la bústia de correu d'informàtica de l'edifici en qüestió
+    	if(novaPeticio.equals("s")) {
+	    	try {
+	    		enviarCorreu.confirmacioPeticio(cod_peticio);	
+	    	}catch(Exception e) {
+	    		novaPeticio = "em";
+	    	}
+    	}
+    	
     	
     	// Redirigm a la vista de nova petició
     	String urlToRedirect = serverProperties.getServlet().getContextPath() + "/formNai";
