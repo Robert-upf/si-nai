@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+
+<form id="formEditarEdifici" class="form-edit" th:object="${edificiForm}" th:data-id="${edificiForm.codEdifici}" th:action="@{__${urlController}__/editar/__${edificiForm.codEdifici}__}"
+	method="post">
+	
+	<input hidden type="text" class="form-control" th:field="*{codEdifici}" readonly>
+	
+	<div class="form-group">
+		<label for="descEdifici" th:text="#{manteniment.edificis.descripcio}" class="is-required"></label>
+		<input type="text" th:attr="class=${!#fields.hasErrors('descEdifici') ? 'form-control' : 'form-control form-input-error'}" th:field="*{descEdifici}">
+		<span class="info-form-error" th:if="${#fields.hasErrors('descEdifici')}" th:errors="*{descEdifici}"></span>
+	</div>
+	
+	<div class="form-group">
+		<label for="correu" th:text="#{manteniment.edificis.correu}" class="is-required"></label>
+		<input type="text" th:attr="class=${!#fields.hasErrors('correu') ? 'form-control' : 'form-control form-input-error'}" th:field="*{correu}">
+		<span class="info-form-error" th:if="${#fields.hasErrors('correu')}" th:errors="*{correu}"></span>
+	</div>
+		
+	<div class="form-group">
+		<label for="visibleSN" th:text="#{manteniment.edificis.visible}"></label>
+		<select th:attr="class=${!#fields.hasErrors('visibleSN') ? 'form-control' : 'form-control form-input-error'}" th:field="*{visibleSN}">
+			<option value="N" th:text="#{opcioSN.no}" th:selected="${edificiForm.visibleSN == 'N'}"></option>
+			<option value="S" th:text="#{opcioSN.si}" th:selected="${edificiForm.visibleSN == 'S'}"></option>
+		</select>
+		<span class="info-form-error" th:if="${#fields.hasErrors('visibleSN')}" th:errors="*{visibleSN}"></span>
+	</div>
+</form>
+
+</html>

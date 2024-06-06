@@ -42,5 +42,6 @@ public interface PeticioRepository extends JpaRepository<Peticio, Integer> {
     @Transactional(readOnly = true)
     public Integer countByCodCurs(@Param("codCurs") Integer codCurs);
 	
-	
+    @Transactional(readOnly = true)
+    public Integer countByCodEdifici(@Param("codEdifici") Integer codEdifici);
 }

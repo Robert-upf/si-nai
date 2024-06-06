@@ -25,5 +25,8 @@ public interface EdificiRepository extends JpaRepository< Edifici, Integer> {
     
     @Transactional(readOnly = true)
     public List<Edifici> findByVisibleSn(@Param("visibleSn") String visibleSn);
+    
+    @Transactional(readOnly = true)
+    public Edifici findOneByDescEdificiIgnoreCase(@Param("descEdifici") String descEdifici);
      
 }

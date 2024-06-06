@@ -12,11 +12,11 @@ import lombok.Setter;
 
 @Getter
 @Setter
-public class EdificisForm implements Serializable {
+public class EdificiForm implements Serializable {
 	
 	private static final long serialVersionUID = 1L;
-	private Integer codEdific;
-	private String  desc_edifici;
+	private Integer codEdifici;
+	private String  descEdifici;
 	private String  correu;
 	private String  visibleSN;
 	@DateTimeFormat (pattern="yyyy-MM-dd") 

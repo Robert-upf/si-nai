@@ -1,0 +1,6 @@
+<tr th:fragment="edificiFila" th:data-id="${edifici.codEdifici}">
+	<td th:text="${edifici.descEdifici}"></td>
+	<td th:text="${edifici.correu}"></td>
+	<td th:text="${edifici.visibleSn}" class="align-content-center"></td>
+	<td th:replace="manteniments/fragments/botonsOpcions :: botonsOpcions(urlController='__${urlController}__',id=__${edifici.codEdifici}__)"></td>
+</tr>
