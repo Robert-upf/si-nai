@@ -1,5 +1,7 @@
 package edu.upf.nai.controller;
  
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 
 import javax.persistence.EntityManager;
@@ -8,6 +10,7 @@ import javax.validation.Valid;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.MessageSource;
+import org.springframework.core.env.Environment;
 import org.springframework.stereotype.Controller;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.BindingResult;
@@ -20,11 +23,14 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
 
 import edu.upf.nai.enums.PeticioEnum;
+import edu.upf.nai.enums.UtilsEnum;
+import edu.upf.nai.form.CorreusPeticioForm;
 import edu.upf.nai.form.PeticioEspaiDiscForm;
 import edu.upf.nai.model.Peticio;
+import edu.upf.nai.model.Professor;
 import edu.upf.nai.model.utils.PeticioLlistat;
 import edu.upf.nai.service.interfaces.PeticioService;
-import edu.upf.nai.service.interfaces.SistemaOperatiuService;
+import edu.upf.nai.service.interfaces.ProfessorService;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
@@ -42,7 +48,10 @@ public class PeticioController {
 	private MessageSource messageSource;	
 	
 	@Autowired
-	private SistemaOperatiuService sistemaOperatiuService;
+	private ProfessorService professorService;
+	
+	@Autowired
+	private EnviarCorreuController enviarCorreuController;
 		
     @GetMapping("/veure")
     public ModelAndView inici(@RequestParam Integer codPeticio) {
@@ -155,4 +164,63 @@ public class PeticioController {
 	    	
 	    }
 	}
+    @GetMapping("/obtenir-correus/{id}")
+    public ModelAndView obtenirCorreus(@PathVariable Integer id) {
+ 	
+    	CorreusPeticioForm correusPeticioForm = new CorreusPeticioForm();
+    	correusPeticioForm.setCodPeticio(id);
+ 	
+		correusPeticioForm.setLCorreuElectronic(getCorreusPeticio(id));
+		
+    	ModelAndView vista = new ModelAndView(PeticioEnum.CORREUS_FORM.getView());
+    	vista.addObject("urlController", "/peticio");
+      	vista.addObject("correusPeticioForm",correusPeticioForm);
+    	
+    	return vista;
+    }    
+
+
+    @PostMapping("/reenviar-missatge/{id}")
+    public ModelAndView reenviarMissatge(@PathVariable Integer id, @Valid CorreusPeticioForm correusPeticioForm, BindingResult bindingResult, Locale locale) {
+    	// Validem el formulari, en aquest cas que hi hagi mínim una adreça
+    	if (bindingResult.hasErrors()){
+    		// En aquest cas no tenim correus selccionat, així que passem al formulari els correus possibles
+    		correusPeticioForm.setLCorreuElectronic(getCorreusPeticio(id));
+    		
+    		ModelAndView vista = new ModelAndView(PeticioEnum.CORREUS_FORM.getView());
+        	vista.addObject("urlController", "/peticio");
+          	vista.addObject("correusPeticioForm",correusPeticioForm);
+        	return vista;
+        }else {
+        	// Enviem els missatges
+        	ModelAndView vista = new ModelAndView(UtilsEnum.MISSATGE_INFORMATIU.getView());        	
+        	try {
+        		enviarCorreuController.confirmacioPeticio(id, correusPeticioForm.getLCorreuElectronic());
+        		vista.addObject("missatge", "peticio.reenviament.correu.correcte");	
+        	}catch(Exception e) {
+        		vista.addObject("missatge", "peticio.reenviament.correu.error");
+        	}
+
+    		return vista;
+        }
+    }
+    
+    private List<String> getCorreusPeticio(Integer codPeticio){
+    	List<String> lCorreus = new ArrayList<String>();
+    	
+    	// Obtenim els professors de la petició
+    	List<Professor> lProfPet = professorService.cercarProfessorPerCodPeticio(codPeticio);
+    	
+    	// Afegim els correus dels professors a la llista de correus
+		for (Professor professor : lProfPet) {
+			lCorreus.add(professor.getCorreu());
+		}
+    			
+		// Afegim el correu corresponent a l'edifici de la petició
+		Peticio peticio = peticioService.cercarPeticioPerCodPeticio(codPeticio);
+		lCorreus.add(peticio.getEdifici().getCorreu());
+		
+		return lCorreus;
+    }
+    
 }

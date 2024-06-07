@@ -1,0 +1,19 @@
+<form id="correusPeticioForm" class="form-edit" th:object="${correusPeticioForm}" th:data-id="${correusPeticioForm.codPeticio}" th:action="@{__${urlController}__/reenviar-missatge/__${correusPeticioForm.codPeticio}__}"
+	method="post">
+	<input hidden type="text" class="form-control" th:field="*{codPeticio}" readonly>
+	
+	<div class="form-group">
+		<label for="lCorreuElectronic" th:text="#{peticio.seleciona.correus.reenviar}" class="is-required"></label>
+		<th:block th:each="correuElectronic : *{lCorreuElectronic}">
+			<div th:attr="class=${!#fields.hasErrors('lCorreuElectronic') ? 'row' : 'row form-input-error'}">
+				<div class="col-1 p-0 align-self-center">
+					<input name="lCorreuElectronic" data-th-value="${correuElectronic}" type="checkbox" class="form-control" checked>
+				</div>
+				<div class="col-auto p-0">
+					<span data-th-text="${correuElectronic}"></span>
+				</div>
+			</div>
+		</th:block>
+		<span class="info-form-error" th:if="${#fields.hasErrors('lCorreuElectronic')}" th:uerrors="*{lCorreuElectronic}"></span>
+	</div>
+</form>

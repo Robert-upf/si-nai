@@ -204,6 +204,8 @@ public class LlistatController {
     	ModelAndView vista = new ModelAndView(LlistatEnum.LLISTAT_INICI.getView());
     	vista.addObject("titol","llistat.formularis.titol");
     	vista.addObject("tipusLlistat","formularis");
+    	//( Passem l'acció per fer-la servir en el modal
+    	vista.addObject("accio", "reenviar.correu");
     	vista.addObject("lCursos", lCursos);
     	vista.addObject("lEdificis", lEdificis);
 
@@ -224,6 +226,8 @@ public class LlistatController {
 		
 		ModelAndView vista = new ModelAndView(LlistatEnum.LLISTAT_FORMULARIS_FILTRAT.getView());
     	vista.addObject("lPeticio", lPeticio);
+    	// Passem la url del controller que farà falta per l'edició
+    	vista.addObject("urlController", "/peticio");
     	// Passem el codEdifici per saber si hem de mostrat la columna Edific
     	vista.addObject("codEdifici", codEdifici);
 

@@ -16,6 +16,11 @@ $(document).ready(function() {
 // mentre que es genera la DataTable
 $("#llistatEntitats .card-body").prepend(loadingImg);
 
+
+//---------------------------------------//
+// ---- Manteniments: Alta i Edició ---- //
+//---------------------------------------//
+
 $("body").on("click",".editar-btn, .alta-btn", function(){
 		if($(this).hasClass("editar-btn")){
 			$("#editarModalEditLabel").css("visibility","visible");
@@ -37,6 +42,7 @@ $("body").on("click",".editar-btn, .alta-btn", function(){
 			$("#modalEditar .modal-body").html(data);
 		});		
 });
+
 
 /*
 $("body").on("click", "#testMail", function(){
@@ -123,6 +129,9 @@ $("body").on("click", "#guardarEntitatbtn", function(){
 		});
 });
 
+//----------------------------------//
+// ---- Manteniments: Eliminar ---- //
+//----------------------------------//
 
 $("body").on("click", ".eliminar-btn", function(){
 		var url = $(this).attr("data-url");
@@ -140,7 +149,7 @@ $("body").on("click", "#eliminarEntitatBtn", function(){
 		$.ajax({
 			type: 'DELETE',
 			headers: {'X-CSRF-TOKEN': token},
-			url: url,			
+			url: url,
 			success: function(data) {
 				$("#modalEsborrar").modal("toggle");
 
@@ -164,8 +173,48 @@ $("body").on("click", "#eliminarEntitatBtn", function(){
 		});
 });
 
+//-------------------//
+// ---- Accions ---- //
+//-------------------//
 
-$("#modalEsborrar").on("hidden.bs.modal", function () {
+$("body").on("click",".accio-btn", function(){
+		var id = $(this).attr("data-id");
+		$("tr[data-id='"+ id +"'").addClass("filaDestacada");
+		var url = $(this).attr("data-url");
+		$("#modalAccio .modal-body").html(loadingImg);
+		$.get(url, function(data){
+			$("#modalAccio .modal-body").html(data);
+		});		
+});
+
+$("body").on("click", "#accioEntitatBtn", function(){
+		$(".appear").removeClass("appear");
+		let token = document.querySelector("meta[name='_csrf']").content;
+		var url = $(".form-edit").attr("action");
+		var formData = $('.form-edit').serialize();
+		console.info(formData);
+		$.ajax({
+			type: 'POST',
+			headers: {'X-CSRF-TOKEN': token},
+			url: url,
+	       	data: formData,
+			success: function(data) {
+				if($(data).filter("form").length == 1){
+					 // El formulari té errors
+					$("#modalAccio .modal-body").html(data);
+				}else{
+					$("#modalAccio").modal("toggle");
+					$("#modalMissatgeAccio .modal-body").html(data);
+					$("#modalMissatgeAccio").modal("toggle");
+				}
+			}
+		});
+});
+//-------------------//
+
+
+
+$("#modalEsborrar, #modalAccio").on("hidden.bs.modal", function () {
     $(".filaDestacada").removeClass("filaDestacada");
 });
 
