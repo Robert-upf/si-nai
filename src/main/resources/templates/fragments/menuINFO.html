@@ -7,7 +7,8 @@
 	<div th:fragment="menu">	 
 		<div id="sidebar">
 		<ul>
-			<li><a href="/formNecAulInf" th:href="@{/formNai}" th:title="#{menu.opcio.formulari}" th:text="#{menu.opcio.formulari}"></a></li>
+			<li><a th:href="@{/}" th:title="#{menu.opcio.nai}" th:text="#{menu.opcio.nai}"></a></li>
+			<li><a th:href="@{/formNai}" th:title="#{menu.opcio.formulari}" th:text="#{menu.opcio.formulari}"></a></li>
 			<li>
 				<a href="#llistats-collapse" data-toggle="collapse" th:title="#{menu.opcio.llistats}"><span th:text="#{menu.opcio.llistats}"></span><span class="oi oi-chevron-bottom float-right"></span></a>
 				<ul id="llistats-collapse" class="list-unstyled collapse">
