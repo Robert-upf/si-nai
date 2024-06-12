@@ -1,0 +1,30 @@
+<div th:fragment="formCercaUsuaris(perfil,tipus)" id="modalBodyCercausuaris" class="modal-body">
+	<div class="row">
+		<div class="col-auto info-form-error align-self-center">
+			<span data-th-text="#{formulari.info.modal.cerca.usuari}"></span>
+		</div>
+	</div>
+	<div
+		th:replace="formulariNai/fragments/labelMesInput :: labelMesInput(colLabel='col-4', id='usuariSearchNis', label=#{formulari.label.nis.usuari}, colInput='col-8')">
+	</div>
+	<div
+		th:replace="formulariNai/fragments/labelMesInput :: labelMesInput(colLabel='col-4', id='usuariSearchNom', label=#{formulari.label.cerca.usuari.nom}, colInput='col-8')">
+	</div>
+	<div
+		th:replace="formulariNai/fragments/labelMesInput :: labelMesInput(colLabel='col-4', id='usuariSearchCognom1', label=#{formulari.label.cerca.usuari.cognom1}, colInput='col-8')">
+	</div>
+	<div
+		th:replace="formulariNai/fragments/labelMesInput :: labelMesInput(colLabel='col-4', id='usuariSearchCognom2', label=#{formulari.label.cerca.usuari.cognom2}, colInput='col-8')">
+	</div>
+	<div class="row center pb-3">
+		<div class="col-auto align-self-center">
+			<button id="cercaUsuariNisBtn" class="btn btn-success"
+				th:data-url="@{/cercadorUsuaris/cercaIdentitat/__${perfil}__}" tabindex="2"
+				data-th-text="#{formulari.cerca.__${tipus}__.button}"></button>
+			<br>
+			<span class="info-form-error info-cerca-usuaris"
+				data-th-text="#{formulari.no.usuaris.trobats}" hidden></span>
+		</div>
+	</div>
+	<div class="row resultats-cerca"></div>
+</div>

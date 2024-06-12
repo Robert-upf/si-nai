@@ -3,7 +3,7 @@ package edu.upf.nai.config;
 import java.net.InetAddress;
 import java.net.UnknownHostException;
 import java.text.MessageFormat;
- 
+
 import org.jasig.cas.client.validation.Cas20ServiceTicketValidator;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
@@ -16,8 +16,10 @@ import org.springframework.security.config.annotation.authentication.builders.Au
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
+import org.springframework.security.web.csrf.CsrfTokenRepository;
+import org.springframework.security.web.csrf.HttpSessionCsrfTokenRepository;
 import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
- 
+
 import edu.upf.nai.properties.CasProperties;
 import edu.upf.nai.security.CasUserDetailsService;
  
@@ -74,6 +76,13 @@ public class ApplicationSecurity extends WebSecurityConfigurerAdapter {
         return casAuthenticationEntryPoint;
     }
  
+    
+    @Bean
+    public CsrfTokenRepository csrfTokenRepository() {
+        HttpSessionCsrfTokenRepository repository = new HttpSessionCsrfTokenRepository();
+        repository.setHeaderName("X-XSRF-TOKEN");
+        return repository;
+    }
  
     @Override
     protected void configure(AuthenticationManagerBuilder auth)
@@ -91,6 +100,26 @@ public class ApplicationSecurity extends WebSecurityConfigurerAdapter {
                 .antMatchers("/img/**", "/css/**", "/font/**", "/js/**", "/error/**", "/logout", "/actuator/health")
                 .permitAll()
                 .and()
+            .authorizeRequests()  
+                .antMatchers("/llistat/**")
+                .hasAnyAuthority("FO","ADMIN") 
+                .and()         
+            .authorizeRequests()  
+                .antMatchers("/mantCursos/**")
+                .hasAnyAuthority("FO","ADMIN") 
+                .and()
+            .authorizeRequests() 
+                .antMatchers("/mantEdificis/**")
+                .hasAnyAuthority("FO","ADMIN") 
+                .and()
+            .authorizeRequests() 
+                .antMatchers("/mantSO/**")
+                .hasAnyAuthority("FO","ADMIN") 
+                .and()
+            .authorizeRequests() 
+                .antMatchers("/mantUsuaris/**")
+                .hasAnyAuthority("ADMIN") 
+                .and()  
             .authorizeRequests()
                 .antMatchers("/**")
                 .authenticated();
@@ -101,7 +130,17 @@ public class ApplicationSecurity extends WebSecurityConfigurerAdapter {
   
         http.exceptionHandling()
                 .authenticationEntryPoint(casAuthenticationEntryPoint());
- 
+        
+/*        
+        http.authorizeRequests()
+	            .antMatchers("/formNai").permitAll()
+	            .anyRequest().authenticated()
+	            .and()
+	        .formLogin()
+	            .and()
+	        .csrf()
+	            .csrfTokenRepository(csrfTokenRepository());
+*/	            
     }
  
  

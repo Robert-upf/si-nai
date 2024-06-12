@@ -1,29 +1,28 @@
 <!DOCTYPE html>
- 
+
 <html lang="ca" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
- 
-    <head th:replace="fragments/head :: head"> </head>
- 
-      <body>
-      
-      	<div class="container first">  
-			<div class="main-content"> 
-     	
-     			<div th:replace="fragments/header :: header"></div>
- 
-		        <div layout:fragment="content"></div>
-        
-       			<div th:replace="fragments/includesJS :: includesJS"> </div>
-       			
-       			<script data-layout-fragment="customJavascript"></script>
-        
-      		</div>
-      	</div>
-                   
-      </body>
-      
-      <footer>
-  		<div th:replace="fragments/footer :: footer"></div>
-	</footer>  
-       
+
+<head th:replace="fragments/head :: head"> </head>
+
+<body>
+
+	<div class="container first">
+		<div class="main-content">
+
+			<div sec:authorize="hasAnyAuthority('FO','ADMIN')" th:replace="fragments/header :: header"></div>
+
+			<div layout:fragment="content"></div>
+
+			<div th:replace="fragments/includesJS :: includesJS"> </div>
+
+			<script data-layout-fragment="customJavascript"></script>
+
+		</div>
+	</div>
+
+	<footer>
+		<div th:replace="fragments/footer :: footer"></div>
+	</footer>
+</body>
+
 </html>

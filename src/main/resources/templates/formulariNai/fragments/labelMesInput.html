@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<div th:fragment="labelMesInput(colLabel, id, label, colInput)" class="row pb-3">
+	<div th:class="${colLabel + ' align-self-center'}">
+		<label th:for="${id}" class="col-form-label" data-th-text="${label}"></label>
+	</div>
+	<div th:class="${colInput + ' align-self-center'}">
+		<input th:id="${id}" type="text" class="form-control" tabindex="1">
+	</div>
+</div>
+
+</html>

@@ -1,0 +1,54 @@
+<form id="formEditarCurs" class="form-edit" th:object="${cursForm}" th:data-id="${cursForm.codCurs}" th:action="@{__${urlController}__/editar/__${cursForm.codCurs}__}"
+	method="post">
+	<input hidden type="text" class="form-control" th:field="*{codCurs}" readonly>
+	
+	<div class="form-group">
+		<label for="anyAcademic" th:text="#{manteniment.cursos.anyaced}" class="is-required"></label>
+		<input type="text" th:attr="class=${!#fields.hasErrors('anyAcademic') ? 'form-control' : 'form-control form-input-error'}" th:field="*{anyAcademic}">
+		<span class="info-form-error" th:if="${#fields.hasErrors('anyAcademic')}" th:errors="*{anyAcademic}"></span>
+	</div>
+	
+	<div class="form-group">
+		<label for="cursAcademic" th:text="#{manteniment.cursos.cursacade}" class="is-required"></label>
+		<input type="text" th:attr="class=${!#fields.hasErrors('cursAcademic') ? 'form-control' : 'form-control form-input-error'}" th:field="*{cursAcademic}">
+		<span class="info-form-error" th:if="${#fields.hasErrors('cursAcademic')}" th:errors="*{cursAcademic}"></span>
+	</div>
+	
+	<div class="form-group">
+		<label for="cursDefecteSN" th:text="#{manteniment.cursos.defecte}"></label>
+		<select th:attr="class=${!#fields.hasErrors('cursDefecteSN') ? 'form-control' : 'form-control form-input-error'}" th:field="*{cursDefecteSN}">
+			<option value="N" th:text="#{opcioSN.no}" th:selected="${cursForm.cursDefecteSN == 'N'}"></option>
+			<option value="S" th:text="#{opcioSN.si}" th:selected="${cursForm.cursDefecteSN == 'S'}"></option>
+		</select>
+		<span class="info-form-error" th:if="${#fields.hasErrors('cursDefecteSN')}" th:errors="*{cursDefecteSN}"></span>
+	</div>
+	
+	<div class="form-group">
+		<label for="visibleSN" th:text="#{manteniment.cursos.visible}"></label>
+		<select th:attr="class=${!#fields.hasErrors('visibleSN') ? 'form-control' : 'form-control form-input-error'}" th:field="*{visibleSN}">
+			<option value="N" th:text="#{opcioSN.no}" th:selected="${cursForm.visibleSN == 'N'}"></option>
+			<option value="S" th:text="#{opcioSN.si}" th:selected="${cursForm.visibleSN == 'S'}"></option>
+		</select>
+		<span class="info-form-error" th:if="${#fields.hasErrors('visibleSN')}" th:errors="*{visibleSN}"></span>
+	</div>
+	
+	<div class="form-group">
+		<label for="lCodSistemaOperatiu" th:text="#{manteniment.cursos.sistemes.operatius}" class="is-required"></label>
+		<!-- Hem passat a la vista tots els Sistemes operatius però només mostrarem els visibles o els que estiguin assignats -->
+		<th:block th:each="sistemaOperatiu : ${lSistemaOperatiu}">
+			<div th:if="${sistemaOperatiu.visibleSN == 'S' || #lists.contains(cursForm.lCodSistemaOperatiu,sistemaOperatiu.codSistemaOperatiu)}" th:attr="class=${!#fields.hasErrors('lCodSistemaOperatiu') ? 'row' : 'row form-input-error'}">
+				<div class="col-8 p-0">
+					<span class="text-col-so" data-th-text="${sistemaOperatiu.descSistemaOperatiu}"></span>
+				</div>
+				<div th:if="${cursForm.lCodSistemaOperatiu != null}" class="col-4 p-0">
+					<input th:if="${#lists.contains(cursForm.lCodSistemaOperatiu,sistemaOperatiu.codSistemaOperatiu)}" name="lCodSistemaOperatiu" data-th-value="${sistemaOperatiu.codSistemaOperatiu}" type="checkbox"	class="form-control" checked>
+					<input th:if="${!#lists.contains(cursForm.lCodSistemaOperatiu,sistemaOperatiu.codSistemaOperatiu)}" name="lCodSistemaOperatiu" data-th-value="${sistemaOperatiu.codSistemaOperatiu}" type="checkbox"	class="form-control">
+				</div>
+				<div th:if="${cursForm.lCodSistemaOperatiu == null}" class="col-4 p-0">
+					<input name="lCodSistemaOperatiu" data-th-value="${sistemaOperatiu.codSistemaOperatiu}" type="checkbox"	class="form-control">
+				</div>
+			</div>
+		</th:block>
+		<span class="info-form-error" th:if="${#fields.hasErrors('lCodSistemaOperatiu')}" th:uerrors="*{lCodSistemaOperatiu}"></span>
+	</div>
+</form>

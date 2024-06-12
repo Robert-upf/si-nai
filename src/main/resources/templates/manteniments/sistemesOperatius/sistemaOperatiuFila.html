@@ -1,0 +1,5 @@
+<tr th:fragment="sistemaOperatiuFila" th:data-id="${sistemaOperatiu.codSistemaOperatiu}">
+	<td th:text="${sistemaOperatiu.descSistemaOperatiu}"></td>
+	<td th:text="${sistemaOperatiu.visibleSN}" class="align-content-center"></td>
+	<td th:replace="manteniments/fragments/botonsOpcions :: botonsOpcions(urlController='__${urlController}__',id=__${sistemaOperatiu.codSistemaOperatiu}__)"></td>
+</tr>

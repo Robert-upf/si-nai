@@ -1,0 +1,28 @@
+<div id="llistat" class="main-content">
+	<table id="llistatTable" th:data-tipus-llistat="formularis" class="display" style="width:100%">
+		<thead>
+			<tr>
+				<th data-th-text="#{llistat.columna.codi.peticio}" class="col-print"></th>
+				<th data-th-text="#{llistat.espai.disc.columna.descripcio}" class="col-print"></th>
+				<th th:if="${codEdifici == null}" data-th-text="#{llistat.columna.edifici}" class="col-print"></th>
+				<th data-th-text="#{llistat.columna.professors.responsables}" class="col-print"></th>
+				<th data-th-text="#{manteniment.opcions}"></th>
+			</tr>
+		</thead>
+		<tbody>
+			<th:block th:each="peticio : ${lPeticio}">
+				<tr th:id="${'peticio-' + peticio.codPeticio}" th:data-id="${peticio.codPeticio}">
+					<td data-th-text="${peticio.codPeticio}" class="text-center"></td>
+					<td data-th-text="${peticio.codAssignatura + ' - ' + peticio.descAssignatura}"></td>
+					<td th:if="${codEdifici == null}" data-th-text="${peticio.edifici.descEdifici}"></td>
+					<td>
+						<th:block th:each="professor : ${peticio.lProfessor}">
+							<span class="d-block" data-th-text="${professor.nomComplet}"></span>
+						</th:block>
+					</td>
+					<td th:replace="manteniments/fragments/botonsOpcions :: botonsOpcionsFormulari(urlController='__${urlController}__',id=__${peticio.codPeticio}__)"></td>
+				</tr>
+			</th:block>
+		</tbody>
+	</table>
+</div>

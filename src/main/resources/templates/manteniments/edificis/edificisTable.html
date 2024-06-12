@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout}">
+ 
+<table th:fragment="edificisTable" id="mantenimentTable" name="edificis-table" cellpadding="0" cellspacing="0" border="0"
+	class="table table-hover display" style="width: 100%">
+	<thead>
+		<tr>
+			<th data-th-text="#{manteniment.edificis.descripcio}"></th>
+			<th data-th-text="#{manteniment.edificis.correu}"></th>
+			<th data-th-text="#{manteniment.edificis.visible}"></th>
+			<th data-th-text="#{manteniment.opcions}"></th>
+		</tr>
+	</thead>
+	<tbody>
+		<th:block th:each="edifici : ${llistaEdificis}">
+			<tr th:replace="manteniments/edificis/edificiFila :: edificiFila"></tr>
+		</th:block>
+	</tbody>
+</table>
+ 
+</html>

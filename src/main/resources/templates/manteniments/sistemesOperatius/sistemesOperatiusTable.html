@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout}">
+ 
+<table th:fragment="sistemesOperatiusTable" id="mantenimentTable" name="sistemes-operatius-table" cellpadding="0" cellspacing="0" border="0"
+	class="table table-hover display" style="width: 100%">
+	<thead>
+		<tr>
+			<th data-th-text="#{manteniment.sistemes.operatius.descripcio}"></th>
+			<th data-th-text="#{manteniment.sistemes.operatius.visible}"></th>
+			<th data-th-text="#{manteniment.opcions}"></th>
+		</tr>
+	</thead>
+	<tbody>
+		<th:block th:each="sistemaOperatiu : ${llistaSistemesOperatius}">
+			<tr th:replace="manteniments/sistemesOperatius/sistemaOperatiuFila :: sistemaOperatiuFila"></tr>
+		</th:block>
+	</tbody>
+</table>
+ 
+</html>

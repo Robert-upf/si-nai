@@ -1,25 +1,50 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout}">
- 
-	<head>
-	    <meta charset="UTF-8">
-	</head>
- 
-	<body>
-	     
-	    <div layout:fragment="content" class="container">
-	     
-			     <div class="main-content">
-		
-		   			<div class="row container text-left">
-		   				<div class="col-lg-12">
-							Benvingut a la primer pàgina de l'aplicació NAI
-		   				</div>
-		   			</div>
-		   		</div>
-	
-	    </div>
-	 
-	</body>
- 
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout}">
+
+<div layout:fragment="content" class="container pt-4">
+	<h2 th:text="#{benvinguda.nai}"></h2>
+	<div class="row">
+		<div class="col-12 col-md-4 mb-3 mb-md-0">
+			<div class="card">
+				<div class="card-body">
+					<h5 class="card-title" th:text="#{inici.card.formulari.titol}"></h5>
+					<p class="card-text" th:text="#{inici.card.formulari.text}"></p>
+					<a th:href="@{/formNai}" class="btn btn-outline-info" th:text="#{inici.card.formulari.boto}"></a>
+				</div>
+			</div>
+		</div>
+		<div class="col-12 col-md-8">
+			<div class="card">
+				<div class="card-body">
+					<h5 class="card-title" th:text="#{inici.card.llistat.titol}"></h5>
+					<p class="card-text" th:utext="#{inici.card.llistat.text}"></p>
+					<a th:href="@{/llistat/formularis}" class="btn btn-outline-info mb-2"
+						th:text="#{inici.card.llistat.formulari.boto}"></a>
+					<a th:href="@{/llistat/programari}" class="btn btn-outline-info mb-2"
+						th:text="#{inici.card.llistat.programari.boto}"></a>
+					<a th:href="@{/llistat/espai-disc}" class="btn btn-outline-info mb-2"
+						th:text="#{inici.card.llistat.espai.disc.boto}"></a>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="row pt-3">
+		<div class="col-12">
+			<div class="card">
+				<div class="card-body">
+					<h5 class="card-title" th:text="#{inici.card.manteniments.titol}"></h5>
+					<p class="card-text" th:utext="#{inici.card.manteniments.text}"></p>
+					<a th:href="@{/mantSistemesOperatius}" class="btn btn-outline-info mb-2"
+						th:text="#{inici.card.manteniments.sisops.boto}"></a>
+					<a th:href="@{/mantEdificis}" class="btn btn-outline-info mb-2"
+						th:text="#{inici.card.manteniments.edificis.boto}"></a>
+					<a th:href="@{/mantCursos}" class="btn btn-outline-info mb-2"
+						th:text="#{inici.card.manteniments.cursos.boto}"></a>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
 </html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+
+<!-- Si és una alta d'usuari mostrem el formulari del cercador -->
+<th:block th:if="${usuari.nis == 0 }">
+	<div th:replace="cercadorUsuaris/formCercaUsuaris :: formCercaUsuaris(perfil='pas', tipus='usuari')"></div>
+</th:block>
+
+<form id="formEditarUsuari" th:attr="class=${usuari.nis == 0 ? 'form-edit d-none' : 'form-edit'}" th:object="${usuari}" th:data-id="${usuari.nis}" th:action="@{__${urlController}__/editar/__${usuari.nis}__}"
+	method="post">
+	<div class="form-group">
+		<label for="nis" th:text="#{manteniment.usuaris.nis}"></label>
+		<input type="text" class="form-control" th:field="*{nis}" readonly>
+	</div>
+
+	<div class="form-group">
+		<label for="nom" th:text="#{manteniment.usuaris.nom}"></label>
+		<input type="text" class="form-control" th:field="*{nom}" readonly>
+	</div>
+	
+	<div class="form-group">
+		<label for="nom" th:text="#{manteniment.usuaris.rol}"></label>
+		<select id="rol" class="form-control" name="rol">
+			<th:block th:each="rol : ${lRols}">
+				<option th:value="${rol.id}" th:text="${rol.id}" th:selected="${rol.id==usuari.rol}"></option>
+			</th:block>
+		</select>
+	</div>		
+</form>
+
+</html>

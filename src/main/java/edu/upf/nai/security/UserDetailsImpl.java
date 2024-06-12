@@ -21,19 +21,21 @@ public class UserDetailsImpl extends User {
     private static final long serialVersionUID = -3139301885145237461L;
     private String idUsuari;
     private String nomComplet;
+    private String correu;
     private String idRolActual;
     private String descRolActual;
     private String idIdiomaActual;
  
     public UserDetailsImpl(String username,
             Collection<? extends GrantedAuthority> authorities, 
-            String nomComplet, String idRolActual, String descRolActual,
+            String nomComplet, String correu, String idRolActual, String descRolActual,
             String idIdioma) {
  
         super(username, "", authorities);
          
         this.idUsuari = username;
         this.nomComplet = nomComplet;
+        this.correu = correu;
         this.idRolActual = idRolActual;
         this.descRolActual = descRolActual;
         this.idIdiomaActual = idIdioma;
@@ -43,7 +45,7 @@ public class UserDetailsImpl extends User {
         try {
             String sNis = this.getIdUsuari();
             if (sNis == null) return null;
-            else return new Integer(sNis);
+            else return Integer.valueOf(sNis);
         } catch (NumberFormatException e) {
             return null;
         }

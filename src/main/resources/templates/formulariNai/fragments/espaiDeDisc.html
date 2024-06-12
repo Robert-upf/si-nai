@@ -1,0 +1,233 @@
+<div th:fragment="espaiDeDisc" id="cardEspai" class="card">
+
+	<h5 class="card-header" data-th-text="#{formulari.titol.requeriments.espai}"></h5>
+	<div class="card-body">
+		<div class="row espai-head font-weight-bold">
+			<div class="col-4 col-md-3 col-lg-2 text-center align-self-center">
+			</div>
+			<div class="col-1 col-md-1 p-1 p-md-3 text-center align-self-center">
+				<span class="" data-th-text="#{formulari.label.si}"></span>
+			</div>
+			<div class="col-2 col-md-1 text-center align-self-center">
+				<span class="" data-th-text="#{formulari.label.no}"></span>
+			</div>
+			<div class="col-5 col-md-3 col-xl-2 text-center align-self-center">
+				<span data-th-text="#{formulari.label.quantitat.espai}"></span>
+			</div>
+			<div class="col-12 col-md-4 col-lg-3 text-center align-self-center d-none d-md-block">
+				<span data-th-text="#{formulari.label.trimestres.programari}"></span><br>
+				<span class="text-mes-petit"
+					data-th-text="#{formulari.label.info.trimestres.programari}"></span><br>
+				<div class="row">
+					<div class="col-4 p-0">
+						<span class="text-col-trimestre"
+							data-th-text="#{formulari.label.primer.trimestre.programari}"></span>
+					</div>
+					<div class="col-4 p-0">
+						<span class="text-col-trimestre"
+							data-th-text="#{formulari.label.segon.trimestre.programari}"></span>
+					</div>
+					<div class="col-4 p-0">
+						<span class="text-col-trimestre"
+							data-th-text="#{formulari.label.tercer.trimestre.programari}"></span>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="row espai font-weight-bold">
+			<div class="col-4 col-md-3 col-lg-2 align-self-center">
+				<label class="col-form-label font-weight-bold"
+					data-th-text="#{formulari.label.espai.professor}"></label><br>
+				<label class="col-form-label font-weight-bold mt-3"
+					data-th-text="#{formulari.label.espai.estudiants}"></label>
+			</div>
+			<div class="col-1 col-md-1 p-1 p-md-3 align-self-center text-center">
+				<input type="radio" id="espaiProfessorS" name="espaiServidorProfSN" class="form-control" value="S">
+				<br/>
+				<input type="radio" id="espaiEstudiantsS" name="espaiServidorEstSN" class="form-control mt-2"  value="S">
+			</div>
+			<div class="col-2 col-md-1 align-self-center text-center">
+				<input type="radio" id="espaiProfessorN" name="espaiServidorProfSN" class="form-control"  value="N" checked>
+				<br/>
+				<input type="radio" id="espaiEstudiantsN" name="espaiServidorEstSN" class="form-control mt-2"  value="N" checked>
+			</div>
+			<div class="col-5 col-md-3 col-xl-2 align-self-center">
+				<input type="number" name="mBEspaiServidorProf" class="form-control espai-disc"
+					value="0" readonly>
+				<input type="number" name="mBEspaiServidorEst" class="form-control espai-disc mt-3"
+					value="0" readonly>
+			</div>
+			<div class="col-12 col-md-4 col-lg-3 pt-3 pt-md-0 align-self-center trimestres-espai">
+				<div class="row">
+					<div class="col-4 d-md-none p-0 font-weight-bold align-self-center" data-th-text="#{formulari.label.trimestres.programari}"></div>
+					<div class="row col-8 col-md-12 p-0 text-md-center">
+						<div class="col-4 p-0">
+							<input name="trimEspaiDisc1SN" type="checkbox" class="form-control w-auto d-inline" value="S" disabled>
+							<span class="text-col-trimestre d-md-none" data-th-text="#{formulari.label.primer.trimestre.programari}"></span>
+						</div>
+						<div class="col-4 p-0">
+							<input name="trimEspaiDisc2SN" type="checkbox" class="form-control w-auto d-inline" value="S" disabled>
+							<span class="text-col-trimestre d-md-none" data-th-text="#{formulari.label.segon.trimestre.programari}"></span>
+						</div>
+						<div class="col-4 p-0">
+							<input name="trimEspaiDisc3SN" type="checkbox" class="form-control w-auto d-inline" value="S" disabled>
+							<span class="text-col-trimestre d-md-none" data-th-text="#{formulari.label.tercer.trimestre.programari}"></span>
+						</div>						
+					</div>
+				</div>
+			</div>
+			<!--
+			<div class="col col-md-4 col-lg-3 align-self-center trimestres-espai">
+				<div class="row">
+					<div class="col-4 p-0">
+						<input name="trimEspaiDisc1SN" type="checkbox" class="form-control" value="S"
+							disabled>
+					</div>
+					<div class="col-4 p-0">
+						<input name="trimEspaiDisc2SN" type="checkbox" class="form-control" value="S"
+							disabled>
+					</div>
+					<div class="col-4 p-0">
+						<input name="trimEspaiDisc3SN" type="checkbox" class="form-control" value="S"
+							disabled>
+					</div>
+				</div>
+			</div>
+			-->
+		</div>
+		<span class="info-form-error info-espi-demanat pl-3" data-th-text="#{formulari.espai.error}"
+			hidden></span>
+		<br>
+		<div class="row observacions-espai p-3">
+			<div class="col-4 col-lg-2 align-self-center">
+				<label class="col-form-label font-weight-bold"
+					data-th-text="#{formulari.label.observacions}"></label>
+			</div>
+			<div class="col-8 col-lg-10 align-self-center p-0">
+				<textarea id="observacionsEspai" name="observacionsEspai"></textarea>
+			</div>
+		</div>
+	</div>
+<!--	
+	<h5 th:if="${peticioEspaiDiscForm.codPeticio == 0}" class="card-header" data-th-text="#{formulari.titol.requeriments.espai}"></h5>
+	<div class="card-body">
+		<div class="row espai-head font-weight-bold">
+			<div th:class="${(peticioEspaiDiscForm.codPeticio == 0? 'col-2' : 'col-3') + ' text-center align-self-center'}">
+			</div>
+			<div class="col-1 text-center align-self-center">
+				<span class="" data-th-text="#{formulari.label.si}"></span>
+			</div>
+			<div class="col-1 text-center align-self-center">
+				<span class="" data-th-text="#{formulari.label.no}"></span>
+			</div>
+			<div th:class="${(peticioEspaiDiscForm.codPeticio == 0? 'col-2' : 'col-3') + ' text-center align-self-center'}">
+				<span data-th-text="#{formulari.label.quantitat.espai}"></span>
+			</div>
+			<div th:class="${(peticioEspaiDiscForm.codPeticio == 0? 'col-3' : 'col-4') + ' text-center align-self-center'}">
+				<span data-th-text="#{formulari.label.trimestres.programari}"></span><br>
+				<span class="text-mes-petit"
+					data-th-text="#{formulari.label.info.trimestres.programari}"></span><br>
+				<div class="row">
+					<div class="col-4 p-0">
+						<span class="text-col-trimestre"
+							data-th-text="#{formulari.label.primer.trimestre.programari}"></span>
+					</div>
+					<div class="col-4 p-0">
+						<span class="text-col-trimestre"
+							data-th-text="#{formulari.label.segon.trimestre.programari}"></span>
+					</div>
+					<div class="col-4 p-0">
+						<span class="text-col-trimestre"
+							data-th-text="#{formulari.label.tercer.trimestre.programari}"></span>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="row espai font-weight-bold">
+				<div th:class="${(peticioEspaiDiscForm.codPeticio == 0? 'col-2' : 'col-3') + ' align-self-center'}">
+				<label class="col-form-label font-weight-bold"
+					data-th-text="#{formulari.label.espai.professor}"></label><br>
+				<label class="col-form-label font-weight-bold"
+					data-th-text="#{formulari.label.espai.estudiants}"></label>
+			</div>
+			<div class="col-1 align-self-center text-center">
+				<input th:if="${peticioEspaiDiscForm.espaiServidorProfSN == 'S'}" type="radio" id="espaiProfessorS"
+					name="espaiServidorProfSN" value="S" checked>
+				<input th:if="${peticioEspaiDiscForm.espaiServidorProfSN == 'N'}" type="radio" id="espaiProfessorS"
+					name="espaiServidorProfSN" value="S">
+				<br>
+				<input th:if="${peticioEspaiDiscForm.espaiServidorEstSN == 'S'}" type="radio" id="espaiEstudiantsS"
+					name="espaiServidorEstSN" value="S" checked>
+				<input th:if="${peticioEspaiDiscForm.espaiServidorEstSN == 'N'}" type="radio" id="espaiEstudiantsS"
+					name="espaiServidorEstSN" value="S">
+			</div>
+			<div class="col-1 align-self-center text-center">
+				<input th:if="${peticioEspaiDiscForm.espaiServidorProfSN == 'S'}" type="radio" id="espaiProfessorN"
+					name="espaiServidorProfSN" value="N">
+				<input th:if="${peticioEspaiDiscForm.espaiServidorProfSN == 'N'}" type="radio" id="espaiProfessorN"
+					name="espaiServidorProfSN" value="N" checked>
+				<br>
+				<input th:if="${peticioEspaiDiscForm.espaiServidorEstSN == 'S'}" type="radio" id="espaiEstudiantsN"
+					name="espaiServidorEstSN" value="N">
+				<input th:if="${peticioEspaiDiscForm.espaiServidorEstSN == 'N'}" type="radio" id="espaiEstudiantsN"
+					name="espaiServidorEstSN" value="N" checked>
+			</div>
+			<div th:class="${(peticioEspaiDiscForm.codPeticio == 0? 'col-2' : 'col-3') + ' align-self-center'}">
+				<input th:if="${peticioEspaiDiscForm.espaiServidorProfSN == 'S'}" type="number" class="form-control espai-disc"
+					th:field="*{mBEspaiServidorProf}">
+				<input th:if="${peticioEspaiDiscForm.espaiServidorProfSN == 'N'}" type="number" class="form-control espai-disc"
+					value="0" readonly th:field="*{mBEspaiServidorProf}">
+				<input th:if="${peticioEspaiDiscForm.espaiServidorEstSN == 'S'}"  type="number" class="form-control espai-disc"
+					th:field="*{mBEspaiServidorEst}">
+				<input th:if="${peticioEspaiDiscForm.espaiServidorEstSN == 'N'}"  type="number" class="form-control espai-disc"
+					value="0" readonly th:field="*{mBEspaiServidorEst}">
+			</div>
+			<div th:class="${(peticioEspaiDiscForm.codPeticio == 0? 'col-3' : 'col-4') + ' align-self-center trimestres-espai'}">
+				<div th:if="${peticioEspaiDiscForm.codPeticio != 0}" th:attr="class=${!#fields.hasErrors('trimEspaiDisc1SN') ? 'row' : 'row form-input-error'}">
+					<div class="col-4 p-0">
+						<input th:if="${peticioEspaiDiscForm.trimEspaiDisc1SN == 'S'}" th:field="*{trimEspaiDisc1SN}"
+							type="checkbox" class="form-control" value="S" checked>
+						<input th:if="${peticioEspaiDiscForm.trimEspaiDisc1SN == 'N'}" th:field="*{trimEspaiDisc1SN}"
+							type="checkbox" class="form-control" value="S">
+					</div>
+					<div class="col-4 p-0">
+						<input th:if="${peticioEspaiDiscForm.trimEspaiDisc2SN == 'S'}" th:field="*{trimEspaiDisc2SN}"
+							type="checkbox" class="form-control" value="S" checked>
+						<input th:if="${peticioEspaiDiscForm.trimEspaiDisc2SN == 'N'}" th:field="*{trimEspaiDisc2SN}"
+							type="checkbox" class="form-control" value="S">
+					</div>
+					<div class="col-4 p-0">
+						<input th:if="${peticioEspaiDiscForm.trimEspaiDisc3SN == 'S'}" th:field="*{trimEspaiDisc3SN}"
+							type="checkbox" class="form-control" value="S" checked>
+						<input th:if="${peticioEspaiDiscForm.trimEspaiDisc3SN == 'N'}" th:field="*{trimEspaiDisc3SN}"
+							type="checkbox" class="form-control" value="S">
+					</div>
+				</div>
+				<div th:if="${peticioEspaiDiscForm.codPeticio == 0}" class="row">
+					<div class="col-4 p-0">
+						<input th:field="*{trimEspaiDisc1SN}" type="checkbox" class="form-control" value="S" disabled>
+					</div>
+					<div class="col-4 p-0">
+						<input th:field="*{trimEspaiDisc2SN}" type="checkbox" class="form-control" value="S" disabled>
+					</div>
+					<div class="col-4 p-0">
+						<input th:field="*{trimEspaiDisc3SN}" type="checkbox" class="form-control" value="S" disabled>
+					</div>
+				</div>
+			</div>
+		</div>
+		<span class="info-form-error info-espi-demanat" th:if="${#fields.hasErrors('trimEspaiDisc1SN')}" th:errors="*{trimEspaiDisc1SN}"></span>
+		<span class="info-form-error info-espi-demanat" data-th-text="#{formulari.espai.error}" hidden></span>
+		<br>
+		<div class="row observacions-espai">
+			<div class="col-2 align-self-center">
+				<label class="col-form-label font-weight-bold"
+					data-th-text="#{formulari.label.observacions}"></label>
+			</div>
+			<div class="col-10 align-self-center">
+				<textarea th:field="*{observacionsEspai}"></textarea>
+			</div>
+		</div>
+	</div>
+-->
+</div>

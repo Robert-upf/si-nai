@@ -29,15 +29,15 @@ pipeline {
   stages {
     stage('Build') {
 	      steps {
-		      sh 'mvn -f NAI/pom.xml clean install -Dmaven.test.skip=true'
-					sh 'mv NAI/target/nai.war NAI/target/nai.war.gran' 
-					sh 'mv NAI/target/nai.war.original NAI/target/nai.war'
+		      sh 'mvn -f pom.xml clean install -Dmaven.test.skip=true'
+					sh 'mv target/si-nai-0.0.1.war target/nai.war.gran' 
+					sh 'mv target/si-nai-0.0.1.war.original target/nai.war'
 					archiveArtifacts artifacts: '**/target/*.war', fingerprint: true
 	      }
 	    }  
    // stage('Test') {
    //	      steps {
-   //	        sh 'mvn -f NAI/pom.xml test'
+   //	        sh 'mvn -f pom.xml test'
    //	      }
    //	    }  
     stage('SonarQube analysis') {
@@ -46,38 +46,38 @@ pipeline {
 			}
 	      steps {
 	        withSonarQubeEnv('SonarQube') {
-	          sh 'mvn -f NAI/pom.xml org.sonarsource.scanner.maven:sonar-maven-plugin:$SONAR_MAVEN_PLUGIN_VERSION:sonar'
+	          sh 'mvn -f pom.xml org.sonarsource.scanner.maven:sonar-maven-plugin:$SONAR_MAVEN_PLUGIN_VERSION:sonar'
 	        }
 	      }
 	    }  
-	//stage('Dependency Check') {
-  //    when {
-	//			branch 'integracio'
-	//		}
-  //    steps {
-  //      sh '/opt/dependency-check/bin/dependency-check.sh --data ${CVE_DATA_DIR} \
-  //                                                     --project ${JOB_NAME} \
-  //                                                     --format ALL \
-  //                                                     --scan \'.\' \
-  //                                                     --cveValidForHours ${CVE_VALID_FOR_HOURS} \
-  //                                                     --cveUrlBase ${CVE_URL_BASE} \
-  //                                                     --cveUrlModified ${CVE_URL_MODIFIED} \
-  //                                                     --disableYarnAudit'
-  //                                                      
-  //    dependencyCheckPublisher()
-  //      archiveArtifacts(artifacts: '**/dependency-check-report.xml', onlyIfSuccessful: true, allowEmptyArchive: true)
-  //    }
-  //  }
+	stage('Dependency Check') {
+      when {
+				branch 'integracio'
+			}
+      steps {
+        sh '/opt/dependency-check/bin/dependency-check.sh --data ${CVE_DATA_DIR} \
+                                                       --project ${JOB_NAME} \
+                                                       --format ALL \
+                                                       --scan \'.\' \
+                                                       --cveValidForHours ${CVE_VALID_FOR_HOURS} \
+                                                       --cveUrlBase ${CVE_URL_BASE} \
+                                                       --cveUrlModified ${CVE_URL_MODIFIED} \
+                                                       --disableYarnAudit'
+                                                        
+      dependencyCheckPublisher()
+        archiveArtifacts(artifacts: '**/dependency-check-report.xml', onlyIfSuccessful: true, allowEmptyArchive: true)
+      }
+    }
 	stage('Docker') {
 	  when {
-				branch 'integracio'
+				anyOf { branch 'integracio'; branch 'release/*' }
 			}
 		steps {
 			echo 'Starting to build docker image'
 		
 			script {
 				sh 'aws ecr get-login-password --region eu-west-1 --profile PRE-EKS-deploy | docker login --username AWS --password-stdin https://462481490347.dkr.ecr.eu-west-1.amazonaws.com'
-				sh 'docker build --no-cache --pull ${DIR_WORKSPACE}/NAI/target -f ${DIR_WORKSPACE}/Dockerfile  -t ${ID_IMATGE}'
+				sh 'docker build --no-cache --pull ${DIR_WORKSPACE}/target -f ${DIR_WORKSPACE}/Dockerfile  -t ${ID_IMATGE}'
 				sh 'docker push ${ID_IMATGE}'
 			}
 		}
@@ -85,7 +85,7 @@ pipeline {
   
 	stage('Kubernetes') {
 					when {
-						branch 'integracio'
+						anyOf { branch 'integracio'; branch 'release/*' }
 					}
           steps {
               echo 'Stage Kubernetes: creant el pod'
@@ -98,7 +98,7 @@ pipeline {
       }
 	stage('Post-deploy') {
          when {
-			branch 'integracio'
+			anyOf { branch 'integracio'; branch 'release/*' }
 		}		  
 		  steps {
               echo 'Stage Post-deploy: comprovem si deploy OK'

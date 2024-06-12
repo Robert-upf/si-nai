@@ -1,0 +1,25 @@
+<div th:fragment="modalEsborrar" class="modal fade" id="modalEsborrar" tabindex="-1" role="dialog"
+	aria-labelledby="eliminarModalLabel" aria-hidden="true">
+	<div class="modal-dialog" role="document">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal"><span
+					aria-hidden="true">&times;</span><span class="sr-only" data-th-text="#{modal.creu.tancar}"></span></button>
+				<h5 class="modal-title" id="eliminarModalLabel"
+					data-th-text="#{manteniment.titol.esborrar(${entitat})}"></h5>
+			</div>
+			<div class="modal-body" data-th-text="#{manteniment.segur.vols.eliminar}">
+
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-secondary" data-dismiss="modal"
+					data-th-text="#{manteniment.cancelar}">
+				</button>
+
+				<a id="eliminarEntitatBtn" class="btn btn-danger btnEliminarEdifici">
+					<span class="oi oi-trash" title="Eliminar" aria-hidden="true"></span>
+				</a>
+			</div>
+		</div>
+	</div>
+</div>

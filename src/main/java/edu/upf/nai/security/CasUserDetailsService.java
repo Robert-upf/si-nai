@@ -12,8 +12,10 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
+import edu.upf.nai.controller.CercadorUsuarisController;
 import edu.upf.nai.model.Rol;
 import edu.upf.nai.model.Usuari;
+import edu.upf.nai.model.utils.DadesUsuari;
 import edu.upf.nai.security.pojo.AtributsCAS;
 import edu.upf.nai.service.interfaces.RolsService;
 import edu.upf.nai.service.interfaces.UsuariService;
@@ -33,6 +35,9 @@ public class CasUserDetailsService implements AuthenticationUserDetailsService<C
  
     @Autowired
     private RolsService rolService;
+    
+    @Autowired
+    CercadorUsuarisController cercadorProfessors;
  
     public CasUserDetailsService() {
         super();
@@ -76,9 +81,7 @@ public class CasUserDetailsService implements AuthenticationUserDetailsService<C
         atributsCAS.setUserCAS(token.getPrincipal().toString());
  
         /* Aquí recuperariem els atributs si en tinguessim */
- 
-        log.info("1.1 Rebem del CAS: userCAS: " + atributsCAS.getUserCAS());
- 
+
         return(atributsCAS);
  
     }
@@ -93,34 +96,44 @@ public class CasUserDetailsService implements AuthenticationUserDetailsService<C
      */
     private UserDetailsImpl getUsuariAutenticat(AtributsCAS atributsCAS) {
  
+    	// Validem que l'usuari sigui PDI o PAS fent una cerca a identitat
+    	// Si no està a identitat no pot fer servir l'aplicació i retornem un usuari null
+    	// Si està recuperem el seu correu electrònic
+    	String correu = "";
+    	DadesUsuari usuari = cercadorProfessors.getUsuariAIdentitatPerNis(atributsCAS.getNis());
+    	if (usuari == null) {
+    		return null;
+    	}else {
+    		// Si està recuperem el seu corr eulectrònic
+    		correu = usuari.getEMail();
+    	}
+    	
         List<GrantedAuthority> grantedAuthorities = new ArrayList<GrantedAuthority>();
         String nomComplet = "";
         Rol rol = null;
+        String rolId = "";
+        String descRol = "";
         Usuari usuariAutenticat = usuariService.cercarUsuariPerPk(atributsCAS.getNis());
 
- 
-        if(usuariAutenticat == null){
-            log.error("2.1 getUsuariAutenticat - ERROR: L'usuari no te permís per accedir a l'aplicació");
-            return(null);
+        if(usuariAutenticat != null){
+            nomComplet = usuariAutenticat.getNom();
+            rol = rolService.cercarRolPerPk(usuariAutenticat.getRol());
+            rolId = rol.getId();
+            descRol = rol.getDescripcio();
+            // Assignem el rol que té a la base de dades
+            grantedAuthorities.add(new SimpleGrantedAuthority(usuariAutenticat.getRol().toString()));
         }
  
-        nomComplet = usuariAutenticat.getNom();
-        rol = rolService.cercarRolPerPk(usuariAutenticat.getRol());
- 
-        log.debug("2.2 Assignem rol per defecte " + usuariAutenticat.getRol());
-        grantedAuthorities.add(new SimpleGrantedAuthority(usuariAutenticat.getRol().toString()));
- 
-        log.debug("2.3 Creem new UserDetailsImpl");
+        // Creem new UserDetailsImpl
         UserDetailsImpl userDetailsImpl = new UserDetailsImpl
-        		(usuariAutenticat.getNis().toString(),
+        		(atributsCAS.getNis().toString(),
                 grantedAuthorities, 
-                nomComplet, 
-                rol.getId(),
-                rol.getDescripcio(), 
+                nomComplet,
+                correu,
+                rolId,
+                descRol, 
                 "ca");
- 
+        
         return userDetailsImpl;
- 
     }
- 
 }
