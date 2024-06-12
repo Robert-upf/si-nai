@@ -1,0 +1,13 @@
+<div th:fragment="modalMissatgeAccio(missatge)" class="modal fade" id="modalMissatgeAccio" tabindex="-1" role="dialog"
+	aria-labelledby="modalMissatgeInformatiu" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-body">
+				<p th:text="${missatge}"></p>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-secondary" data-dismiss="modal" data-th-text="#{formulari.missatge.informatiu.boto.tancar}"></button>
+			</div>
+		</div>
+	</div>
+</div>

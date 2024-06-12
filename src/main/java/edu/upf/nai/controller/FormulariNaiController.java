@@ -176,7 +176,7 @@ public class FormulariNaiController {
     	// i a la bústia de correu d'informàtica de l'edifici en qüestió
     	if(novaPeticio.equals("s")) {
 	    	try {
-	    		enviarCorreu.confirmacioPeticio(cod_peticio);	
+	    		enviarCorreu.confirmacioPeticio(cod_peticio, null);	
 	    	}catch(Exception e) {
 	    		novaPeticio = "em";
 	    	}

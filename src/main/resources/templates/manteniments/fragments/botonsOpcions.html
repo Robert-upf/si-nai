@@ -22,3 +22,13 @@
 	  <span class="oi oi-pencil" th:title="#{manteniment.editar.espai.disc}" aria-hidden="true"></span>
 	</a>
 </td>
+
+<td th:fragment="botonsOpcionsFormulari(urlController,id)" class="align-content-center">
+	<a href="#" class="veure-peticio pr-3" th:data-url="@{__${urlController}__/veure}" th:data-peticio="${id}">
+	  <span class="oi oi-document" th:title="#{llistat.helper.veure.peticio}" aria-hidden="true"></span>
+	</a>
+	<a href="#" class="accio-btn pr-3" data-toggle="modal" data-target="#modalAccio" th:data-id="${id}" th:data-url="@{__${urlController}__/obtenir-correus/__${id}__}">
+	  <span class="oi oi-envelope-closed" th:title="#{peticio.reenviar.missatge}" aria-hidden="true"></span>
+	</a>
+</td>
+

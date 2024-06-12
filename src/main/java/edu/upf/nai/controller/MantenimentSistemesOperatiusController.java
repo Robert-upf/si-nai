@@ -65,7 +65,7 @@ public class MantenimentSistemesOperatiusController {
      }
     
     @GetMapping("/obtenir/{id}")
-    public ModelAndView obtenirCurs(@PathVariable Integer id) {
+    public ModelAndView obtenirSistemaOperatiu(@PathVariable Integer id) {
 
     	SistemaOperatiuForm sistemaOperatiuForm = new SistemaOperatiuForm();
     	if (id.equals(0)) { // Alta de sistema operatiu

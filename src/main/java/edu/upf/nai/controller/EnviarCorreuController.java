@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.env.Environment;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -78,12 +79,15 @@ public class EnviarCorreuController {
 	@Autowired
 	SistemaOperatiuCursService sistemaOperatiuCursService;
 	
+	@Autowired
+	private Environment environment;
+	
 	@PostMapping("/confirmacioPeticio/{id}")
     @ResponseStatus(value = HttpStatus.OK)
-	public void confirmacioPeticio(@PathVariable Integer id) {
+	public void confirmacioPeticio(@PathVariable Integer id, List<String> lCorreusElectronics) {
 		Peticio peticio = peticioService.cercarPeticioPerCodPeticio(id);
 		
-		// Si venim de l'alta del formulari. Les relatcions encara són null
+		// Si venim de l'alta del formulari. Les relacions encara són null
 		// Per això les obtenim sense "navegar" des de la petició 
 		List<Professor> lProfPet = professorService.cercarProfessorPerCodPeticio(id);
 		List<Programari> lProgramari = programariService.cercarProgramariPerCodPeticio(id);
@@ -104,25 +108,44 @@ public class EnviarCorreuController {
 //		body.setReplyToAddresses(lcorreusReplay);
 
 		// Preparem la llista de destinataris
-		List<String> lcorreusProfessors = new ArrayList<String>();
-
-		// El correu s'envia a la persona que ha omplert el formulari
-		// Serà la persona que faci login a l'aplicació
-        // Obtenim usuari logat (nom i nis)
-        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        UserDetailsImpl usuariLogat = (UserDetailsImpl) auth.getPrincipal();
-		lcorreusProfessors.add(usuariLogat.getCorreu());
+		if(lCorreusElectronics == null) {
+			// Estem enviant la confirmació directament en omplir el formulari
 		
-		// Si volem que també s'enviï a la llista de professors
-		// hem de descomentar les següents 3 línies:
-		/*		
-		for (Professor professor : lProfPet) {
-			lcorreusProfessors.add(professor.getCorreu());
-		}	
-		 */		
-		
+			List<String> lcorreusProfessors = new ArrayList<String>();
+	
+			// El correu s'envia a la persona que ha omplert el formulari
+			// Serà la persona que faci login a l'aplicació
+	        // Obtenim usuari logat (nom i nis)
+			 
+	        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+	        UserDetailsImpl usuariLogat = (UserDetailsImpl) auth.getPrincipal();
+			lcorreusProfessors.add(usuariLogat.getCorreu());
 
-		body.setToAddresses(lcorreusProfessors);
+			// També s'ha d'enviar a l'edifici només si estem en PRO
+			if(this.environment.getActiveProfiles().length > 0) {
+				String entorn = environment.getActiveProfiles()[0];
+				log.warn("ENTORN enviament correu: " + entorn);
+				if (entorn.equals("PRO")) {
+					log.warn("Afegim com a destinatari l'edifici");
+				}
+			}
+			
+			
+			
+			// Si volem que també s'enviï a la llista de professors
+			// hem de descomentar les següents 3 línies:
+			/*		
+			for (Professor professor : lProfPet) {
+				lcorreusProfessors.add(professor.getCorreu());
+			}	
+			 */		
+	
+			body.setToAddresses(lcorreusProfessors);
+		}else {
+			body.setToAddresses(lCorreusElectronics);
+		}
+
+		
 		body.setTemplate(correuProperties.getTemplateConfirmacioPeticio());
 
 		// Preparem les variables que passarem a la plantilla de correu d'AWS
@@ -136,7 +159,7 @@ public class EnviarCorreuController {
 		
 		String professors = "";
 		for (Professor professor : lProfPet) {
-			professors += professor.getNomComplet() + " (" + professor.getNis() + ") - " + professor.getCorreu() + "<br/>";
+			professors += professor.getNomComplet() + " (" + professor.getNis() + ") - " + professor.getCorreu() + " - Despatx: " + professor.getDespatx() + " - Telèfon: " + professor.getTelefon() + "<br/>";
 		}
 
 		String programari = "";
