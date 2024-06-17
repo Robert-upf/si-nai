@@ -219,10 +219,6 @@ public class LlistatController {
 
 
 		List<Peticio> lPeticio = peticioService.filtrarPerCursEdifici(codCurs, codEdifici);
-		log.info("CodCurs: " + codCurs);
-		log.info("codEdifici: " + codEdifici);
-
-		log.info("SIZE: " + lPeticio.size());
 		
 		ModelAndView vista = new ModelAndView(LlistatEnum.LLISTAT_FORMULARIS_FILTRAT.getView());
     	vista.addObject("lPeticio", lPeticio);
