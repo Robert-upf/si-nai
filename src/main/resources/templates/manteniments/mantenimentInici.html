@@ -2,57 +2,49 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
 	layout:decorate="~{layout}">
 
-<head>
-	<meta charset="UTF-8">
-</head>
+<div layout:fragment="content" class="container">
+	<div class="row container text-left mt-3">
+		<div class="col-lg-9">
+			<nav aria-label="breadcrumb">
+				<ol class="breadcrumb">
+					<li class="breadcrumb-item">
+						<a data-th-href="@{/}" data-th-title="#{breadcrump.inici}"><i class="fa fa-home" aria-hidden="true"></i></a>
+					</li>
+					<li class="breadcrumb-item active" aria-current="page"
+						data-th-text="#{breadcrumb.manteniment.__${entitat}__}"></li>
+				</ol>
+			</nav>
+		</div>
+		<div class="col-lg-3 align-right">
+			<!-- Botó per l'alta Edifici -->
+			<button type="button" class="btn btn-primary alta-btn" style="font-size: 12px;" data-toggle="modal"
+				data-target="#modalEditar" data-th-text="#{manteniment.alta}" th:data-url="@{__${urlController}__/obtenir/0}"></button>
+		</div>
 
-<body>
+		<div class="col-lg-12 mt-3" id="llistatEntitats" style="margin-bottom: 40px;">
+			<div class="card">
+				<h6 class="card-header" data-th-text="#{manteniment.__${entitat}__.titol}"
+					style="font-size: 14px;"></h6>
+				<div class="card-body">
+					<div class="row" style="padding-left: 10px; padding-right: 10px;">
+						<div class="col-md-12">
+							<table th:replace="manteniments/__${entitat}__/__${entitatTable}__ :: __${entitatTable}__"></table>
+						</div> <!-- col-md-12 -->
+					</div> <!-- row -->
+				</div> <!-- card body -->
+			</div> <!-- card -->
+		</div> <!-- div llistatEdificis -->
+	</div> <!-- row container -->
 
-	<div layout:fragment="content" class="container">
-		<div class="row container text-left mt-3">
-			<div class="col-lg-9">
-				<nav aria-label="breadcrumb">
-					<ol class="breadcrumb">
-						<li class="breadcrumb-item">
-							<a data-th-href="@{/}" data-th-title="#{breadcrump.inici}"><i class="fa fa-home" aria-hidden="true"></i></a>
-						</li>
-						<li class="breadcrumb-item active" aria-current="page"
-							data-th-text="#{breadcrumb.manteniment.__${entitat}__}"></li>
-					</ol>
-				</nav>
-			</div>
-			<div class="col-lg-3 align-right">
-				<!-- Botó per l'alta Edifici -->
-				<button type="button" class="btn btn-primary alta-btn" style="font-size: 12px;" data-toggle="modal"
-					data-target="#modalEditar" data-th-text="#{manteniment.alta}" th:data-url="@{__${urlController}__/obtenir/0}"></button>
-			</div>
-
-			<div class="col-lg-12 mt-3" id="llistatEntitats" style="margin-bottom: 40px;">
-				<div class="card">
-					<h6 class="card-header" data-th-text="#{manteniment.__${entitat}__.titol}"
-						style="font-size: 14px;"></h6>
-					<div class="card-body">
-						<div class="row" style="padding-left: 10px; padding-right: 10px;">
-							<div class="col-md-12">
-								<table th:replace="manteniments/__${entitat}__/__${entitatTable}__ :: __${entitatTable}__"></table>
-							</div> <!-- col-md-12 -->
-						</div> <!-- row -->
-					</div> <!-- card body -->
-				</div> <!-- card -->
-			</div> <!-- div llistatEdificis -->
-		</div> <!-- row container -->
-
-		<!-- Modal error -->
-		<div th:replace="manteniments/fragments/modalError :: modalError"></div>
+	<!-- Modal error -->
+	<div th:replace="manteniments/fragments/modalError :: modalError"></div>
 		
-		<!-- Modal esborrar -->
-		<div th:replace="manteniments/fragments/modalEsborrar :: modalEsborrar"></div>			
+	<!-- Modal esborrar -->
+	<div th:replace="manteniments/fragments/modalEsborrar :: modalEsborrar"></div>			
  
-		<!-- Modal edició / alta -->
-		<div th:replace="manteniments/fragments/modalEdicio :: modalEdicio"></div>
+	<!-- Modal edició / alta -->
+	<div th:replace="manteniments/fragments/modalEdicio :: modalEdicio"></div>
 
-	</div> <!-- div content -->
-	
-</body>
+</div> <!-- div content -->
 
 </html>

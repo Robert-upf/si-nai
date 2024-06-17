@@ -113,7 +113,7 @@ public class ApplicationSecurity extends WebSecurityConfigurerAdapter {
                 .hasAnyAuthority("FO","ADMIN") 
                 .and()
             .authorizeRequests() 
-                .antMatchers("/mantSO/**")
+                .antMatchers("/mantSistemesOperatius/**")
                 .hasAnyAuthority("FO","ADMIN") 
                 .and()
             .authorizeRequests() 

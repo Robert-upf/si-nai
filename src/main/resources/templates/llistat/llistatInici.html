@@ -2,13 +2,7 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
 	layout:decorate="~{layout}">
 
-<head>
-	<meta charset="UTF-8">
-</head>
-
-<body>
-
-	<div layout:fragment="content" class="container">
+<div layout:fragment="content" class="container">
 		<div class="row container text-left mt-3">
 			<div class="col-12">
 				<nav aria-label="breadcrumb">
@@ -46,10 +40,5 @@
 		<!-- Modal missatge informatiu -->
 		<div th:if="${entitat != null}" th:replace="utils/modalMissatgeAccio :: modalMissatgeAccio(${missatge})"></div>
 		
-
-		
 	</div>
-
-</body>
-
 </html>
