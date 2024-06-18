@@ -115,18 +115,6 @@ $("#formFormulariAlta").on("submit", function(event) {
 	if (!validarEspaiDisc()){
 		errors = true;
 	}
-	/*
-	if ($("#espaiProfessorS").is(":checked") || $("#espaiEstudiantsS").is(":checked")) {
-		if (!$("input[name=trimEspaiDisc1SN]").is(":checked") &&
-			!$("input[name=trimEspaiDisc2SN]").is(":checked") &&
-			!$("input[name=trimEspaiDisc3SN]").is(":checked")) {
-
-			$(".info-espi-demanat").removeAttr("hidden");
-			$("#cardEspai .card-body").addClass("card-error");
-			errors = true;
-		}
-	}
-	*/
 
 	if (!errors) {
 		$("#formFormulariAlta")[0].submit();
@@ -427,17 +415,6 @@ $("body").on("click", "#espaiEstudiantsS", function(){
 	$(".trimestres-espai input").attr("disabled", false);
 });
 
-/*
-$("#espaiProfessorS").on("click", function() {
-	$("input[name=mBEspaiServidorProf]").attr("readonly", false);
-	$(".trimestres-espai input").attr("disabled", false);
-});
-
-$("#espaiEstudiantsS").on("click", function() {
-	$("input[name=mBEspaiServidorEst]").attr("readonly", false);
-	$(".trimestres-espai input").attr("disabled", false);
-});
-*/
 
 // Si fem clic en NO volem espai de disc llavors desactivem el camp d'espai
 // corresponent i el de trimestre sempre i quan no tinguem SÍ en l'altre radio
@@ -501,7 +478,7 @@ $("#formFiltreLlistat").on({
 					$("#llistatInici").html($(data).filter("#llistat").html());
 					var tipusLlistat = $(data).filter("#llistat").find("#llistatTable").attr("data-tipus-llistat");
 //					var table = $("#llistatTable").DataTable(dataTableOptions(tipusLlistat));
-					$("#llistatTable").DataTable({language:getLanguageDataTables(),
+					$("#llistatTable").DataTable({language:languageDataTables,
 												  layout: {bottom2: {buttons: getButtonsDataTable(tipusLlistat)}},
 												  order: getOrderColumns(tipusLlistat)});
 					
@@ -553,10 +530,6 @@ $(document).ready(function() {
 });
 
 
-/* --- Imatge de loading --- */
-var loadingImg = '<div class="div-loading text-center"><img src="/nai/img/loading.gif"></div>';
-
-
 function carregaDadesUsuari(nis, desti) {
 	var url = $("#professors").attr("data-url") + "?nis=" + nis;
 	$.get(url, function(data) {
@@ -581,19 +554,15 @@ function carregaDadesUsuari(nis, desti) {
 
             
 var dataTableAssignaturesOptions = {
-	language: getLanguageDataTables(),
+	language: languageDataTables,
 
 }
 var dataTableUsuarisOptions = {
-	language: getLanguageDataTables(),
+	language: languageDataTables,
 	initComplete: function(){
 		$(".div-loading").remove();
 		$("#lUsuarisTable").css('visibility','visible');
 	}
-}
-
-function getLanguageDataTables(){
-	return {url: '/nai/js/dataTable/ca.json'};
 }
 
 function getButtonsDataTable(tipusLlistat){
