@@ -36,17 +36,17 @@ public class ApplicationSecurity extends WebSecurityConfigurerAdapter {
  
     @Autowired
     private CasUserDetailsService casUserDetailsService;
- 
+
     @Bean
-    public ServiceProperties serviceProperties() throws UnknownHostException {
+    ServiceProperties serviceProperties() throws UnknownHostException {
         ServiceProperties serviceProperties = new ServiceProperties();
         serviceProperties.setService(getUrlWithHostName(casProperties.getValidateUrl()));
         serviceProperties.setSendRenew(false);
         return serviceProperties;
     }
- 
+
     @Bean
-    public CasAuthenticationProvider casAuthenticationProvider() throws UnknownHostException {
+    CasAuthenticationProvider casAuthenticationProvider() throws UnknownHostException {
         CasAuthenticationProvider casAuthenticationProvider = new CasAuthenticationProvider();
         casAuthenticationProvider.setAuthenticationUserDetailsService(casUserDetailsService);
         casAuthenticationProvider.setServiceProperties(serviceProperties());
@@ -54,31 +54,31 @@ public class ApplicationSecurity extends WebSecurityConfigurerAdapter {
         casAuthenticationProvider.setKey("an_id_for_this_auth_provider_only");
         return casAuthenticationProvider;
     }
- 
- 
+
+
     @Bean
-    public Cas20ServiceTicketValidator cas20ServiceTicketValidator()  {
+    Cas20ServiceTicketValidator cas20ServiceTicketValidator()  {
         return new Cas20ServiceTicketValidator(casProperties.getReturnUrl());
     }
- 
+
     @Bean
-    public CasAuthenticationFilter casAuthenticationFilter() throws Exception {
+    CasAuthenticationFilter casAuthenticationFilter() throws Exception {
         CasAuthenticationFilter casAuthenticationFilter = new CasAuthenticationFilter();
         casAuthenticationFilter.setAuthenticationManager(authenticationManager());
         return casAuthenticationFilter;
     }
- 
+
     @Bean
-    public CasAuthenticationEntryPoint casAuthenticationEntryPoint() throws UnknownHostException  {
+    CasAuthenticationEntryPoint casAuthenticationEntryPoint() throws UnknownHostException  {
         CasAuthenticationEntryPoint casAuthenticationEntryPoint = new CasAuthenticationEntryPoint();
         casAuthenticationEntryPoint.setLoginUrl(casProperties.getLoginUrl());
         casAuthenticationEntryPoint.setServiceProperties(serviceProperties());
         return casAuthenticationEntryPoint;
     }
- 
-    
+
+
     @Bean
-    public CsrfTokenRepository csrfTokenRepository() {
+    CsrfTokenRepository csrfTokenRepository() {
         HttpSessionCsrfTokenRepository repository = new HttpSessionCsrfTokenRepository();
         repository.setHeaderName("X-XSRF-TOKEN");
         return repository;

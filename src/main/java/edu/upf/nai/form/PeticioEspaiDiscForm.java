@@ -2,8 +2,6 @@ package edu.upf.nai.form;
 
 import java.io.Serializable;
 
-import javax.validation.constraints.Min;
-
 import lombok.Getter;
 import lombok.Setter;
 

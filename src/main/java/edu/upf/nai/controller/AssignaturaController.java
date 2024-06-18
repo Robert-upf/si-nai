@@ -17,8 +17,7 @@ import edu.upf.nai.model.Assignatura;
 import edu.upf.nai.model.Curs;
 import edu.upf.nai.service.interfaces.AssignaturaService;
 import edu.upf.nai.service.interfaces.CursService;
-import lombok.extern.slf4j.Slf4j;
-@Slf4j
+
 @Controller
 @RequestMapping(value = {"/assignatura"})
 public class AssignaturaController {

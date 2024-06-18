@@ -7,7 +7,6 @@ import org.springframework.beans.factory.annotation.Configurable;
 import org.springframework.stereotype.Service;
 
 import edu.upf.nai.model.Peticio;
-import edu.upf.nai.model.Usuari;
 import edu.upf.nai.repository.PeticioRepository;
 import edu.upf.nai.service.interfaces.PeticioService;
  

@@ -10,7 +10,6 @@ import javax.validation.Valid;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.MessageSource;
-import org.springframework.core.env.Environment;
 import org.springframework.stereotype.Controller;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.BindingResult;
@@ -31,9 +30,7 @@ import edu.upf.nai.model.Professor;
 import edu.upf.nai.model.utils.PeticioLlistat;
 import edu.upf.nai.service.interfaces.PeticioService;
 import edu.upf.nai.service.interfaces.ProfessorService;
-import lombok.extern.slf4j.Slf4j;
 
-@Slf4j
 @Controller
 @RequestMapping(value = {"/peticio"})
 public class PeticioController {

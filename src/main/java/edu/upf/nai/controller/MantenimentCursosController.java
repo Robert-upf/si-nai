@@ -35,9 +35,7 @@ import edu.upf.nai.service.interfaces.PeticioService;
 import edu.upf.nai.service.interfaces.ProgramariSistemaOperatiuService;
 import edu.upf.nai.service.interfaces.SistemaOperatiuCursService;
 import edu.upf.nai.service.interfaces.SistemaOperatiuService;
-import lombok.extern.slf4j.Slf4j;
 
-@Slf4j
 @Controller
 @RequestMapping(value = {"/mantCursos"})
 public class MantenimentCursosController {

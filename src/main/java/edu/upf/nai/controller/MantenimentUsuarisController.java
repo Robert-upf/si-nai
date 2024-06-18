@@ -6,7 +6,6 @@ import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.autoconfigure.web.ServerProperties;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -27,18 +26,13 @@ import edu.upf.nai.model.Usuari;
 import edu.upf.nai.security.UserDetailsImpl;
 import edu.upf.nai.service.interfaces.RolsService;
 import edu.upf.nai.service.interfaces.UsuariService;
-import lombok.extern.slf4j.Slf4j;
 
-@Slf4j
 @Controller
 @RequestMapping(value = {"/mantUsuaris"})
 public class MantenimentUsuarisController {
     
 	@PersistenceContext
     private EntityManager entityManager;
-	
-	@Autowired
-	private ServerProperties serverProperties;
 	
 	@Autowired
 	private UsuariService usuariService;

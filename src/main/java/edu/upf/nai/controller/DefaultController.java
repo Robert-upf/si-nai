@@ -8,6 +8,7 @@ import org.springframework.boot.autoconfigure.web.ServerProperties;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.ModelAndView;
 import org.springframework.web.servlet.view.RedirectView;
@@ -24,7 +25,7 @@ public class DefaultController {
 	@Autowired
 	private ServerProperties serverProperties;
 	
-    @RequestMapping()
+    @GetMapping("")
     public ModelAndView inici() {
 
         // Obtenim usuari logat (nom i nis)
