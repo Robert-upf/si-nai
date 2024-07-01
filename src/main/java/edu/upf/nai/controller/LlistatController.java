@@ -25,9 +25,7 @@ import edu.upf.nai.service.interfaces.CursService;
 import edu.upf.nai.service.interfaces.EdificiService;
 import edu.upf.nai.service.interfaces.PeticioService;
 import edu.upf.nai.service.interfaces.ProgramariService;
-import lombok.extern.slf4j.Slf4j;
 
-@Slf4j
 @Controller
 @RequestMapping(value = {"/llistat"})
 public class LlistatController {
@@ -219,10 +217,6 @@ public class LlistatController {
 
 
 		List<Peticio> lPeticio = peticioService.filtrarPerCursEdifici(codCurs, codEdifici);
-		log.info("CodCurs: " + codCurs);
-		log.info("codEdifici: " + codEdifici);
-
-		log.info("SIZE: " + lPeticio.size());
 		
 		ModelAndView vista = new ModelAndView(LlistatEnum.LLISTAT_FORMULARIS_FILTRAT.getView());
     	vista.addObject("lPeticio", lPeticio);

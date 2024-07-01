@@ -1,6 +1,3 @@
-<!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
-
 <!-- Si és una alta d'usuari mostrem el formulari del cercador -->
 <th:block th:if="${usuari.nis == 0 }">
 	<div th:replace="cercadorUsuaris/formCercaUsuaris :: formCercaUsuaris(perfil='pas', tipus='usuari')"></div>
@@ -27,5 +24,3 @@
 		</select>
 	</div>		
 </form>
-
-</html>

@@ -29,9 +29,7 @@ import edu.upf.nai.form.SistemaOperatiuForm;
 import edu.upf.nai.model.SistemaOperatiu;
 import edu.upf.nai.service.interfaces.SistemaOperatiuCursService;
 import edu.upf.nai.service.interfaces.SistemaOperatiuService;
-import lombok.extern.slf4j.Slf4j;
 
-@Slf4j
 @Controller
 @RequestMapping(value = {"/mantSistemesOperatius"})
 public class MantenimentSistemesOperatiusController {

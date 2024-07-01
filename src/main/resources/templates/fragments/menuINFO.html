@@ -1,34 +1,27 @@
-<!DOCTYPE html>
-
 <!-- menu.html -->
-
-<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
-	
-	<div th:fragment="menu">	 
-		<div id="sidebar">
-		<ul>
-			<li><a th:href="@{/}" th:title="#{menu.opcio.nai}" th:text="#{menu.opcio.nai}"></a></li>
-			<li><a th:href="@{/formNai}" th:title="#{menu.opcio.formulari}" th:text="#{menu.opcio.formulari}"></a></li>
-			<li>
-				<a href="#llistats-collapse" data-toggle="collapse" th:title="#{menu.opcio.llistats}"><span th:text="#{menu.opcio.llistats}"></span><span class="oi oi-chevron-bottom float-right"></span></a>
-				<ul id="llistats-collapse" class="list-unstyled collapse">
-					<li>
-						<a th:href="@{/llistat/formularis}" th:title="#{menu.opcio.llistat.formularis}"><span th:text="#{menu.opcio.llistat.formularis}"></span></a>
-					</li>
-					<li>
-						<a th:href="@{/llistat/programari}" th:title="#{menu.opcio.llistat.programari}"><span th:text="#{menu.opcio.llistat.programari}"></span></a>
-					</li>
-					<li>
-						<a th:href="@{/llistat/espai-disc}" th:title="#{menu.opcio.llistat.espai.disc}"><span th:text="#{menu.opcio.llistat.espai.disc}"></span></a>
-					</li>
-				</ul>
-			</li>
-			<li><a th:href="@{/mantSistemesOperatius}" th:title="#{menu.opcio.manteniment.sistemes.operatius}" th:text="#{menu.opcio.manteniment.sistemes.operatius}"></a></li>
-			<li><a th:href="@{/mantEdificis}" th:title="#{menu.opcio.manteniment.edificis}" th:text="#{menu.opcio.manteniment.edificis}"></a></li>
-			<li><a th:href="@{/mantCursos}" th:title="#{menu.opcio.manteniment.cursos}" th:text="#{menu.opcio.manteniment.cursos}"></a></li>
-			<li sec:authorize="hasAuthority('ADMIN')"><a th:href="@{/mantUsuaris}" th:title="#{menu.opcio.manteniment.usuaris}" th:text="#{menu.opcio.manteniment.usuaris}"></a></li>
-		</ul>
-		</div>
+<div th:fragment="menu">	 
+	<div id="sidebar">
+	<ul>
+		<li><a th:href="@{/}" th:title="#{menu.opcio.nai}" th:text="#{menu.opcio.nai}"></a></li>
+		<li><a th:href="@{/formNai}" th:title="#{menu.opcio.formulari}" th:text="#{menu.opcio.formulari}"></a></li>
+		<li>
+			<a href="#llistats-collapse" data-toggle="collapse" th:title="#{menu.opcio.llistats}"><span th:text="#{menu.opcio.llistats}"></span><span class="fa fa-chevron-down float-right"></span></a>
+			<ul id="llistats-collapse" class="list-unstyled collapse">
+				<li>
+					<a th:href="@{/llistat/formularis}" th:title="#{menu.opcio.llistat.formularis}"><span th:text="#{menu.opcio.llistat.formularis}"></span></a>
+				</li>
+				<li>
+					<a th:href="@{/llistat/programari}" th:title="#{menu.opcio.llistat.programari}"><span th:text="#{menu.opcio.llistat.programari}"></span></a>
+				</li>
+				<li>
+					<a th:href="@{/llistat/espai-disc}" th:title="#{menu.opcio.llistat.espai.disc}"><span th:text="#{menu.opcio.llistat.espai.disc}"></span></a>
+				</li>
+			</ul>
+		</li>
+		<li><a th:href="@{/mantSistemesOperatius}" th:title="#{menu.opcio.manteniment.sistemes.operatius}" th:text="#{menu.opcio.manteniment.sistemes.operatius}"></a></li>
+		<li><a th:href="@{/mantEdificis}" th:title="#{menu.opcio.manteniment.edificis}" th:text="#{menu.opcio.manteniment.edificis}"></a></li>
+		<li><a th:href="@{/mantCursos}" th:title="#{menu.opcio.manteniment.cursos}" th:text="#{menu.opcio.manteniment.cursos}"></a></li>
+		<li sec:authorize="hasAuthority('ADMIN')"><a th:href="@{/mantUsuaris}" th:title="#{menu.opcio.manteniment.usuaris}" th:text="#{menu.opcio.manteniment.usuaris}"></a></li>
+	</ul>
 	</div>
-	
-</html>
+	</div>

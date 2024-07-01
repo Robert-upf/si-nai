@@ -41,9 +41,7 @@ import edu.upf.nai.service.interfaces.ProfessorService;
 import edu.upf.nai.service.interfaces.ProgramariService;
 import edu.upf.nai.service.interfaces.ProgramariSistemaOperatiuService;
 import edu.upf.nai.service.interfaces.SistemaOperatiuCursService;
-import lombok.extern.slf4j.Slf4j;
 
-@Slf4j
 @Controller
 @RequestMapping(value = {"/formNai"})
 public class FormulariNaiController {

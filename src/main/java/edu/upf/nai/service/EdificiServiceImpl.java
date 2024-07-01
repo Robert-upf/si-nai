@@ -6,7 +6,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import edu.upf.nai.model.Edifici;
-import edu.upf.nai.model.SistemaOperatiu;
 import edu.upf.nai.repository.EdificiRepository;
 import edu.upf.nai.service.interfaces.EdificiService;
  

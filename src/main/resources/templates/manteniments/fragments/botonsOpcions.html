@@ -1,34 +1,43 @@
 <td th:fragment="botonsOpcions(urlController,id)" class="align-content-center">
+	<a href="#" class="editar-btn pr-3" data-toggle="modal" data-target="#modalEditar" th:data-url="@{__${urlController}__/obtenir/__${id}__}">
+	  <span class="fa fa-edit" th:title="#{manteniment.editar}" aria-hidden="true"></span>
+	</a>
+	<a href="#" class="eliminar-btn" data-toggle="modal" data-target="#modalEsborrar" th:data-id="${id}" th:data-url="@{__${urlController}__/eliminar/__${id}__}">
+	  <span class="fa fa-trash" th:title="#{manteniment.esborrar}" aria-hidden="true"></span>
+	</a>
+</td>
+
+<td th:fragment="botonsOpcionsUsuari(urlController,id)" class="align-content-center">
 	<a th:if="${#authentication.principal.nis != __${id}__}" href="#" class="editar-btn pr-3" data-toggle="modal" data-target="#modalEditar" th:data-url="@{__${urlController}__/obtenir/__${id}__}">
-	  <span class="oi oi-pencil" th:title="#{manteniment.editar}" aria-hidden="true"></span>
+	  <span class="fa fa-edit" th:title="#{manteniment.editar}" aria-hidden="true"></span>
 	</a>
 	<a th:if="${#authentication.principal.nis != __${id}__}" href="#" class="eliminar-btn" data-toggle="modal" data-target="#modalEsborrar" th:data-id="${id}" th:data-url="@{__${urlController}__/eliminar/__${id}__}">
-	  <span class="oi oi-trash" th:title="#{manteniment.esborrar}" aria-hidden="true"></span>
+	  <span class="fa fa-trash" th:title="#{manteniment.esborrar}" aria-hidden="true"></span>
 	</a>
 </td>
 
 <td th:fragment="botonsOpcionsCurs(urlController,id)" class="align-content-center">
 	<a href="#" class="editar-btn pr-3" data-toggle="modal" data-target="#modalEditar" th:data-url="@{__${urlController}__/obtenir/__${id}__}">
-	  <span class="oi oi-pencil" th:title="#{manteniment.editar}" aria-hidden="true"></span>
+	  <span class="fa fa-edit" th:title="#{manteniment.editar}" aria-hidden="true"></span>
 	</a>
 	<a  th:if="${curs.cursDefecteSn == 'N'}" href="#" class="eliminar-btn" data-toggle="modal" data-target="#modalEsborrar" th:data-id="${id}" th:data-url="@{__${urlController}__/eliminar/__${id}__}">
-	  <span class="oi oi-trash" th:title="#{manteniment.esborrar}" aria-hidden="true"></span>
+	  <span class="fa fa-trash" th:title="#{manteniment.esborrar}" aria-hidden="true"></span>
 	</a>
 </td>
 
 
 <td th:fragment="botonsOpcionsEspaiDisc(urlController,id)" class="align-content-center">
 	<a href="#" class="editar-btn pr-3" data-toggle="modal" data-target="#modalEditar" th:data-url="@{__${urlController}__/obtenir/__${id}__}">
-	  <span class="oi oi-pencil" th:title="#{manteniment.editar.espai.disc}" aria-hidden="true"></span>
+	  <span class="fa fa-editl" th:title="#{manteniment.editar.espai.disc}" aria-hidden="true"></span>
 	</a>
 </td>
 
 <td th:fragment="botonsOpcionsFormulari(urlController,id)" class="align-content-center">
 	<a href="#" class="veure-peticio pr-3" th:data-url="@{__${urlController}__/veure}" th:data-peticio="${id}">
-	  <span class="oi oi-document" th:title="#{llistat.helper.veure.peticio}" aria-hidden="true"></span>
+	  <span class="fa fa-file" th:title="#{llistat.helper.veure.peticio}" aria-hidden="true"></span>
 	</a>
 	<a href="#" class="accio-btn pr-3" data-toggle="modal" data-target="#modalAccio" th:data-id="${id}" th:data-url="@{__${urlController}__/obtenir-correus/__${id}__}">
-	  <span class="oi oi-envelope-closed" th:title="#{peticio.reenviar.missatge}" aria-hidden="true"></span>
+	  <span class="fa fa-envelope" th:title="#{peticio.reenviar.missatge}" aria-hidden="true"></span>
 	</a>
 </td>
 

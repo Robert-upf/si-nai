@@ -14,9 +14,7 @@ import org.springframework.security.oauth2.core.AuthorizationGrantType;
 import org.springframework.web.reactive.function.client.WebClient;
 
 import edu.upf.nai.properties.OAuthProperties;
-import lombok.extern.slf4j.Slf4j;
 
-@Slf4j
 @Configuration
 public class WebClientConfig {
 	

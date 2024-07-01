@@ -1,39 +1,30 @@
-<!DOCTYPE html>
-
-<html lang="ca" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
-<head></head>
-
-<body>
-	<span id="total-assignatures" data-th-text="${numAssignatures}"></span>
-	<!--<p id="lAssignatures" class="d-none" data-th-text="${lAssignatures}"></p>-->
-	<div id="lAssignatures">
-		<table id="lAssignaturesTable" class="display" style="width:100%">
-			<thead>
-				<tr>
-					<th data-th-text="#{formulari.label.codi}"></th>
-					<th data-th-text="#{formulari.label.assig}"></th>
-					<th data-th-text="#{formulari.label.centre}"></th>
-					<th data-th-text="#{formulari.label.estudi}"></th>
+<span id="total-assignatures" data-th-text="${numAssignatures}"></span>
+<!--<p id="lAssignatures" class="d-none" data-th-text="${lAssignatures}"></p>-->
+<div id="lAssignatures">
+	<table id="lAssignaturesTable" class="display" style="width:100%">
+		<thead>
+			<tr>
+				<th data-th-text="#{formulari.label.codi}"></th>
+				<th data-th-text="#{formulari.label.assig}"></th>
+				<th data-th-text="#{formulari.label.centre}"></th>
+				<th data-th-text="#{formulari.label.estudi}"></th>
+			</tr>
+		</thead>
+		<tbody>
+			<th:block th:each="assignatura,index : ${lAssignatures}">
+				<tr th:id="${'assig-' + index.count}" class="assignatura-seleccionable">
+					<td class="cod-assignatura" data-th-text="${assignatura.codAssignatura}"></td>
+					<td class="desc-assignatura" data-th-text="${assignatura.descAssignatura}"></td>
+					<td>
+						<span class="centre-assignatura" data-th-text="${assignatura.descCentre}">
+						</span><span class="cod-centre" hidden data-th-text="${assignatura.codCentre}"></span>
+					</td>
+					<td>
+						<span class="estudi-assignatura" data-th-text="${assignatura.descEstudi}"></span>
+						<span class="cod-estudi" hidden data-th-text="${assignatura.codEstudi}"></span>
+					</td>
 				</tr>
-			</thead>
-			<tbody>
-				<th:block th:each="assignatura,index : ${lAssignatures}">
-					<tr th:id="${'assig-' + index.count}" class="assignatura-seleccionable">
-						<td class="cod-assignatura" data-th-text="${assignatura.codAssignatura}"></td>
-						<td class="desc-assignatura" data-th-text="${assignatura.descAssignatura}"></td>
-						<td>
-							<span class="centre-assignatura" data-th-text="${assignatura.descCentre}">
-							</span><span class="cod-centre" hidden data-th-text="${assignatura.codCentre}"></span>
-						</td>
-						<td>
-							<span class="estudi-assignatura" data-th-text="${assignatura.descEstudi}"></span>
-							<span class="cod-estudi" hidden data-th-text="${assignatura.codEstudi}"></span>
-						</td>
-					</tr>
-				</th:block>
-			</tbody>
-		</table>
-	</div>
-</body>
-
-</html>
+			</th:block>
+		</tbody>
+	</table>
+</div>

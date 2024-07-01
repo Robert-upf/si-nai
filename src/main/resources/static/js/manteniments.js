@@ -1,3 +1,6 @@
+//-----------------------------//
+// ---- Preparació taules ---- //
+//-----------------------------//
 $(document).ready(function() {
 	//Instanciem les DataTables de cada menteniment
 	$("#mantenimentTable[name='usuaris-table']").DataTable(dataTableMantenimentUsuarisOptions);
@@ -44,19 +47,6 @@ $("body").on("click",".editar-btn, .alta-btn", function(){
 });
 
 
-/*
-$("body").on("click", "#testMail", function(){
-		let token = document.querySelector("meta[name='_csrf']").content;
-		$.ajax({
-			type: 'POST',
-			headers: {'X-CSRF-TOKEN': token},
-			url: "/nai/enviarCorreu/confirmacioPeticio/488",			
-			success: function(data) {
-				console.log("MAIL ENVIAT");
-			}
-		});
-});
-*/
 $("body").on("click", "#guardarEntitatbtn", function(){
 		$(".appear").removeClass("appear");
 		var url = $(".form-edit").attr("action");
@@ -228,45 +218,48 @@ $("body").on("click", "#modalEditar .usuari-seleccionable",
 		$("#formEditarUsuari").removeClass("d-none");
 });
 
-/* ------ Opcions de DataTables ------- */
-var languageDataTables = {url: '/nai/js/dataTable/ca.json'};
+//---------------------------------//
+// ---- Opcions de DataTables ---- // 
+//---------------------------------//
+
+
+// Quan s'ha carregat la taula eliminem la imatge
+// de loading i fem visible la taula de manteniment
+function dataTableInitcomplete(){
+	$(".div-loading").remove();
+	$("#mantenimentTable").css('visibility','visible');
+}
+
+
+// Opcions específiques per taula
+//--------------------------------------------
+// Per cada tipus de manteniment haurem de crear una variable
+// amb les opcions de columnes i ordenació
 
 var dataTableMantenimentUsuarisOptions = {
 	language: languageDataTables,
 	columns: [null, null, null, { width: '5%' }],
 	order: [[1, 'asc']],
-	initComplete: function(){
-		$(".div-loading").remove();
-		$("#mantenimentTable").css('visibility','visible');
-	}
+	initComplete: dataTableInitcomplete()
 }
 
 var dataTableMantenimentCursosOptions = {
 	language: languageDataTables,
 	columns: [null, null, null, null, null, { width: '5%' }],
 	order: [[0, 'desc']],
-	initComplete: function(){
-		$(".div-loading").remove();
-		$("#mantenimentTable").css('visibility','visible');
-	}
+	initComplete: dataTableInitcomplete()
 }
 
 var dataTableMantenimentSistemesOperatiusOptions = {
 	language: languageDataTables,
 	columns: [null, { width: '30%' }, { width: '5%' }],
 	order: [[1, 'desc']],
-	initComplete: function(){
-		$(".div-loading").remove();
-		$("#mantenimentTable").css('visibility','visible');
-	}
+	initComplete: dataTableInitcomplete()
 }
 
 var dataTableMantenimentEdificisOptions = {
 	language: languageDataTables,
 	columns: [null, null, null, { width: '5%' }],
 	order: [[1, 'desc']],
-	initComplete: function(){
-		$(".div-loading").remove();
-		$("#mantenimentTable").css('visibility','visible');
-	}
+	initComplete: dataTableInitcomplete()
 }
