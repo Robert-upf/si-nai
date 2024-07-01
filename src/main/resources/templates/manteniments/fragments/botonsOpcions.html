@@ -1,4 +1,13 @@
 <td th:fragment="botonsOpcions(urlController,id)" class="align-content-center">
+	<a href="#" class="editar-btn pr-3" data-toggle="modal" data-target="#modalEditar" th:data-url="@{__${urlController}__/obtenir/__${id}__}">
+	  <span class="fa fa-edit" th:title="#{manteniment.editar}" aria-hidden="true"></span>
+	</a>
+	<a href="#" class="eliminar-btn" data-toggle="modal" data-target="#modalEsborrar" th:data-id="${id}" th:data-url="@{__${urlController}__/eliminar/__${id}__}">
+	  <span class="fa fa-trash" th:title="#{manteniment.esborrar}" aria-hidden="true"></span>
+	</a>
+</td>
+
+<td th:fragment="botonsOpcionsUsuari(urlController,id)" class="align-content-center">
 	<a th:if="${#authentication.principal.nis != __${id}__}" href="#" class="editar-btn pr-3" data-toggle="modal" data-target="#modalEditar" th:data-url="@{__${urlController}__/obtenir/__${id}__}">
 	  <span class="fa fa-edit" th:title="#{manteniment.editar}" aria-hidden="true"></span>
 	</a>
