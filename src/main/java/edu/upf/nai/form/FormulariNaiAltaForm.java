@@ -1,6 +1,9 @@
 package edu.upf.nai.form;
 
+import java.time.LocalDateTime;
 import java.util.List;
+
+import org.springframework.format.annotation.DateTimeFormat;
 
 import lombok.Getter;
 import lombok.Setter;
@@ -35,4 +38,23 @@ public class FormulariNaiAltaForm {
 	private String trimEspaiDisc2SN;
 	private String trimEspaiDisc3SN;
 	private String observacionsEspai;
+	private Integer numAlumnesDVI;
+	private String trimVDI1SN;
+	private String trimVDI2SN;
+	private String trimVDI3SN;
+	private Integer numAlumnesCluster;
+	
+    @DateTimeFormat (pattern="yyyy-MM-dd")
+    private LocalDateTime dataIniCluster;
+    
+    @DateTimeFormat (pattern="yyyy-MM-dd")
+    private LocalDateTime dataFiCluster;
+    
+    @DateTimeFormat (pattern="yyyy-MM-dd")
+    private LocalDateTime dataFiServeiCluster;
+	
+    private String trimCluster1SN;
+	private String trimCluster2SN;
+	private String trimCluster3SN;
+	
 }

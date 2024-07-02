@@ -19,6 +19,7 @@ public class EdificiForm implements Serializable {
 	private String  descEdifici;
 	private String  correu;
 	private String  visibleSN;
+	private String  mostrarVDIIClusterSN;
 	@DateTimeFormat (pattern="yyyy-MM-dd") 
 	private LocalDate dataInici;
 	@DateTimeFormat (pattern="yyyy-MM-dd") 

@@ -1,0 +1,108 @@
+<div th:fragment="requerimentsCluster" id="cardCluster" class="card vdi-cluster" hidden>
+	<h5 class="card-header" data-th-text="#{formulari.titol.cluster}"></h5>
+	<div id="cluster" class="card-body">
+		
+		<div class="row vdi-head font-weight-bold pr-lg-3 d-none d-lg-flex">
+			<div class="col-5 col-lg-2 align-self-center">
+				<span data-th-text="#{formulari.label.cluster.max.alumnes}"></span>
+			</div>
+			<div class="col-5 col-lg-2 align-self-center">
+				<span data-th-text="#{formulari.label.cluster.data.ini}"></span>
+			</div>
+			<div class="col-5 col-lg-2 align-self-center">
+				<span data-th-text="#{formulari.label.cluster.data.fi}"></span>
+			</div>
+			<div class="col-5 col-lg-2 align-self-center">
+				<span data-th-text="#{formulari.label.cluster.data.fi.servei}"></span>
+			</div>
+			<div class="col-3 col-lg-4 text-center align-self-center">
+				<span data-th-text="#{formulari.label.trimestres.programari}"></span><br>
+				<span class="text-mes-petit"
+					data-th-text="#{formulari.label.info.trimestres.programari}"></span><br>
+				<div class="row">
+					<div class="col-4">
+						<span class="text-col-trimestre"
+							data-th-text="#{formulari.label.primer.trimestre.programari}"></span>
+					</div>
+					<div class="col-4">
+						<span class="text-col-trimestre"
+							data-th-text="#{formulari.label.segon.trimestre.programari}"></span>
+					</div>
+					<div class="col-4">
+						<span class="text-col-trimestre"
+							data-th-text="#{formulari.label.tercer.trimestre.programari}"></span>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="row pt-3 pb-2 pr-lg-3">
+			<div class="col-12 col-lg-2 pb-2 alumnes-cluster align-self-center">
+				<div class="row">
+					<div class="col-6 col-md-4 d-lg-none font-weight-bold align-self-center" data-th-text="#{formulari.label.cluster.max.alumnes}"></div>
+					<div class="col-3 col-lg-12 d-lg-flex p-0 align-self-center">
+						<input id="numAlumnesCluster" name="numAlumnesClsuter" type="number" value="0" min="0" class="form-control">
+					</div>
+				</div>
+			</div>
+			<div class="col-12 col-lg-2 pb-2 data-ini-cluster align-self-center">
+				<div class="row">
+					<div class="col-6 col-md-4 d-lg-none font-weight-bold align-self-center" data-th-text="#{formulari.label.cluster.data.ini}"></div>
+					<div class="col-3 col-lg-12 d-lg-flex p-0 align-self-center">
+						<input id="dataIniCluster" name="dataIniCluster" type="date" class="form-control" th:min="${#calendars.format(#calendars.createNow(), 'yyyy-MM-dd')}">
+					</div>
+				</div>
+			</div>			
+			<div class="col-12 col-lg-2 pb-2 data-ini-cluster align-self-center">
+				<div class="row">
+					<div class="col-6 col-md-4 d-lg-none font-weight-bold align-self-center" data-th-text="#{formulari.label.cluster.data.ini}"></div>
+					<div class="col-3 col-lg-12 d-lg-flex p-0 align-self-center">
+						<input id="dataFiCluster" name="dataFiCluster" type="date" class="form-control" th:min="${#calendars.format(#calendars.createNow(), 'yyyy-MM-dd')}">
+					</div>
+				</div>
+			</div>			
+			<div class="col-12 col-lg-2 pb-2 data-ini-cluster align-self-center">
+				<div class="row">
+					<div class="col-6 col-md-4 d-lg-none font-weight-bold align-self-center" data-th-text="#{formulari.label.cluster.data.ini}"></div>
+					<div class="col-3 col-lg-12 d-lg-flex p-0 align-self-center">
+						<input id="dataFiServeiCluster" name="dataFiServeiCluster" type="date" class="form-control" th:min="${#calendars.format(#calendars.createNow(), 'yyyy-MM-dd')}">
+					</div>
+				</div>
+			</div>			
+			<div class="col-12 col-lg-4 pb-2 p-lg-0 trimestres-cluster text-lg-center align-self-center">
+				<div class="row">
+					<div class="col-6 col-md-4 d-lg-none font-weight-bold align-self-center" data-th-text="#{formulari.label.trimestres.programari}"></div>
+					<div class="row col-6 col-md-8 col-lg-12 p-0 p-lg-3">
+						<div class="col-3 col-md-2 col-lg-4 p-0">
+							<input name="trimCluster1SN" type="checkbox" class="form-control w-auto d-inline" value="S" disabled>
+							<span class="text-col-trimestre d-lg-none"
+								data-th-text="#{formulari.label.primer.trimestre.programari}"></span>
+						</div>
+						<div class="col-3 col-md-2 col-lg-4 p-0">
+							<input name="trimCluster2SN" type="checkbox" class="form-control w-auto d-inline" value="S" disabled>
+							<span class="text-col-trimestre d-lg-none"
+								data-th-text="#{formulari.label.segon.trimestre.programari}"></span>
+						</div>
+						<div class="col-3 col-md-2 col-lg-4 p-0">
+							<input name="trimCluster3SN" type="checkbox" class="form-control w-auto d-inline" value="S" disabled>
+							<span class="text-col-trimestre d-lg-none"
+								data-th-text="#{formulari.label.tercer.trimestre.programari}"></span>
+						</div>
+					</div>
+				</div>
+			</div>
+
+		</div>
+		<span class="info-form-error info-cluster-demanat-num"
+			data-th-text="#{formulari.cluster.error.num}" hidden></span>
+		<span class="info-form-error info-cluster-demanat-trimestre"
+			data-th-text="#{formulari.cluster.error.trimestre}" hidden></span>
+		<span class="info-form-error info-cluster-demanat-data-ini"
+			data-th-text="#{formulari.cluster.error.data.ini}" hidden></span>
+		<span class="info-form-error info-cluster-demanat-data-fi"
+			data-th-text="#{formulari.cluster.error.data.fi}" hidden></span>
+		<span class="info-form-error info-cluster-demanat-data-fi-servei"
+			data-th-text="#{formulari.cluster.error.data.fi.servei}" hidden></span>
+		<br>
+	</div>
+
+</div>

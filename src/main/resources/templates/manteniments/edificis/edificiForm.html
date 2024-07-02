@@ -23,4 +23,13 @@
 		</select>
 		<span class="info-form-error" th:if="${#fields.hasErrors('visibleSN')}" th:errors="*{visibleSN}"></span>
 	</div>
+
+	<div class="form-group">
+		<label for="mostrarVDIIClusterSN" th:text="#{manteniment.edificis.mostrar.vdi.cluster}"></label>
+		<select th:attr="class=${!#fields.hasErrors('mostrarVDIIClusterSN') ? 'form-control' : 'form-control form-input-error'}" th:field="*{mostrarVDIIClusterSN}">
+			<option value="N" th:text="#{opcioSN.no}" th:selected="${edificiForm.mostrarVDIIClusterSN == 'N'}"></option>
+			<option value="S" th:text="#{opcioSN.si}" th:selected="${edificiForm.mostrarVDIIClusterSN == 'S'}"></option>
+		</select>
+		<span class="info-form-error" th:if="${#fields.hasErrors('mostrarVDIIClusterSN')}" th:errors="*{mostrarVDIIClusterSN}"></span>
+	</div>
 </form>

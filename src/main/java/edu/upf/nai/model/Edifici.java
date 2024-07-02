@@ -44,6 +44,9 @@ public class Edifici {
 	
 	@Column(name = "visible_sn")
 	private String visibleSn;
+
+	@Column(name = "mostrar_vdi_i_cluster_sn")
+	private String mostrarVDIIClusterSN;
 	
 	@NonNull
 	@Column(name = "useralta")

@@ -88,7 +88,7 @@ $("#formFormulariAlta").on("submit", function(event) {
 		errors = true;
 	}
 
-	// Validem edifici
+	// Validem professor
 	if ($(".professor").length == 0) {
 		$(".info-llista-professors").removeAttr("hidden");
 		$("#cardProfessors .card-body").addClass("card-error");
@@ -116,6 +116,16 @@ $("#formFormulariAlta").on("submit", function(event) {
 		errors = true;
 	}
 
+	// Validació de VDI
+	if (!validarVDI()){
+		errors = true;
+	}
+
+	// Validació de Clúster
+	if (!validarCluster()){
+		errors = true;
+	}
+	
 	if (!errors) {
 		$("#formFormulariAlta")[0].submit();
 	} else {
@@ -141,6 +151,77 @@ function validarEspaiDisc(){
 	return valid;
 }
 
+
+// Funció per validar la petició de VDI
+function validarVDI(){
+	var valid = true;
+	var numEdifici = $("#edificiAssig").val();
+	var mostrarVdiCluster = $("#edificiAssig option[value=" + numEdifici + "]").attr("data-vdi-cluster");
+	if(mostrarVdiCluster == "S"){ // Només fem validació si l'edifici demana VID i Clúster
+		if ($("#numAlumnesVDI").val() < 0) {
+			$(".info-vdi-demanat-num").removeAttr("hidden");
+			$("#cardVDI .card-body").addClass("card-error");
+			valid = false;
+		}
+		if ($("#numAlumnesVDI").val() != 0) {
+			if (!$("input[name=trimVDI1SN]").is(":checked") &&
+				!$("input[name=trimVDI2SN]").is(":checked") &&
+				!$("input[name=trimVDI3SN]").is(":checked")) {
+	
+				$(".info-vdi-demanat").removeAttr("hidden");
+				$("#cardVDI .card-body").addClass("card-error");
+				valid = false;
+			}
+		}
+	}
+	return valid;
+}
+
+// Funció per validar la petició de Clúster
+function validarCluster(){
+	var valid = true;
+	var numEdifici = $("#edificiAssig").val();
+	var mostrarVdiCluster = $("#edificiAssig option[value=" + numEdifici + "]").attr("data-vdi-cluster");
+	if(mostrarVdiCluster == "S"){ // Només fem validació si l'edifici demana VID i Clúster
+		if ($("#numAlumnesCluster").val() < 0) {
+			$(".info-cluster-demanat-num").removeAttr("hidden");
+			valid = false;
+		}
+		if ($("#numAlumnesCluster").val() != 0) {
+			if (!$("input[name=trimCluster1SN]").is(":checked") &&
+				!$("input[name=trimCluster2SN]").is(":checked") &&
+				!$("input[name=trimCluster3SN]").is(":checked")) {
+	
+				$(".info-cluster-demanat-trim").removeAttr("hidden");
+
+				valid = false;
+			}
+			var dataAvui = new Date();
+			var dataIni = new Date($("#dataIniCluster").val());
+			var dataFi = new Date($("#dataFiCluster").val());
+			var dataFiServei = new Date($("#dataFiServeiCluster").val());
+			
+			if (dataIni < dataAvui ){
+				$(".info-cluster-demanat-data-ini").removeAttr("hidden");
+				valid = false;
+			}
+			if (dataFi <= dataIni ){
+				$(".info-cluster-demanat-data-fi").removeAttr("hidden");
+				valid = false;
+			}
+			if (dataFiServei < dataFi ){
+				$(".info-cluster-demanat-data-fi-servei").removeAttr("hidden");
+				valid = false;
+			}
+			
+		}
+		
+	}
+	if(!valid){
+		$("#cardCluster .card-body").addClass("card-error");
+	}
+	return valid;
+}
 
 // Traiem la class appear-error quan fem clic en una card
 // d'aquesta forma si li hem de tornar a assignar farà l'edefte.
@@ -439,6 +520,37 @@ $("body").on("click", "#espaiEstudiantsN", function(){
 
 // ----------------------
 
+// ------- VDI i CLÚSTER --------
+
+$("body").on("change", "#edificiAssig", function(){
+	var numEdifici = $(this).val();
+	var mostrarVdiCluster = $("#edificiAssig option[value=" + numEdifici + "]").attr("data-vdi-cluster");
+	if(mostrarVdiCluster == "S"){
+		$(".vdi-cluster").removeAttr("hidden");
+	}else{
+		$(".vdi-cluster").attr("hidden","hidden");
+	}
+});
+
+// --- VDI ---
+$("body").on("keyup", "#numAlumnesVDI", function(){
+	if($(this).val() != 0){
+		$(".trimestres-vdi input").attr("disabled", false);
+	}else{
+		$(".trimestres-vdi input").attr("disabled", true).prop("checked", false);
+	}
+});
+
+// --- CLÚSTER ---
+$("body").on("keyup", "#numAlumnesCluster", function(){
+	if($(this).val() != 0){
+		$(".trimestres-cluster input").attr("disabled", false);
+	}else{
+		$(".trimestres-cluster input").attr("disabled", true).prop("checked", false);
+	}
+});
+
+// ----------------------
 
 // ----------- LLISTAT FORMULARIS / PROGRAMARI / ESPAI DE DISC FILTRAT -----------------------
 // En fer clic al botó de llistar:

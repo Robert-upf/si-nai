@@ -2,5 +2,6 @@
 	<td th:text="${edifici.descEdifici}"></td>
 	<td th:text="${edifici.correu}"></td>
 	<td th:text="${edifici.visibleSn}" class="align-content-center"></td>
+	<td th:text="${edifici.mostrarVDIIClusterSN}" class="align-content-center"></td>
 	<td th:replace="manteniments/fragments/botonsOpcions :: botonsOpcions(urlController='__${urlController}__',id=__${edifici.codEdifici}__)"></td>
 </tr>

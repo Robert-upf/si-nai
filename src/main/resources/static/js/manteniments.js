@@ -259,7 +259,7 @@ var dataTableMantenimentSistemesOperatiusOptions = {
 
 var dataTableMantenimentEdificisOptions = {
 	language: languageDataTables,
-	columns: [null, null, null, { width: '5%' }],
+	columns: [null, null, null, null, { width: '5%' }],
 	order: [[1, 'desc']],
 	initComplete: dataTableInitcomplete()
 }
