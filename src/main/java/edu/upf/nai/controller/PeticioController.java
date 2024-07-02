@@ -30,7 +30,9 @@ import edu.upf.nai.model.Professor;
 import edu.upf.nai.model.utils.PeticioLlistat;
 import edu.upf.nai.service.interfaces.PeticioService;
 import edu.upf.nai.service.interfaces.ProfessorService;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 @Controller
 @RequestMapping(value = {"/peticio"})
 public class PeticioController {
@@ -190,12 +192,13 @@ public class PeticioController {
         	return vista;
         }else {
         	// Enviem els missatges
-        	ModelAndView vista = new ModelAndView(UtilsEnum.MISSATGE_INFORMATIU.getView());        	
+        	ModelAndView vista = new ModelAndView(UtilsEnum.MISSATGE_INFORMATIU.getView());
         	try {
         		enviarCorreuController.confirmacioPeticio(id, correusPeticioForm.getLCorreuElectronic());
         		vista.addObject("missatge", "peticio.reenviament.correu.correcte");	
         	}catch(Exception e) {
         		vista.addObject("missatge", "peticio.reenviament.correu.error");
+	    		log.error("Error enviant missatge de la petició " + id);
         	}
 
     		return vista;

@@ -39,9 +39,7 @@ import edu.upf.nai.service.interfaces.ProfessorService;
 import edu.upf.nai.service.interfaces.ProgramariService;
 import edu.upf.nai.service.interfaces.ProgramariSistemaOperatiuService;
 import edu.upf.nai.service.interfaces.SistemaOperatiuCursService;
-import lombok.extern.slf4j.Slf4j;
 
-@Slf4j
 @RestController
 @RequestMapping(path = "/enviarCorreu")
 public class EnviarCorreuController {
@@ -100,13 +98,9 @@ public class EnviarCorreuController {
 		body.setSource(correuProperties.getSource());
 		body.setDetailType(correuProperties.getDetailType());
 		
-		// L'adreça d'enviament i de replay és la de l'edifici a on s'imparteix l'assignatura		
+		// L'adreça d'enviament és la de l'edifici a on s'imparteix l'assignatura		
 		body.setSender(edificiPeticio.getCorreu());
 		
-//		List<String> lcorreusReplay = new ArrayList<String>();
-//		lcorreusReplay.add(edificiPeticio.getCorreu());
-//		body.setReplyToAddresses(lcorreusReplay);
-
 		// Preparem la llista de destinataris
 		if(lCorreusElectronics == null) {
 			// Estem enviant la confirmació directament en omplir el formulari
@@ -124,24 +118,13 @@ public class EnviarCorreuController {
 			// També s'ha d'enviar a l'edifici només si estem en PRO
 			if(this.environment.getActiveProfiles().length > 0) {
 				String entorn = environment.getActiveProfiles()[0];
-				log.warn("ENTORN enviament correu: " + entorn);
 				if (entorn.equals("PRO")) {
-					log.warn("Afegim com a destinatari l'edifici");
+					lcorreusProfessors.add(edificiPeticio.getCorreu());
 				}
 			}
-			
-			
-			
-			// Si volem que també s'enviï a la llista de professors
-			// hem de descomentar les següents 3 línies:
-			/*		
-			for (Professor professor : lProfPet) {
-				lcorreusProfessors.add(professor.getCorreu());
-			}	
-			 */		
-	
 			body.setToAddresses(lcorreusProfessors);
 		}else {
+			// Enviem el correu amb la funcionalitat que tenim en el llistat de peticions
 			body.setToAddresses(lCorreusElectronics);
 		}
 
@@ -210,10 +193,8 @@ public class EnviarCorreuController {
 		extraInfo.put("peticio", cod_peticio);
 		body.setExtraInfo(extraInfo);
 		
-		log.warn("--------------> Abans d'enviar correu.");
-		String resposta = webClient.post().uri(apiUrlsProperties.getUriNotification())
-		.attributes(ServerOAuth2AuthorizedClientExchangeFilterFunction.clientRegistrationId(oauthProperties.getClientRegistrationId()))
-		.bodyValue(body).retrieve().bodyToMono(String.class).block();
-		log.warn("--------------> Després d'enviar correu. Resposta: " + resposta);
+		webClient.post().uri(apiUrlsProperties.getUriNotification())
+				.attributes(ServerOAuth2AuthorizedClientExchangeFilterFunction.clientRegistrationId(oauthProperties.getClientRegistrationId()))
+				.bodyValue(body).retrieve().bodyToMono(String.class).block();
 	}
 }
