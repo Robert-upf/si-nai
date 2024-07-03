@@ -90,8 +90,7 @@ pipeline {
           steps {
               echo 'Stage Kubernetes: creant el pod'
               script {
-                  //sh "sed 's/XXXXXXXXX/v${VERSIO}/g' ${DIR_WORKSPACE}/pod.yaml > ${DIR_WORKSPACE}/pod2.yaml"
-				  sh "sed 's/XXXXXXXXX/${VERSIO}/g' ${DIR_WORKSPACE}/pod.yaml > ${DIR_WORKSPACE}/pod2.yaml"
+                  sh "sed 's/XXXXXXXXX/v${VERSIO}/g' ${DIR_WORKSPACE}/pod.yaml > ${DIR_WORKSPACE}/pod2.yaml"
                   sh 'kubectl apply -f ${DIR_WORKSPACE}/pod2.yaml --context=PRE-EKS'
               }
           }
