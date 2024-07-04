@@ -69,6 +69,7 @@ $("#formFormulariAlta").on("submit", function(event) {
 	$(this).find(".info-form-error").attr("hidden", "hidden");
 	$(this).find(".input-error").removeClass("input-error");
 	$(this).find(".card-error").removeClass("card-error");
+	$(this).find(".info-form-error").removeClass("d-block");
 
 	// Validem assignatura seleccionada
 	if ($("#codAssignatura").val() == "") {
@@ -125,11 +126,18 @@ $("#formFormulariAlta").on("submit", function(event) {
 	if (!validarCluster()){
 		errors = true;
 	}
-	
+
+	// Validació alguna necessitat demanada
+	if (!validarNecessitats()){
+		$(".info-error-validacio-formulari-no-peticio").removeAttr("hidden");
+		errors = true;
+	}
+		
 	if (!errors) {
 		$("#formFormulariAlta")[0].submit();
 	} else {
 		// scroll up i missatge informatiu
+		$(".info-error-validacio-formulari").removeAttr("hidden");
 		$(window).scrollTop(0);
 	}
 });
@@ -160,6 +168,7 @@ function validarVDI(){
 	if(mostrarVdiCluster == "S"){ // Només fem validació si l'edifici demana VID i Clúster
 		if ($("#numAlumnesVDI").val() < 0) {
 			$(".info-vdi-demanat-num").removeAttr("hidden");
+			$(".info-vdi-demanat-num").addClass("d-block");
 			$("#cardVDI .card-body").addClass("card-error");
 			valid = false;
 		}
@@ -168,7 +177,8 @@ function validarVDI(){
 				!$("input[name=trimVDI2SN]").is(":checked") &&
 				!$("input[name=trimVDI3SN]").is(":checked")) {
 	
-				$(".info-vdi-demanat").removeAttr("hidden");
+				$(".info-vdi-demanat-trimestre").removeAttr("hidden");
+				$(".info-vdi-demanat-trimestre").addClass("d-block");
 				$("#cardVDI .card-body").addClass("card-error");
 				valid = false;
 			}
@@ -192,25 +202,33 @@ function validarCluster(){
 				!$("input[name=trimCluster2SN]").is(":checked") &&
 				!$("input[name=trimCluster3SN]").is(":checked")) {
 	
-				$(".info-cluster-demanat-trim").removeAttr("hidden");
+				$(".info-cluster-demanat-trimestre").removeAttr("hidden");
 
 				valid = false;
 			}
+			
 			var dataAvui = new Date();
+			var any = dataAvui.getFullYear();
+			var mes = dataAvui.getMonth() + 1;
+			var dia = dataAvui.getDate();
+			var dataAvuiCurta = new Date(any + "-" + mes + "-" + dia);
 			var dataIni = new Date($("#dataIniCluster").val());
 			var dataFi = new Date($("#dataFiCluster").val());
 			var dataFiServei = new Date($("#dataFiServeiCluster").val());
-			
-			if (dataIni < dataAvui ){
+
+			if (!isValidDate(dataIni) || dataIni < dataAvuiCurta ){
 				$(".info-cluster-demanat-data-ini").removeAttr("hidden");
+				$(".info-cluster-demanat-data-ini").addClass("d-block");
 				valid = false;
 			}
-			if (dataFi <= dataIni ){
+			if (!isValidDate(dataFi) || dataFi <= dataIni ){
 				$(".info-cluster-demanat-data-fi").removeAttr("hidden");
+				$(".info-cluster-demanat-data-fi").addClass("d-block");
 				valid = false;
 			}
-			if (dataFiServei < dataFi ){
+			if (!isValidDate(dataFiServei) || dataFiServei < dataFi ){
 				$(".info-cluster-demanat-data-fi-servei").removeAttr("hidden");
+				$(".info-cluster-demanat-data-fi-servei").addClass("d-block");
 				valid = false;
 			}
 			
@@ -229,7 +247,41 @@ $("#formFormulariAlta .card").on("click", function() {
 	$(this).find(".appear-error").removeClass("appear-error");
 });
 
+// Validem que com a mínim s'ha demanat alguna cosa: o bé programari, o bé
+// espai de disc, o bé DI o bé Clúster
+function validarNecessitats(){
+	var programari = false;
+	$(".nom-programari input").each(function(){
+		if ($(this).val() != ""){
+			programari = true;
+		}	
+	});
+	
+	var espaiDisc = false;
+	if ($("#espaiProfessorS").is(":checked") || $("#espaiEstudiantsS").is(":checked")) {
+		espaiDisc = true;	
+	}	
+	
+	var numAlumnesVDI = false;
+	if($("#numAlumnesVDI").val() != 0){
+		numAlumnesVDI = true;
+	}
+
+	var numAlumnesCluster = false;
+	if($("#numAlumnesCluster").val() != 0){
+		numAlumnesCluster = true;
+	}
+	
+	return (programari || espaiDisc || numAlumnesVDI || numAlumnesCluster);
+	
+}
+
 /* --------------------------- */
+
+function isValidDate(d) {
+	console.info(d instanceof Date && !isNaN(d));
+  return d instanceof Date && !isNaN(d);
+}
 
 
 function omplirDadesAssignatura(selector) {
@@ -591,6 +643,7 @@ $("#formFiltreLlistat").on({
 					var tipusLlistat = $(data).filter("#llistat").find("#llistatTable").attr("data-tipus-llistat");
 //					var table = $("#llistatTable").DataTable(dataTableOptions(tipusLlistat));
 					$("#llistatTable").DataTable({language:languageDataTables,
+												  columns: getColumns(tipusLlistat),
 												  layout: {bottom2: {buttons: getButtonsDataTable(tipusLlistat)}},
 												  order: getOrderColumns(tipusLlistat)});
 					
@@ -690,11 +743,32 @@ function getButtonsDataTable(tipusLlistat){
 	return buttons;
 }
 
+function getColumns(descTaula){
+	if($(".col-edifici").length == 0 ){
+		switch (descTaula){
+			case "formularis": return [[0, 'desc']];
+			case "programari": return [[1, 'asc']];
+			case "espai": return [[1, 'asc']];
+			case "vdi": return [[1, 'asc']];
+			case "cluster": return [null, null, null, { width: '5%' }];
+		}
+	}else{
+		switch (descTaula){
+			case "formularis": return [[0, 'desc']];
+			case "programari": return [[1, 'asc']];
+			case "espai": return [[1, 'asc']];
+			case "vdi": return [[1, 'asc']];
+			case "cluster": return [{ width: '5%' }, null, { width: '5%' }, { width: '10%' }, { width: '10%' }, { width: '10%' }, { width: '5%' }, { width: '5%' }];
+		}
+	}
+}
 function getOrderColumns(descTaula){
 	switch (descTaula){
 		case "formularis": return [[0, 'desc']];
 		case "programari": return [[1, 'asc']];
 		case "espai": return [[1, 'asc']];
+		case "vdi": return [[1, 'asc']];
+		case "cluster": return [[1, 'asc']];
 	}
 }
 /* ----------------------------------- */

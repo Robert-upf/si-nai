@@ -1,5 +1,6 @@
 package edu.upf.nai.controller;
  
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -20,6 +21,8 @@ import edu.upf.nai.model.Peticio;
 import edu.upf.nai.model.Programari;
 import edu.upf.nai.model.ProgramariSistemaOperatiu;
 import edu.upf.nai.model.utils.PeticioLlistat;
+import edu.upf.nai.model.utils.PeticioLlistatCluster;
+import edu.upf.nai.model.utils.PeticioLlistatVDI;
 import edu.upf.nai.model.utils.ProgramariLlistat;
 import edu.upf.nai.service.interfaces.CursService;
 import edu.upf.nai.service.interfaces.EdificiService;
@@ -226,5 +229,145 @@ public class LlistatController {
     	vista.addObject("codEdifici", codEdifici);
 
     	return vista;
-	}    
+	}
+
+    @GetMapping("/vdi")
+    public ModelAndView llistatVDI() {
+    	// La pantalla inicial del llistat de programari tindrà un selector
+    	// de cursos i un d'edificis que s'han d'omplir amb les dades de la BD
+    	
+    	// Obtenim els cursos visibles
+    	List<Curs> lCursos = cursService.getCursosVisiblesSn("S");
+    	
+    	// Obtenim els edificis visibles
+    	List<Edifici> lEdificis = edificiService.getEdificisVisibles("S");
+    	
+		
+    	ModelAndView vista = new ModelAndView(LlistatEnum.LLISTAT_INICI.getView());
+    	vista.addObject("titol","llistat.vdi.titol");
+    	vista.addObject("tipusLlistat","vdi");
+    	vista.addObject("lCursos", lCursos);
+    	vista.addObject("lEdificis", lEdificis);
+
+        return vista;
+    }
+    
+	@GetMapping("/vdi/filtrat")
+    public ModelAndView llistatVDIFiltrat(FiltreProgramariForm filtreProgramariForm) {
+		
+		Integer codCurs = filtreProgramariForm.getCodCurs();
+		Integer codEdifici = filtreProgramariForm.getCodEdifici() != 0 ? filtreProgramariForm.getCodEdifici() : null ;
+		String trim1 = filtreProgramariForm.getTrim1();
+		String trim2 = filtreProgramariForm.getTrim2();
+		String trim3 = filtreProgramariForm.getTrim3();
+
+		List<Peticio> lPeticio = new ArrayList<Peticio>();
+		
+		lPeticio = peticioService.filtrarPerVDICursEdificiTrimestres(codCurs, codEdifici, trim1, trim2, trim3);
+	
+		List<PeticioLlistatVDI> lPeticioLlistatVDI= new ArrayList<PeticioLlistatVDI>();
+		
+		for(Peticio peticio : lPeticio) {
+			
+			Integer codPeticio = peticio.getCodPeticio();
+			String codAssignatura = peticio.getCodAssignatura();
+			String descAssignatura = peticio.getDescAssignatura();
+			String descEdifici = peticio.getEdifici().getDescEdifici();
+			Integer numAlumnes = peticio.getNumAlumnesVDI();
+
+			if(trim1.equals("S") && peticio.getVDITrimestre1SN().equalsIgnoreCase("S")) {
+				PeticioLlistatVDI peticioLlistatVDI = new PeticioLlistatVDI(codPeticio, 1, codAssignatura, descAssignatura, descEdifici, numAlumnes);
+				lPeticioLlistatVDI.add(peticioLlistatVDI);
+			}
+			if(trim2.equals("S") && peticio.getVDITrimestre2SN().equalsIgnoreCase("S")) {
+				PeticioLlistatVDI peticioLlistatVDI = new PeticioLlistatVDI(codPeticio, 2, codAssignatura, descAssignatura, descEdifici, numAlumnes);
+				lPeticioLlistatVDI.add(peticioLlistatVDI);
+			}
+			if(trim3.equals("S") && peticio.getVDITrimestre3SN().equalsIgnoreCase("S")) {
+				PeticioLlistatVDI peticioLlistatVDI = new PeticioLlistatVDI(codPeticio, 3, codAssignatura, descAssignatura, descEdifici, numAlumnes);
+				lPeticioLlistatVDI.add(peticioLlistatVDI);
+			}
+
+		}
+	
+				
+		ModelAndView vista = new ModelAndView(LlistatEnum.LLISTAT_VDI_FILTRAT.getView());
+    	vista.addObject("lPeticio", lPeticioLlistatVDI);
+    	// Passem el codEdifici per saber si hem de mostrat la columna Edific
+    	vista.addObject("codEdifici", codEdifici);
+
+    	return vista;
+	}
+
+    @GetMapping("/cluster")
+    public ModelAndView llistatCluster() {
+    	// La pantalla inicial del llistat de programari tindrà un selector
+    	// de cursos i un d'edificis que s'han d'omplir amb les dades de la BD
+    	
+    	// Obtenim els cursos visibles
+    	List<Curs> lCursos = cursService.getCursosVisiblesSn("S");
+    	
+    	// Obtenim els edificis visibles
+    	List<Edifici> lEdificis = edificiService.getEdificisVisibles("S");
+    	
+		
+    	ModelAndView vista = new ModelAndView(LlistatEnum.LLISTAT_INICI.getView());
+    	vista.addObject("titol","llistat.cluster.titol");
+    	vista.addObject("tipusLlistat","cluster");
+    	vista.addObject("lCursos", lCursos);
+    	vista.addObject("lEdificis", lEdificis);
+
+        return vista;
+    }
+
+	@GetMapping("/cluster/filtrat")
+    public ModelAndView llistatClusterFiltrat(FiltreProgramariForm filtreProgramariForm) {
+		
+		Integer codCurs = filtreProgramariForm.getCodCurs();
+		Integer codEdifici = filtreProgramariForm.getCodEdifici() != 0 ? filtreProgramariForm.getCodEdifici() : null ;
+		String trim1 = filtreProgramariForm.getTrim1();
+		String trim2 = filtreProgramariForm.getTrim2();
+		String trim3 = filtreProgramariForm.getTrim3();
+
+		List<Peticio> lPeticio = new ArrayList<Peticio>();
+		
+		lPeticio = peticioService.filtrarPerClusterCursEdificiTrimestres(codCurs, codEdifici, trim1, trim2, trim3);
+	
+		List<PeticioLlistatCluster> lPeticioLlistatCluster= new ArrayList<PeticioLlistatCluster>();
+		
+		for(Peticio peticio : lPeticio) {
+			
+			Integer codPeticio = peticio.getCodPeticio();
+			String codAssignatura = peticio.getCodAssignatura();
+			String descAssignatura = peticio.getDescAssignatura();
+			String descEdifici = peticio.getEdifici().getDescEdifici();
+			Integer numAlumnes = peticio.getNumAlumnesCluster();
+			LocalDate dataIniCluster = peticio.getDataIniciCluster();
+			LocalDate dataFiCluster = peticio.getDataFiCluster();
+			LocalDate dataFiServeiCluster = peticio.getDataFiServeiCluster();
+
+			if(trim1.equals("S") && peticio.getClusterTrimestre1SN().equalsIgnoreCase("S")) {
+				PeticioLlistatCluster peticioLlistatCluster = new PeticioLlistatCluster(codPeticio, 1, codAssignatura, descAssignatura, descEdifici, numAlumnes, dataIniCluster, dataFiCluster, dataFiServeiCluster);
+				lPeticioLlistatCluster.add(peticioLlistatCluster);
+			}
+			if(trim2.equals("S") && peticio.getClusterTrimestre2SN().equalsIgnoreCase("S")) {
+				PeticioLlistatCluster peticioLlistatCluster = new PeticioLlistatCluster(codPeticio, 2, codAssignatura, descAssignatura, descEdifici, numAlumnes, dataIniCluster, dataFiCluster, dataFiServeiCluster);
+				lPeticioLlistatCluster.add(peticioLlistatCluster);
+			}
+			if(trim3.equals("S") && peticio.getClusterTrimestre3SN().equalsIgnoreCase("S")) {
+				PeticioLlistatCluster peticioLlistatCluster = new PeticioLlistatCluster(codPeticio, 3, codAssignatura, descAssignatura, descEdifici, numAlumnes, dataIniCluster, dataFiCluster, dataFiServeiCluster);
+				lPeticioLlistatCluster.add(peticioLlistatCluster);
+			}
+
+		}
+	
+				
+		ModelAndView vista = new ModelAndView(LlistatEnum.LLISTAT_CLUSTER_FILTRAT.getView());
+    	vista.addObject("lPeticio", lPeticioLlistatCluster);
+    	// Passem el codEdifici per saber si hem de mostrat la columna Edific
+    	vista.addObject("codEdifici", codEdifici);
+
+    	return vista;
+	}
+	
 }

@@ -17,6 +17,12 @@
 					<h1 data-th-text="#{formulari.titol} + ' ' + ${cursAcademic.cursAcademic}"></h1>
 					<h2 data-th-text="#{formulari.subtitol}"></h2>
 					<p data-th-text="#{formulari.textInformatiu}"></p>
+					<div class="info-form-error info-error-validacio-formulari alert alert-danger" hidden>
+						<span data-th-utext="#{formulari.error.validacio}"></span>
+					</div> 
+					<div class="info-form-error info-error-validacio-formulari-no-peticio alert alert-warning" hidden>
+						<span data-th-utext="#{formulari.error.validacio.no.peticio}"></span>
+					</div> 
 				</div>
 			</div>
 

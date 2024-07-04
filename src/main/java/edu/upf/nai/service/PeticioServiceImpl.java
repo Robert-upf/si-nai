@@ -38,6 +38,18 @@ public class PeticioServiceImpl implements PeticioService {
 	}    
     
 	@Override
+	public List<Peticio> filtrarPerVDICursEdificiTrimestres(Integer codCurs, Integer codEdifici, String trim1,
+			String trim2, String trim3) {
+		return peticioRepository.filtrarVDICursEdificiTrimestres(codCurs, codEdifici, trim1, trim2, trim3);
+	}    
+	
+	@Override
+	public List<Peticio> filtrarPerClusterCursEdificiTrimestres(Integer codCurs, Integer codEdifici, String trim1,
+			String trim2, String trim3) {
+		return peticioRepository.filtrarClusterCursEdificiTrimestres(codCurs, codEdifici, trim1, trim2, trim3);
+	}    
+	
+	@Override
 	public List<Peticio> filtrarPerCursEdifici(Integer codCurs, Integer codEdifici) {
 		return peticioRepository.filtrarCursEdifici(codCurs, codEdifici);
 	}   

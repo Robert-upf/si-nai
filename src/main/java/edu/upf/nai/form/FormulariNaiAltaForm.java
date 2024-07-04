@@ -1,5 +1,6 @@
 package edu.upf.nai.form;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -38,20 +39,20 @@ public class FormulariNaiAltaForm {
 	private String trimEspaiDisc2SN;
 	private String trimEspaiDisc3SN;
 	private String observacionsEspai;
-	private Integer numAlumnesDVI;
+	private Integer numAlumnesVDI;
 	private String trimVDI1SN;
 	private String trimVDI2SN;
 	private String trimVDI3SN;
 	private Integer numAlumnesCluster;
 	
     @DateTimeFormat (pattern="yyyy-MM-dd")
-    private LocalDateTime dataIniCluster;
+    private LocalDate dataIniCluster;
     
     @DateTimeFormat (pattern="yyyy-MM-dd")
-    private LocalDateTime dataFiCluster;
+    private LocalDate dataFiCluster;
     
     @DateTimeFormat (pattern="yyyy-MM-dd")
-    private LocalDateTime dataFiServeiCluster;
+    private LocalDate dataFiServeiCluster;
 	
     private String trimCluster1SN;
 	private String trimCluster2SN;

@@ -1,5 +1,6 @@
 package edu.upf.nai.model;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -88,6 +89,50 @@ public class Peticio {
 	
 	@Column(name = "observacions_programari")
 	private String observacionsProgramari;
+	
+	@Column(name = "num_alumnes_vdi")
+	private Integer numAlumnesVDI;
+
+	@Column(name = "vdi_trimestre1_sn")
+	private String vDITrimestre1SN;
+	
+	@Column(name = "vdi_trimestre2_sn")
+	private String vDITrimestre2SN;
+	
+	@Column(name = "vdi_trimestre3_sn")
+	private String vDITrimestre3SN;
+	
+	@Column(name = "num_alumnes_cluster")
+	private Integer numAlumnesCluster;
+	
+	@Column(name = "data_inici_cluster")
+    @DateTimeFormat (pattern="yyyy-MM-dd")
+    private LocalDate dataIniciCluster;
+	
+	@Column(name = "data_fi_cluster")
+	@DateTimeFormat (pattern="yyyy-MM-dd")
+	private LocalDate dataFiCluster;
+	
+	@Column(name = "data_fi_servei_cluster")
+	@DateTimeFormat (pattern="yyyy-MM-dd")
+	private LocalDate dataFiServeiCluster;
+	
+	@Column(name = "cluster_trimestre1_sn")
+	private String clusterTrimestre1SN;
+	
+	@Column(name = "cluster_trimestre2_sn")
+	private String clusterTrimestre2SN;
+	
+	@Column(name = "cluster_trimestre3_sn")
+	private String clusterTrimestre3SN;
+	
+
+	
+	
+	
+	
+	
+	
 	
 	@NonNull
 	@Column(name = "useralta")
