@@ -746,7 +746,7 @@ function getButtonsDataTable(tipusLlistat){
 function getColumns(descTaula){
 	if($(".col-edifici").length == 0 ){
 		switch (descTaula){
-			//case "formularis": return [];
+			case "formularis": return [null, {type: 'date'}, null, null, null];
 			//case "programari": return [];
 			//case "espai": return [];
 			//case "vdi": return [];
@@ -754,7 +754,7 @@ function getColumns(descTaula){
 		}
 	}else{
 		switch (descTaula){
-			//case "formularis": return [];
+			case "formularis": return [null, {type: 'date'}, null, null, null,null];
 			//case "programari": return [];
 			//case "espai": return [];
 			//case "vdi": return [];
