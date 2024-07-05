@@ -746,18 +746,18 @@ function getButtonsDataTable(tipusLlistat){
 function getColumns(descTaula){
 	if($(".col-edifici").length == 0 ){
 		switch (descTaula){
-			case "formularis": return [[0, 'desc']];
-			case "programari": return [[1, 'asc']];
-			case "espai": return [[1, 'asc']];
-			case "vdi": return [[1, 'asc']];
-			case "cluster": return [null, null, null, { width: '5%' }];
+			//case "formularis": return [];
+			//case "programari": return [];
+			//case "espai": return [];
+			//case "vdi": return [];
+			case "cluster": return [{ width: '5%' }, null, { width: '5%' }, { width: '10%' }, { width: '10%' }, { width: '10%' }, { width: '5%' }];
 		}
 	}else{
 		switch (descTaula){
-			case "formularis": return [[0, 'desc']];
-			case "programari": return [[1, 'asc']];
-			case "espai": return [[1, 'asc']];
-			case "vdi": return [[1, 'asc']];
+			//case "formularis": return [];
+			//case "programari": return [];
+			//case "espai": return [];
+			//case "vdi": return [];
 			case "cluster": return [{ width: '5%' }, null, { width: '5%' }, { width: '10%' }, { width: '10%' }, { width: '10%' }, { width: '5%' }, { width: '5%' }];
 		}
 	}
