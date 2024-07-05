@@ -259,7 +259,6 @@
 					</div>
 				</div>
 			</div>
-			<span class="info-form-error info-espi-demanat" data-th-text="#{formulari.espai.error}" hidden></span>
 			<br>
 			<div class="row observacions-espai">
 				<div class="col-2 align-self-center">
@@ -273,4 +272,78 @@
 			</div>
 		</div>
 	</div>
+	<!-- VDI -->
+	<div th:fragment="requerimentsVDI" id="cardVDI" class="card vdi-cluster">
+		<h5 class="card-header" data-th-text="#{formulari.titol.vdi}"></h5>
+		<div id="vdi" class="card-body">
+			
+			<div class="row vdi-head font-weight-bold pr-lg-3 d-none d-lg-flex">
+				<div class="col-5 col-lg-4 align-self-center">
+					<span data-th-text="#{formulari.label.vdi.max.alumnes}"></span>
+				</div>
+				<div class="col-3 col-lg-4 text-center align-self-center">
+					<span data-th-text="#{formulari.label.trimestres.programari}"></span><br>
+					<span class="text-mes-petit"
+						data-th-text="#{formulari.label.info.trimestres.programari}"></span><br>
+					<div class="row">
+						<div class="col-4">
+							<span class="text-col-trimestre"
+								data-th-text="#{formulari.label.primer.trimestre.programari}"></span>
+						</div>
+						<div class="col-4">
+							<span class="text-col-trimestre"
+								data-th-text="#{formulari.label.segon.trimestre.programari}"></span>
+						</div>
+						<div class="col-4">
+							<span class="text-col-trimestre"
+								data-th-text="#{formulari.label.tercer.trimestre.programari}"></span>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="row pt-3 pb-2 pr-lg-3">
+				<div class="col-12 col-lg-4 pb-2 alumnes-vdi align-self-center">
+					<div class="row">
+						<div class="col-6 col-md-4 d-lg-none font-weight-bold align-self-center" data-th-text="#{formulari.label.vdi.max.alumnes}"></div>
+						<div class="col-2 col-lg-12 d-lg-flex p-0 align-self-center">
+							<input id="numAlumnesVDI" name="numAlumnesVDI" type="number" th:value="${peticio.numAlumnesVDI}" min="0" class="form-control" disabled>
+						</div>
+					</div>
+				</div>
+				<div class="col-12 col-lg-4 pb-2 p-lg-0 trimestres-vdi text-lg-center align-self-center">
+					<div class="row">
+						<div class="col-6 col-md-4 d-lg-none font-weight-bold align-self-center" data-th-text="#{formulari.label.trimestres.programari}"></div>
+						<div class="row col-6 col-md-8 col-lg-12 p-0 p-lg-3">
+							<div class="col-3 col-md-2 col-lg-4 p-0">
+								<input th:if="${peticio.vDITrimestre1SN == 'S'}" name="vDITrimestre1SN"
+								type="checkbox" class="form-control w-auto d-inline" value="S" checked disabled>
+								<input th:if="${peticio.vDITrimestre1SN != 'S'}" name="vDITrimestre1SN"
+								type="checkbox" class="form-control w-auto d-inline" value="S" disabled>
+								<span class="text-col-trimestre d-lg-none"
+									data-th-text="#{formulari.label.primer.trimestre.programari}"></span>
+							</div>
+							<div class="col-3 col-md-2 col-lg-4 p-0">
+								<input th:if="${peticio.vDITrimestre2SN == 'S'}" name="vDITrimestre2SN"
+								type="checkbox" class="form-control w-auto d-inline" value="S" checked disabled>
+								<input th:if="${peticio.vDITrimestre2SN != 'S'}" name="vDITrimestre2SN"
+								type="checkbox" class="form-control w-auto d-inline" value="S" disabled>
+								<span class="text-col-trimestre d-lg-none"
+									data-th-text="#{formulari.label.segon.trimestre.programari}"></span>
+							</div>
+							<div class="col-3 col-md-2 col-lg-4 p-0">
+								<input th:if="${peticio.vDITrimestre3SN == 'S'}" name="vDITrimestre3SN"
+								type="checkbox" class="form-control w-auto d-inline" value="S" checked disabled>
+								<input th:if="${peticio.vDITrimestre3SN != 'S'}" name="vDITrimestre3SN"
+								type="checkbox" class="form-control w-auto d-inline" value="S" disabled>
+								<span class="text-col-trimestre d-lg-none"
+									data-th-text="#{formulari.label.tercer.trimestre.programari}"></span>
+							</div>
+						</div>
+					</div>
+				</div>
+	
+			</div>
+		</div>
+
+	</div>	
 </div>
