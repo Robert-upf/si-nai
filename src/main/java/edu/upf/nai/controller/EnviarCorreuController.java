@@ -197,6 +197,35 @@ public class EnviarCorreuController {
 		}
 		espai+= "<br/><i>Observacions:</i>&nbsp;" + (!peticio.getObservacionsEspaiServidor().equals("")? peticio.getObservacionsEspaiServidor() : "No s'ha fet cap observació de l'espai de disc.<br/>");
 		
+		String vDIICluster = "";
+		if(peticio.getEdifici().getMostrarVDIIClusterSN().equals("S") || peticio.getNumAlumnesVDI() != 0 || peticio.getNumAlumnesCluster() != 0 ) {
+			vDIICluster += "<h2>DVI</h2>";
+			
+			if (peticio.getNumAlumnesVDI() == 0){
+				vDIICluster += "<b>No s'ha demanat cap requeriment de VDI</b>";
+			}else {
+				vDIICluster += "<b>Nombre d'alumnes simultanis (màxim): </b> " + peticio.getNumAlumnesVDI() + "<br>"; 
+				vDIICluster += "<i>Trimestres: </i>";
+				vDIICluster += peticio.getVDITrimestre1SN().equals("S")? "&nbsp;<span style='background-color: rgba(0, 0, 0, 0.1)'>1</span>&nbsp;" : "";
+				vDIICluster += peticio.getVDITrimestre2SN().equals("S")? "&nbsp;<span style='background-color: rgba(0, 0, 0, 0.1)'>2</span>&nbsp;" : "";
+				vDIICluster += peticio.getVDITrimestre3SN().equals("S")? "&nbsp;<span style='background-color: rgba(0, 0, 0, 0.1)'>3</span>&nbsp;" : "";
+			}
+			
+			vDIICluster += "<h2>CLÚSTER</h2>";
+			if (peticio.getNumAlumnesCluster() == 0){
+				vDIICluster += "<b>No s'ha demanat cap requeriment de Clúster</b>";
+			}else {
+				vDIICluster += "<b>Nombre d'alumnes simultanis (màxim): </b> " + peticio.getNumAlumnesCluster() + "<br>";
+				vDIICluster += "<b>Data d'inici tasaques supercomputador: </b> " + peticio.getDataIniciCluster() + "<br>";
+				vDIICluster += "<b>Data de finalització tasaques supercomputador: </b> " + peticio.getDataFiCluster() + "<br>";
+				vDIICluster += "<b>Data de finalització del servei: </b> " + peticio.getDataFiServeiCluster() + "<br>";
+				vDIICluster += "<i>Trimestres: </i>";
+				vDIICluster += peticio.getClusterTrimestre1SN().equals("S")? "&nbsp;<span style='background-color: rgba(0, 0, 0, 0.1)'>1</span>&nbsp;" : "";
+				vDIICluster += peticio.getClusterTrimestre2SN().equals("S")? "&nbsp;<span style='background-color: rgba(0, 0, 0, 0.1)'>2</span>&nbsp;" : "";
+				vDIICluster += peticio.getClusterTrimestre3SN().equals("S")? "&nbsp;<span style='background-color: rgba(0, 0, 0, 0.1)'>3</span>&nbsp;" : "";				
+			}
+		}
+		
 		Map<String, String> values = new HashMap<String, String>();
 		values.put("cod_peticio",cod_peticio);
 		values.put("curs",curs);
@@ -204,6 +233,7 @@ public class EnviarCorreuController {
 		values.put("professors",professors);
 		values.put("programari",programari);
 		values.put("espai",espai);
+		values.put("VDIICluster",vDIICluster);
 		body.setValues(values);
 	
 		Map<String, String> extraInfo = new HashMap<String, String>();
