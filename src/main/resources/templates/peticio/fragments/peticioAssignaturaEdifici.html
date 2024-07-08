@@ -1,0 +1,54 @@
+<div th:fragment="peticioAssignaturaEdifici" id="cardAssignatura" class="card">
+	<h5 class="card-header" data-th-text="#{formulari.titol.assig.edifici}"></h5>
+	<div class="card-body">
+		<div class="row">
+			<div class="col-2 align-self-center">
+				<span for="cod-curs" class="col-form-label font-weight-bold"
+					data-th-text="#{formulari.label.curs}"></span>
+			</div>
+			<div class="col-auto align-self-center">
+				<span id="cod-curs" data-th-text="${peticio.curs.cursAcademic}"></span>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col-2">
+				<span class="col-form-label font-weight-bold" data-th-text="#{formulari.label.codi}"></span>
+			</div>
+			<div class="col-auto align-self-center">
+				<span id="cod-assignatura" data-th-text="${peticio.codAssignatura}"></span>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col-2">
+				<span class="col-form-label font-weight-bold" data-th-text="#{formulari.label.assig}"></span>
+			</div>
+			<div class="col-auto align-self-center">
+				<span id="desc-assignatura" data-th-text="${peticio.descAssignatura}"></span>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col-2">
+				<span class="col-form-label font-weight-bold" data-th-text="#{formulari.label.centre}"></span>
+			</div>
+			<div class="col-auto align-self-center">
+				<span id="centre-assignatura" data-th-text="${peticio.descCentre}"></span>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col-2">
+				<span class="col-form-label font-weight-bold" data-th-text="#{formulari.label.estudi}"></span>
+			</div>
+			<div class="col-auto align-self-center">
+				<span id="estudi-assignatura" data-th-text="${peticio.descEstudi}"></span>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col-2">
+				<span class="col-form-label font-weight-bold" data-th-text="#{formulari.label.edifici}"></span>
+			</div>
+			<div class="col-auto align-self-center">
+				<span id="estudi-assignatura" data-th-text="${peticio.edifici.descEdifici}"></span>
+			</div>
+		</div>
+	</div>
+</div>

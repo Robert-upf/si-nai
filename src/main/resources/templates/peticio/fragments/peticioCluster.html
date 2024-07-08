@@ -1,0 +1,83 @@
+<div th:fragment="peticioCluster" th:if="${peticio.edifici.mostrarVDIIClusterSN == 'S' || peticio.numAlumnesVDI != 0 || peticio.numAlumnesCluster != 0}" id="cardCluster" class="card vdi-cluster">
+	<h5 class="card-header" data-th-text="#{formulari.titol.cluster}"></h5>
+	<div id="cluster" class="card-body">
+		
+		<div class="row vdi-head font-weight-bold pr-lg-3 d-none d-lg-flex">
+			<div class="col-5 col-lg-2 align-self-center">
+				<span data-th-text="#{formulari.label.cluster.max.alumnes}"></span>
+			</div>
+			<div class="col-5 col-lg-2 align-self-center">
+				<span data-th-text="#{formulari.label.cluster.data.ini}"></span>
+			</div>
+			<div class="col-5 col-lg-2 align-self-center">
+				<span data-th-text="#{formulari.label.cluster.data.fi}"></span>
+			</div>
+			<div class="col-5 col-lg-2 align-self-center">
+				<span data-th-text="#{formulari.label.cluster.data.fi.servei}"></span>
+			</div>
+			<div class="col-3 col-lg-4 text-center align-self-center">
+				<span data-th-text="#{formulari.label.trimestres.programari}"></span><br>
+				<span class="text-mes-petit"
+					data-th-text="#{formulari.label.info.trimestres.programari}"></span><br>
+				<div class="row">
+					<div class="col-4">
+						<span class="text-col-trimestre"
+							data-th-text="#{formulari.label.primer.trimestre.programari}"></span>
+					</div>
+					<div class="col-4">
+						<span class="text-col-trimestre"
+							data-th-text="#{formulari.label.segon.trimestre.programari}"></span>
+					</div>
+					<div class="col-4">
+						<span class="text-col-trimestre"
+							data-th-text="#{formulari.label.tercer.trimestre.programari}"></span>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="row pt-3 pb-2 pr-lg-3">
+			<div class="col-12 col-lg-2 pb-2 alumnes-cluster align-self-center">
+				<div class="row">
+					<div class="col-6 col-md-4 d-lg-none font-weight-bold align-self-center" data-th-text="#{formulari.label.cluster.max.alumnes}"></div>
+					<div class="col-3 col-lg-12 d-lg-flex p-0 align-self-center">
+						<input id="numAlumnesCluster" name="numAlumnesCluster" type="number" th:value="${peticio.numAlumnesCluster}" min="0" class="form-control" disabled>
+					</div>
+				</div>
+			</div>
+			<div class="col-12 col-lg-2 pb-2 data-ini-cluster align-self-center">
+				<div class="row">
+					<div class="col-6 col-md-4 d-lg-none font-weight-bold align-self-center" data-th-text="#{formulari.label.cluster.data.ini}"></div>
+					<div class="col-3 col-lg-12 d-lg-flex p-0 align-self-center">
+						<input id="dataIniCluster" name="dataIniCluster" type="text" class="form-control text-right" th:value="${#temporals.format(peticio.dataIniciCluster, 'dd-MM-yyyy')}" disabled>
+					</div>
+				</div>
+			</div>			
+			<div class="col-12 col-lg-2 pb-2 data-ini-cluster align-self-center">
+				<div class="row">
+					<div class="col-6 col-md-4 d-lg-none font-weight-bold align-self-center" data-th-text="#{formulari.label.cluster.data.ini}"></div>
+					<div class="col-3 col-lg-12 d-lg-flex p-0 align-self-center">
+						<input id="dataFiCluster" name="dataFiCluster" type="text" class="form-control text-right" th:value="${#temporals.format(peticio.dataFiCluster, 'dd-MM-yyyy')}" disabled>
+					</div>
+				</div>
+			</div>			
+			<div class="col-12 col-lg-2 pb-2 data-ini-cluster align-self-center">
+				<div class="row">
+					<div class="col-6 col-md-4 d-lg-none font-weight-bold align-self-center" data-th-text="#{formulari.label.cluster.data.ini}"></div>
+					<div class="col-3 col-lg-12 d-lg-flex p-0 align-self-center">
+						<input id="dataFiServeiCluster" name="dataFiServeiCluster" type="text" class="form-control text-right" th:value="${#temporals.format(peticio.dataFiServeiCluster, 'dd-MM-yyyy')}" disabled>
+					</div>
+				</div>
+			</div>			
+			<div class="col-12 col-lg-4 pb-2 p-lg-0 trimestres-cluster text-lg-center align-self-center">
+				<div class="row">
+					<div class="col-6 col-md-4 d-lg-none font-weight-bold align-self-center" data-th-text="#{formulari.label.trimestres.programari}"></div>
+					<div class="row col-6 col-md-8 col-lg-12 p-0 p-lg-3">
+						<div th:replace="peticio/fragments/peticioCheckTrimestre(${peticio.clusterTrimestre1SN}, 'clusterTrimestre1SN', 'primer')"></div>
+						<div th:replace="peticio/fragments/peticioCheckTrimestre(${peticio.clusterTrimestre2SN}, 'clusterTrimestre2SN', 'segon')"></div>
+						<div th:replace="peticio/fragments/peticioCheckTrimestre(${peticio.clusterTrimestre3SN}, 'clusterTrimestre3SN', 'tercer')"></div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
