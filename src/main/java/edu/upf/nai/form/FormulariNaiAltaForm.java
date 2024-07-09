@@ -1,6 +1,6 @@
 package edu.upf.nai.form;
 
-import java.util.Date;
+import java.time.LocalDate;
 import java.util.List;
 
 import org.springframework.format.annotation.DateTimeFormat;
@@ -45,13 +45,13 @@ public class FormulariNaiAltaForm {
 	private Integer numAlumnesCluster;
 	
     @DateTimeFormat (pattern="yyyy-MM-dd")
-    private Date dataIniCluster;
+    private LocalDate dataIniCluster;
     
     @DateTimeFormat (pattern="yyyy-MM-dd")
-    private Date dataFiCluster;
+    private LocalDate dataFiCluster;
     
     @DateTimeFormat (pattern="yyyy-MM-dd")
-    private Date dataFiServeiCluster;
+    private LocalDate dataFiServeiCluster;
 	
     private String trimCluster1SN;
 	private String trimCluster2SN;

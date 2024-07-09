@@ -1,6 +1,6 @@
 package edu.upf.nai.model.utils;
 
-import java.util.Date;
+import java.time.LocalDate;
 
 import org.springframework.format.annotation.DateTimeFormat;
 
@@ -18,15 +18,15 @@ public class PeticioLlistatCluster {
 	private String descEdifici;
 	private Integer numAlumnesCluster;
 	@DateTimeFormat (pattern="yyyy-MM-dd")
-	private Date dataIniCluster;
+	private LocalDate dataIniCluster;
 	@DateTimeFormat (pattern="yyyy-MM-dd")
-	private Date dataFiCluster;
+	private LocalDate dataFiCluster;
 	@DateTimeFormat (pattern="yyyy-MM-dd")
-	private Date dataFiServeiCluster;
+	private LocalDate dataFiServeiCluster;
 
 
 	public PeticioLlistatCluster(Integer codPeticio, Integer trimestre, String codAssignatura, String descAssignatura,
-			String descEdifici, Integer numAlumnesCluster, Date dataIniCluster, Date dataFiCluster, Date dataFiServeiCluster) {
+			String descEdifici, Integer numAlumnesCluster, LocalDate dataIniCluster, LocalDate dataFiCluster, LocalDate dataFiServeiCluster) {
 		super();
 		this.codPeticio = codPeticio;
 		this.trimestre = trimestre;

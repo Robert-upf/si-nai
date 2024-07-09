@@ -642,11 +642,17 @@ $("#formFiltreLlistat").on({
 					$("#llistatInici").html($(data).filter("#llistat").html());
 					var tipusLlistat = $(data).filter("#llistat").find("#llistatTable").attr("data-tipus-llistat");
 //					var table = $("#llistatTable").DataTable(dataTableOptions(tipusLlistat));
-					$("#llistatTable").DataTable({language:languageDataTables,
+					iniDataTableDate(tipusLlistat);
+					DataTable.datetime('dd-MM-yyyy hh:mm:ss');
+					new DataTable("#llistatTable",{language:languageDataTables,
 												  columns: getColumns(tipusLlistat),
 												  layout: {bottom2: {buttons: getButtonsDataTable(tipusLlistat)}},
 												  order: getOrderColumns(tipusLlistat)});
-					
+/*					$("#llistatTable").DataTable({language:languageDataTables,
+												  columns: getColumns(tipusLlistat),
+												  layout: {bottom2: {buttons: getButtonsDataTable(tipusLlistat)}},
+												  order: getOrderColumns(tipusLlistat)});
+	*/				
 				})
 				.fail(function(data) {
 					$("#llistatInici").html($(data));
@@ -717,6 +723,17 @@ function carregaDadesUsuari(nis, desti) {
 
 /* ------ Opcions de DataTables ------- */
 
+function iniDataTableDate(tipusLlistat){
+	switch (tipusLlistat){
+		case "formularis": DataTable.datetime('dd-MM-yyyy hh:mm:ss');
+		//case "programari": return [];
+		//case "espai": return [];
+		//case "vdi": return [];
+		case "cluster": DataTable.datetime('dd-MM-yyyy');
+	}
+	
+}
+
             
 var dataTableAssignaturesOptions = {
 	language: languageDataTables,
@@ -746,7 +763,7 @@ function getButtonsDataTable(tipusLlistat){
 function getColumns(descTaula){
 	if($(".col-edifici").length == 0 ){
 		switch (descTaula){
-			case "formularis": return [null, {type: 'date'}, null, null, null];
+			case "formularis": return [null, null, null, null, null];
 			//case "programari": return [];
 			//case "espai": return [];
 			//case "vdi": return [];
@@ -754,7 +771,7 @@ function getColumns(descTaula){
 		}
 	}else{
 		switch (descTaula){
-			case "formularis": return [null, {type: 'date'}, null, null, null,null];
+			case "formularis": return [null, null, null, null, null,null];
 			//case "programari": return [];
 			//case "espai": return [];
 			//case "vdi": return [];
