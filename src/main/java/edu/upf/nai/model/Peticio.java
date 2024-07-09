@@ -1,7 +1,7 @@
 package edu.upf.nai.model;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.Date;
 import java.util.List;
 
 import javax.persistence.Column;
@@ -107,15 +107,15 @@ public class Peticio {
 	
 	@Column(name = "data_inici_cluster")
     @DateTimeFormat (pattern="yyyy-MM-dd")
-    private LocalDate dataIniciCluster;
+    private Date dataIniciCluster;
 	
 	@Column(name = "data_fi_cluster")
 	@DateTimeFormat (pattern="yyyy-MM-dd")
-	private LocalDate dataFiCluster;
+	private Date dataFiCluster;
 	
 	@Column(name = "data_fi_servei_cluster")
 	@DateTimeFormat (pattern="yyyy-MM-dd")
-	private LocalDate dataFiServeiCluster;
+	private Date dataFiServeiCluster;
 	
 	@Column(name = "cluster_trimestre1_sn")
 	private String clusterTrimestre1SN;

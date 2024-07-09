@@ -2,6 +2,7 @@ package edu.upf.nai.controller;
 
 
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -130,15 +131,14 @@ public class EnviarCorreuController {
 				}
 			}
 			
-			
-			
-			// Si volem que també s'enviï a la llista de professors
-			// hem de descomentar les següents 3 línies:
-			/*		
+			// Enviem el missatge a tots els professors responsables
+			// Si qui està omplint el formulari és un dels professors responsables
+			// no passa res si el tornem a afegir. Només s'envia un correu.
+
 			for (Professor professor : lProfPet) {
 				lcorreusProfessors.add(professor.getCorreu());
 			}	
-			 */		
+		
 	
 			body.setToAddresses(lcorreusProfessors);
 		}else {
@@ -198,7 +198,7 @@ public class EnviarCorreuController {
 		espai+= "<br/><i>Observacions:</i>&nbsp;" + (!peticio.getObservacionsEspaiServidor().equals("")? peticio.getObservacionsEspaiServidor() : "No s'ha fet cap observació de l'espai de disc.<br/>");
 		
 		String vDIICluster = "";
-		if(peticio.getEdifici().getMostrarVDIIClusterSN().equals("S") || peticio.getNumAlumnesVDI() != 0 || peticio.getNumAlumnesCluster() != 0 ) {
+		if(edificiPeticio.getMostrarVDIIClusterSN().equals("S") || peticio.getNumAlumnesVDI() != 0 || peticio.getNumAlumnesCluster() != 0 ) {
 			vDIICluster += "<h2>DVI</h2>";
 			
 			if (peticio.getNumAlumnesVDI() == 0){
@@ -215,10 +215,11 @@ public class EnviarCorreuController {
 			if (peticio.getNumAlumnesCluster() == 0){
 				vDIICluster += "<b>No s'ha demanat cap requeriment de Clúster</b>";
 			}else {
+				SimpleDateFormat formatter = new SimpleDateFormat("dd-MM-yyyy");
 				vDIICluster += "<b>Nombre d'alumnes simultanis (màxim): </b> " + peticio.getNumAlumnesCluster() + "<br>";
-				vDIICluster += "<b>Data d'inici tasaques supercomputador: </b> " + peticio.getDataIniciCluster() + "<br>";
-				vDIICluster += "<b>Data de finalització tasaques supercomputador: </b> " + peticio.getDataFiCluster() + "<br>";
-				vDIICluster += "<b>Data de finalització del servei: </b> " + peticio.getDataFiServeiCluster() + "<br>";
+				vDIICluster += "<b>Data d'inici tasaques supercomputador: </b> " + formatter.format(peticio.getDataIniciCluster()) + "<br>";
+				vDIICluster += "<b>Data de finalització tasaques supercomputador: </b> " + formatter.format(peticio.getDataFiCluster()) + "<br>";
+				vDIICluster += "<b>Data de finalització del servei: </b> " + formatter.format(peticio.getDataFiServeiCluster()) + "<br>";
 				vDIICluster += "<i>Trimestres: </i>";
 				vDIICluster += peticio.getClusterTrimestre1SN().equals("S")? "&nbsp;<span style='background-color: rgba(0, 0, 0, 0.1)'>1</span>&nbsp;" : "";
 				vDIICluster += peticio.getClusterTrimestre2SN().equals("S")? "&nbsp;<span style='background-color: rgba(0, 0, 0, 0.1)'>2</span>&nbsp;" : "";

@@ -1,7 +1,7 @@
 package edu.upf.nai.controller;
  
-import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 import javax.persistence.EntityManager;
@@ -342,9 +342,9 @@ public class LlistatController {
 			String descAssignatura = peticio.getDescAssignatura();
 			String descEdifici = peticio.getEdifici().getDescEdifici();
 			Integer numAlumnes = peticio.getNumAlumnesCluster();
-			LocalDate dataIniCluster = peticio.getDataIniciCluster();
-			LocalDate dataFiCluster = peticio.getDataFiCluster();
-			LocalDate dataFiServeiCluster = peticio.getDataFiServeiCluster();
+			Date dataIniCluster = peticio.getDataIniciCluster();
+			Date dataFiCluster = peticio.getDataFiCluster();
+			Date dataFiServeiCluster = peticio.getDataFiServeiCluster();
 
 			if(trim1.equals("S") && peticio.getClusterTrimestre1SN().equalsIgnoreCase("S")) {
 				PeticioLlistatCluster peticioLlistatCluster = new PeticioLlistatCluster(codPeticio, 1, codAssignatura, descAssignatura, descEdifici, numAlumnes, dataIniCluster, dataFiCluster, dataFiServeiCluster);
