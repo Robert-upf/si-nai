@@ -20,8 +20,8 @@ pipeline {
 		VERSIO = "${env.GIT_COMMIT[0..6]}"
          
         //ECR: var definida a Jenkins, repositori d'imatges AWS
-        //ID_IMATGE = "${ECR}/${APP_NAME}:v${VERSIO}"
-		ID_IMATGE = "${ECR}/${APP_NAME}:${VERSIO}"
+        ID_IMATGE = "${ECR}/${APP_NAME}:${VERSIO}"
+		
          
         //Directori a on Jenkins baixa el codi per poder-lo compilar, allà troba el Dockerfile
         DIR_WORKSPACE = "${env.WORKSPACE}"
