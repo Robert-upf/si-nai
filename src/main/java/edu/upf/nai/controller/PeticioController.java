@@ -10,7 +10,6 @@ import javax.validation.Valid;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.MessageSource;
-import org.springframework.core.env.Environment;
 import org.springframework.stereotype.Controller;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.BindingResult;
@@ -193,12 +192,13 @@ public class PeticioController {
         	return vista;
         }else {
         	// Enviem els missatges
-        	ModelAndView vista = new ModelAndView(UtilsEnum.MISSATGE_INFORMATIU.getView());        	
+        	ModelAndView vista = new ModelAndView(UtilsEnum.MISSATGE_INFORMATIU.getView());
         	try {
         		enviarCorreuController.confirmacioPeticio(id, correusPeticioForm.getLCorreuElectronic());
         		vista.addObject("missatge", "peticio.reenviament.correu.correcte");	
         	}catch(Exception e) {
         		vista.addObject("missatge", "peticio.reenviament.correu.error");
+	    		log.error("Error enviant missatge de la petició " + id);
         	}
 
     		return vista;

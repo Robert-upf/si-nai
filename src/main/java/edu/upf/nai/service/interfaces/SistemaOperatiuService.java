@@ -4,7 +4,6 @@ package edu.upf.nai.service.interfaces;
 import java.util.List;
 
 import edu.upf.nai.model.SistemaOperatiu;
-import edu.upf.nai.model.Usuari;
  
 public interface SistemaOperatiuService {
      

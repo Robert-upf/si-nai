@@ -19,24 +19,24 @@ $('#aplicacio_burguer').click(function(){
     
   }
 });
-/*Posar les table a dins del div-table-responsive*/
+
+// Posar les table a dins del div-table-responsive
 $("table").wrap("<div class='table-responsive'></div>");
 
-function resetForm($form) {
-    $form.find('input:text, input:password, input:file, input[type="date"], input[type="number"], input[type="email"], select, textarea').val('');
-    $form.find('input:radio, input:checkbox')
-         .removeAttr('checked').removeAttr('selected');
-    $form.find('.error, .alert').hide();
-}
 
-function resetErrors($form) {
-    $form.find('.error, .alert').hide();
-}
+//-----------------------------//
+// ---- Imatge de loading ---- // 
+//-----------------------------//
+var loadingImg = '<div class="div-loading text-center"><img src="/nai/img/loading.gif"></div>';
 
-const sleep = (milliseconds) => {
-	return new Promise(resolve => setTimeout(resolve, milliseconds))
-}
+//---------------------------------//
+// ---- Opcions de DataTables ---- // 
+//---------------------------------//
 
-/*Posicionar el peu sempre al bottom
-$(".contingut-app").css("min-height", $(window).height()-30-$("footer").height()-$(".barra-grisa").height());
-*/
+// Preparem l'idioma dels literals de dataTable
+var languageDataTables = getLanguageDataTables();
+
+function getLanguageDataTables(){
+	// falta lògica per detectar idioma
+	return {url: '/nai/js/dataTable/ca.json'};
+}

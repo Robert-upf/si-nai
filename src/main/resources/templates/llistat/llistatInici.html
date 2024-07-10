@@ -2,30 +2,35 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
 	layout:decorate="~{layout}">
 
-<head>
-	<meta charset="UTF-8">
-</head>
-
-<body>
-
-	<div layout:fragment="content" class="container">
-
-		<div class="row">
-			<h2 data-th-text="#{__${titol}__}"></h2>
+<div layout:fragment="content" class="container">
+		<div class="row container text-left mt-3">
+			<div class="col-12">
+				<nav aria-label="breadcrumb">
+					<ol class="breadcrumb">
+						<li class="breadcrumb-item">
+							<a data-th-href="@{/}" data-th-title="#{breadcrump.inici}"><i class="fa fa-home" aria-hidden="true"></i></a>
+						</li>
+						<li class="breadcrumb-item active" aria-current="page"
+							data-th-text="#{breadcrumb.llistat.__${tipusLlistat}__}"></li>
+					</ol>
+				</nav>
+			</div>
+			<div class="col-12">
+				<h2 data-th-text="#{__${titol}__}"></h2>
+			</div>
+			<div id="filtreLlistat" class="col-12 header-filtre-llistat">
+				<form id="formFiltreLlistat" data-th-action="@{/llistat/__${tipusLlistat}__/filtrat}" method="post" th:data-tipus="${tipusLlistat}">
+					<div class="row">
+						<span class="font-weight-bold pl-3 pb-3" data-th-text="#{llistat.info.filtrar}"></span>
+					</div>
+					<div th:replace="llistat/fragments/formFiltreLlistat :: formFiltreLlistat"> </div>
+				</form>
+			</div>
+	
+			<div id="llistatInici" class="main-content">
+				<!-- Aquí carreguem el resultat de la erca després de filtrar-->
+			</div>
 		</div>
-		<div id="filtreLlistat" class="container header-filtre-llistat">
-			<form id="formFiltreLlistat" data-th-action="@{/llistat/__${tipusLlistat}__/filtrat}" method="post" th:data-tipus="${tipusLlistat}">
-				<div class="row">
-					<span class="font-weight-bold pl-3 pb-3" data-th-text="#{llistat.info.filtrar}"></span>
-				</div>
-				<div th:replace="llistat/fragments/formFiltreLlistat :: formFiltreLlistat"> </div>
-			</form>
-		</div>
-
-		<div id="llistatInici" class="main-content">
-			<!-- Aquí carreguem el resultat de la erca després de filtrar-->
-		</div>
-
 		<!-- Modal mostar detall petició -->
 		<div th:replace="llistat/fragments/modalPeticio :: modalPeticio"> </div>
 		
@@ -35,10 +40,5 @@
 		<!-- Modal missatge informatiu -->
 		<div th:if="${entitat != null}" th:replace="utils/modalMissatgeAccio :: modalMissatgeAccio(${missatge})"></div>
 		
-
-		
 	</div>
-
-</body>
-
 </html>

@@ -1,6 +1,3 @@
-<!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
-
 <form id="formEditarSistemaOperatiu" class="form-edit" th:object="${sistemaOperatiuForm}" th:data-id="${sistemaOperatiuForm.codSistemaOperatiu}" th:action="@{__${urlController}__/editar/__${sistemaOperatiuForm.codSistemaOperatiu}__}"
 	method="post">
 	
@@ -21,5 +18,3 @@
 		<span class="info-form-error" th:if="${#fields.hasErrors('visibleSN')}" th:errors="*{visibleSN}"></span>
 	</div>
 </form>
-
-</html>

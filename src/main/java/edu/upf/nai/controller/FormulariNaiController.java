@@ -179,6 +179,7 @@ public class FormulariNaiController {
 	    		enviarCorreu.confirmacioPeticio(cod_peticio, null);	
 	    	}catch(Exception e) {
 	    		novaPeticio = "em";
+	    		log.error("Error enviant missatge de la petició " + cod_peticio);
 	    	}
     	}
     	
