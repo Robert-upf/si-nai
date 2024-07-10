@@ -2,7 +2,7 @@ package edu.upf.nai.controller;
 
 
 
-import java.text.SimpleDateFormat;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -215,11 +215,11 @@ public class EnviarCorreuController {
 			if (peticio.getNumAlumnesCluster() == 0){
 				vDIICluster += "<b>No s'ha demanat cap requeriment de Clúster</b>";
 			}else {
-				SimpleDateFormat formatter = new SimpleDateFormat("dd-MM-yyyy");
+				DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
 				vDIICluster += "<b>Nombre d'alumnes simultanis (màxim): </b> " + peticio.getNumAlumnesCluster() + "<br>";
-				vDIICluster += "<b>Data d'inici tasaques supercomputador: </b> " + formatter.format(peticio.getDataIniciCluster()) + "<br>";
-				vDIICluster += "<b>Data de finalització tasaques supercomputador: </b> " + formatter.format(peticio.getDataFiCluster()) + "<br>";
-				vDIICluster += "<b>Data de finalització del servei: </b> " + formatter.format(peticio.getDataFiServeiCluster()) + "<br>";
+				vDIICluster += "<b>Data d'inici tasaques supercomputador: </b> " + peticio.getDataIniciCluster().format(formatter) + "<br>";
+				vDIICluster += "<b>Data de finalització tasaques supercomputador: </b> " + peticio.getDataFiCluster().format(formatter) + "<br>";
+				vDIICluster += "<b>Data de finalització del servei: </b> " + peticio.getDataFiServeiCluster().format(formatter) + "<br>";
 				vDIICluster += "<i>Trimestres: </i>";
 				vDIICluster += peticio.getClusterTrimestre1SN().equals("S")? "&nbsp;<span style='background-color: rgba(0, 0, 0, 0.1)'>1</span>&nbsp;" : "";
 				vDIICluster += peticio.getClusterTrimestre2SN().equals("S")? "&nbsp;<span style='background-color: rgba(0, 0, 0, 0.1)'>2</span>&nbsp;" : "";

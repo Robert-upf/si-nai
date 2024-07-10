@@ -63,10 +63,13 @@ $("body").on("click", ".assignatura-seleccionable",
 // Fem validació dels camps
 $("#formFormulariAlta").on("submit", function(event) {
 	event.preventDefault();
-	var errors = false
+	var errors = false;
+	var errorNoPeticio = false;
 
 	// Traiem tots els missatges d'error que s'estan mostran i validem de nou
 	$(this).find(".info-form-error").attr("hidden", "hidden");
+	$(".info-error-validacio-formulari").attr("hidden", "hidden");
+	$(".info-error-validacio-formulari-no-peticio").attr("hidden", "hidden");
 	$(this).find(".input-error").removeClass("input-error");
 	$(this).find(".card-error").removeClass("card-error");
 	$(this).find(".info-form-error").removeClass("d-block");
@@ -130,14 +133,16 @@ $("#formFormulariAlta").on("submit", function(event) {
 	// Validació alguna necessitat demanada
 	if (!validarNecessitats()){
 		$(".info-error-validacio-formulari-no-peticio").removeAttr("hidden");
-		errors = true;
+		errorNoPeticio = true;
 	}
 		
-	if (!errors) {
+	if (!errors && !errorNoPeticio) {
 		$("#formFormulariAlta")[0].submit();
 	} else {
 		// scroll up i missatge informatiu
-		$(".info-error-validacio-formulari").removeAttr("hidden");
+		if(errors){
+			$(".info-error-validacio-formulari").removeAttr("hidden");
+		}
 		$(window).scrollTop(0);
 	}
 });
@@ -580,7 +585,11 @@ $("body").on("change", "#edificiAssig", function(){
 	if(mostrarVdiCluster == "S"){
 		$(".vdi-cluster").removeAttr("hidden");
 	}else{
+		// Amaguem els formularis VDI i Clúster i posem les dades a "zero"
 		$(".vdi-cluster").attr("hidden","hidden");
+		$(".vdi-cluster input[type='number']").val(0);
+		$(".vdi-cluster input[type='date']").val("");
+		$(".vdi-cluster input").prop("checked", false);
 	}
 });
 
@@ -613,6 +622,10 @@ $("#formFiltreLlistat").on({
 		event.preventDefault();
 		var tipusLlistat = $("#formFiltreLlistat").attr("data-tipus");
 		var validForm = true;
+		
+		// amaguem el missatge d'error si s'està mostrant
+		$(".info-filtre-llistat-trimestre").attr("hidden","hidden").removeClass("d-block");
+		
 
 		if (tipusLlistat != "formularis"){
 			if (!$("input[name=trim1]").is(":checked") &&
@@ -643,7 +656,7 @@ $("#formFiltreLlistat").on({
 					var tipusLlistat = $(data).filter("#llistat").find("#llistatTable").attr("data-tipus-llistat");
 //					var table = $("#llistatTable").DataTable(dataTableOptions(tipusLlistat));
 					iniDataTableDate(tipusLlistat);
-					DataTable.datetime('dd-MM-yyyy hh:mm:ss');
+					DataTable.datetime('dd-MM-yyyy HH:mm:ss');
 					new DataTable("#llistatTable",{language:languageDataTables,
 												  columns: getColumns(tipusLlistat),
 												  layout: {bottom2: {buttons: getButtonsDataTable(tipusLlistat)}},
@@ -725,7 +738,7 @@ function carregaDadesUsuari(nis, desti) {
 
 function iniDataTableDate(tipusLlistat){
 	switch (tipusLlistat){
-		case "formularis": DataTable.datetime('dd-MM-yyyy hh:mm:ss');
+		case "formularis": DataTable.datetime('dd-MM-yyyy HH:mm:ss');
 		//case "programari": return [];
 		//case "espai": return [];
 		//case "vdi": return [];
@@ -763,18 +776,18 @@ function getButtonsDataTable(tipusLlistat){
 function getColumns(descTaula){
 	if($(".col-edifici").length == 0 ){
 		switch (descTaula){
-			case "formularis": return [null, null, null, null, null];
-			//case "programari": return [];
-			//case "espai": return [];
-			//case "vdi": return [];
+			case "formularis": return [null, null, null, null, {width: '5%'}];
+			case "programari": return [{width: '5%'}, null, {width: '15%'}, {width: '25%'}, {width: '5%'}];
+			case "espai": return [{width: '5%'}, null, {width: '5%'}, {width: '5%'}, {width: '25%'}, {width: '5%'}];
+			case "vdi": return [{width: '5%'}, null, null, {width: '5%'}];
 			case "cluster": return [{ width: '5%' }, null, { width: '5%' }, { width: '10%' }, { width: '10%' }, { width: '10%' }, { width: '5%' }];
 		}
 	}else{
 		switch (descTaula){
-			case "formularis": return [null, null, null, null, null,null];
-			//case "programari": return [];
-			//case "espai": return [];
-			//case "vdi": return [];
+			case "formularis": return [null, null, null, null, {width: '5%'},{width: '5%'}];
+			case "programari": return [{width: '5%'}, null, {width: '15%'}, {width: '25%'}, {width: '5%'}, {width: '5%'}];
+			case "espai": return [{width: '5%'}, null, {width: '5%'}, {width: '5%'}, {width: '25%'}, {width: '5%'}, {width: '5%'}];
+			case "vdi": return [{width: '5%'}, null, null, {width: '5%'}, {width: '5%'}];
 			case "cluster": return [{ width: '5%' }, null, { width: '5%' }, { width: '10%' }, { width: '10%' }, { width: '10%' }, { width: '5%' }, { width: '5%' }];
 		}
 	}

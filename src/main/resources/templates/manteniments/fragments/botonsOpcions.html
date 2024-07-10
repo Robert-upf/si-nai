@@ -1,4 +1,4 @@
-<td th:fragment="botonsOpcions(urlController,id)" class="align-content-center">
+<td th:fragment="botonsOpcions(urlController,id)" class="align-content-center text-center">
 	<a href="#" class="editar-btn pr-3" data-toggle="modal" data-target="#modalEditar" th:data-url="@{__${urlController}__/obtenir/__${id}__}">
 	  <span class="fa fa-edit" th:title="#{manteniment.editar}" aria-hidden="true"></span>
 	</a>
@@ -7,7 +7,7 @@
 	</a>
 </td>
 
-<td th:fragment="botonsOpcionsUsuari(urlController,id)" class="align-content-center">
+<td th:fragment="botonsOpcionsUsuari(urlController,id)" class="align-content-center text-center">
 	<a th:if="${#authentication.principal.nis != __${id}__}" href="#" class="editar-btn pr-3" data-toggle="modal" data-target="#modalEditar" th:data-url="@{__${urlController}__/obtenir/__${id}__}">
 	  <span class="fa fa-edit" th:title="#{manteniment.editar}" aria-hidden="true"></span>
 	</a>
@@ -16,7 +16,7 @@
 	</a>
 </td>
 
-<td th:fragment="botonsOpcionsCurs(urlController,id)" class="align-content-center">
+<td th:fragment="botonsOpcionsCurs(urlController,id)" class="align-content-center text-center">
 	<a href="#" class="editar-btn pr-3" data-toggle="modal" data-target="#modalEditar" th:data-url="@{__${urlController}__/obtenir/__${id}__}">
 	  <span class="fa fa-edit" th:title="#{manteniment.editar}" aria-hidden="true"></span>
 	</a>
@@ -26,13 +26,13 @@
 </td>
 
 
-<td th:fragment="botonsOpcionsEspaiDisc(urlController,id)" class="align-content-center">
+<td th:fragment="botonsOpcionsEspaiDisc(urlController,id)" class="align-content-center text-center">
 	<a href="#" class="editar-btn pr-3" data-toggle="modal" data-target="#modalEditar" th:data-url="@{__${urlController}__/obtenir/__${id}__}">
 	  <span class="fa fa-editl" th:title="#{manteniment.editar.espai.disc}" aria-hidden="true"></span>
 	</a>
 </td>
 
-<td th:fragment="botonsOpcionsFormulari(urlController,id)" class="align-content-center">
+<td th:fragment="botonsOpcionsFormulari(urlController,id)" class="align-content-center text-center">
 	<a href="#" class="veure-peticio pr-3" th:data-url="@{__${urlController}__/veure}" th:data-peticio="${id}">
 	  <span class="fa fa-file" th:title="#{llistat.helper.veure.peticio}" aria-hidden="true"></span>
 	</a>
