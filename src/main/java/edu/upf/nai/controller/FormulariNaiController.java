@@ -178,6 +178,7 @@ public class FormulariNaiController {
 	    	try {
 	    		enviarCorreu.confirmacioPeticio(cod_peticio, null);	
 	    	}catch(Exception e) {
+	    		log.error(e.toString());
 	    		novaPeticio = "em";
 	    		log.error("Error enviant missatge de la petició " + cod_peticio);
 	    	}
@@ -225,6 +226,43 @@ public class FormulariNaiController {
     	}
     	peticio.setObservacionsEspaiServidor(formulariNaiAltaForm.getObservacionsEspai());
     	
+    	peticio.setNumAlumnesVDI(formulariNaiAltaForm.getNumAlumnesVDI());
+    	if(formulariNaiAltaForm.getTrimVDI1SN() == null) {
+    		peticio.setVDITrimestre1SN("N");
+    	}else {
+    		peticio.setVDITrimestre1SN(formulariNaiAltaForm.getTrimVDI1SN());
+    	}
+    	if(formulariNaiAltaForm.getTrimVDI2SN() == null) {
+    		peticio.setVDITrimestre2SN("N");
+    	}else {
+    		peticio.setVDITrimestre2SN(formulariNaiAltaForm.getTrimVDI2SN());
+    	}
+    	if(formulariNaiAltaForm.getTrimVDI3SN() == null) {
+    		peticio.setVDITrimestre3SN("N");
+    	}else {
+    		peticio.setVDITrimestre3SN(formulariNaiAltaForm.getTrimVDI3SN());
+    	}
+    	peticio.setNumAlumnesCluster(formulariNaiAltaForm.getNumAlumnesCluster());
+    	if(formulariNaiAltaForm.getNumAlumnesCluster() != 0) {
+    		peticio.setDataIniciCluster(formulariNaiAltaForm.getDataIniCluster());
+    		peticio.setDataFiCluster(formulariNaiAltaForm.getDataFiCluster());
+    		peticio.setDataFiServeiCluster(formulariNaiAltaForm.getDataFiServeiCluster());
+    	}
+    	if(formulariNaiAltaForm.getTrimCluster1SN() == null) {
+    		peticio.setClusterTrimestre1SN("N");
+    	}else {
+    		peticio.setClusterTrimestre1SN(formulariNaiAltaForm.getTrimCluster1SN());
+    	}
+    	if(formulariNaiAltaForm.getTrimCluster2SN() == null) {
+    		peticio.setClusterTrimestre2SN("N");
+    	}else {
+    		peticio.setClusterTrimestre2SN(formulariNaiAltaForm.getTrimCluster2SN());
+    	}
+    	if(formulariNaiAltaForm.getTrimCluster3SN() == null) {
+    		peticio.setClusterTrimestre3SN("N");
+    	}else {
+    		peticio.setClusterTrimestre3SN(formulariNaiAltaForm.getTrimCluster3SN());
+    	}
     	
     	// Guardem la petició i obtenim el seu cod_peticio
     	// per donar després d'alta la resta d'entitats

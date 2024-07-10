@@ -1,0 +1,30 @@
+<div id="llistat" class="main-content">
+	<table id="llistatTable" data-tipus-llistat="cluster" class="display" style="width:100%">
+		<thead>
+			<tr>
+				<th data-th-text="#{llistat.columna.trimestre}" class="col-print"></th>
+				<th data-th-text="#{llistat.cluster.columna.descripcio}" class="col-print"></th>
+				<th data-th-text="#{llistat.cluster.columna.num.alumnes}" class="col-print text-center"></th>
+				<th data-th-text="#{llistat.cluster.columna.data.inici}" class="col-print"></th>
+				<th data-th-text="#{llistat.cluster.columna.data.fi}" class="col-print"></th>
+				<th data-th-text="#{llistat.cluster.columna.data.fi.servei}" class="col-print"></th>
+				<th th:if="${codEdifici == null}" data-th-text="#{llistat.columna.edifici}" class="col-print col-edifici"></th>
+				<th data-th-text="#{llistat.columna.peticio}"></th>
+			</tr>
+		</thead>
+		<tbody>
+			<th:block th:each="peticio : ${lPeticio}">
+				<tr th:id="${'peticio-' + peticio.codPeticio}" th:data-id="${peticio.codPeticio}">
+					<td data-th-text="${peticio.trimestre}" class="text-center"></td>
+					<td data-th-text="${peticio.codAssignatura + ' - ' + peticio.descAssignatura}"></td>
+					<td data-th-text="${peticio.numAlumnesCluster}" class="text-center"></td>
+					<td data-th-text="${#temporals.format(peticio.dataIniCluster, 'dd-MM-yyyy')}" class="text-center"></td>
+					<td data-th-text="${#temporals.format(peticio.dataFiCluster, 'dd-MM-yyyy')}" class="text-center"></td>
+					<td data-th-text="${#temporals.format(peticio.dataFiServeiCluster, 'dd-MM-yyyy')}" class="text-center"></td>
+					<td th:if="${codEdifici == null}" data-th-text="${peticio.descEdifici}"></td>
+					<td th:replace="llistat/fragments/btnVeurePeticio :: btnVeurePeticio(codPeticio=${peticio.codPeticio})"></td>
+				</tr>
+			</th:block>
+		</tbody>
+	</table>
+</div>

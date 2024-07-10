@@ -1,0 +1,5 @@
+<div th:fragment="peticioCheckTrimestre(valor, name, num)" class="col-3 col-md-2 col-lg-4 p-0">
+	<input th:if="${valor == 'S'}" th:name="${name}" type="checkbox" class="form-control w-auto d-inline" value="S" checked disabled>
+	<input th:if="${valor != 'S'}" th:name="${name}" type="checkbox" class="form-control w-auto d-inline" value="S" disabled>
+	<span class="text-col-trimestre d-lg-none" data-th-text="#{formulari.label.__${num}__.trimestre.programari}"></span>
+</div>

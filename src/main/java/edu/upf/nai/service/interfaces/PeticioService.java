@@ -10,6 +10,10 @@ public interface PeticioService {
     public Peticio cercarPeticioPerCodPeticio(Integer codPeticio);
     
     public List<Peticio> filtrarPerCursEdificiTrimestres(Integer codCurs, Integer codEdifici, String trim1, String trim2, String trim3);
+
+    public List<Peticio> filtrarPerVDICursEdificiTrimestres(Integer codCurs, Integer codEdifici, String trim1, String trim2, String trim3);
+
+    public List<Peticio> filtrarPerClusterCursEdificiTrimestres(Integer codCurs, Integer codEdifici, String trim1, String trim2, String trim3);
     
     public List<Peticio> filtrarPerCursEdifici(Integer codCurs, Integer codEdifici);
     

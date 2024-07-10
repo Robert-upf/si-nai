@@ -3,8 +3,8 @@
 	<td data-th-text="${peticio.codAssignatura + ' - ' + peticio.descAssignatura}"></td>
 	<td data-th-text="${peticio.mBProf}" class="text-right"></td>
 	<td data-th-text="${peticio.mBEst}" class="text-right"></td>
-	<td th:if="${codEdifici == null}" data-th-text="${peticio.descEdifici}"></td>
 	<td data-th-text="${peticio.observacionsEspai}"></td>
+	<td th:if="${codEdifici == null}" data-th-text="${peticio.descEdifici}"></td>	
 	<td th:replace="llistat/fragments/btnVeurePeticio :: btnVeurePeticio(codPeticio=${peticio.codPeticio})"></td>
 	<!--<td th:replace="manteniments/fragments/botonsOpcions :: botonsOpcionsEspaiDisc(urlController='__${urlController}__',id=__${peticio.codPeticio}__)"></td>-->
 </tr>

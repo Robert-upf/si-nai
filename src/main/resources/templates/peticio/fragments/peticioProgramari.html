@@ -1,0 +1,74 @@
+<div th:fragment="peticioProgramari" id="cardProgramari" class="card">
+	<h5 class="card-header" data-th-text="#{formulari.titol.programari}"></h5>
+	<div id="programari" class="card-body">
+		<div class="row programari-head font-weight-bold">
+			<div class="col-5 titol-programari align-self-center">
+				<span data-th-text="#{formulari.label.nom.programari}"></span>
+			</div>
+			<div class="col-3 text-center align-self-center">
+				<span data-th-text="#{formulari.label.trimestres.programari}"></span><br>
+				<div class="row">
+					<div class="col-4 p-0">
+						<span class="text-col-trimestre"
+							data-th-text="#{formulari.label.primer.trimestre.programari}"></span>
+					</div>
+					<div class="col-4 p-0">
+						<span class="text-col-trimestre"
+							data-th-text="#{formulari.label.segon.trimestre.programari}"></span>
+					</div>
+					<div class="col-4 p-0">
+						<span class="text-col-trimestre"
+							data-th-text="#{formulari.label.tercer.trimestre.programari}"></span>
+					</div>
+				</div>
+			</div>
+			<div class="col-3 sos-programari align-self-center">
+				<span data-th-text="#{formulari.label.sos.programari}"></span><br>
+			</div>
+		</div>
+		<th:block th:each="programari : ${peticio.lProgramari}">
+			<div class="row programari programari-zebrat">
+				<div class="col-5 nom-programari align-self-center"><span
+						data-th-text="${programari.descProgramari}"></span></div>
+				<div class="col-3 trimestres-programari text-center align-self-center">
+					<div class="row">
+						<div class="col-4 p-0">
+							<input th:if="${programari.trimestre1SN == 'S'}" name="lTrim1" type="checkbox"
+								class="form-control" value="1" checked disabled>
+							<input th:if="${programari.trimestre1SN == 'N'}" name="lTrim1" type="checkbox"
+								class="form-control" value="1" disabled>
+						</div>
+						<div class="col-4 p-0">
+							<input th:if="${programari.trimestre2SN == 'S'}" name="lTrim2" type="checkbox"
+								class="form-control" value="2" checked disabled>
+							<input th:if="${programari.trimestre2SN == 'N'}" name="lTrim2" type="checkbox"
+								class="form-control" value="2" disabled>
+						</div>
+						<div class="col-4 p-0">
+							<input th:if="${programari.trimestre3SN == 'S'}" name="lTrim3" type="checkbox"
+								class="form-control" value="3" checked disabled>
+							<input th:if="${programari.trimestre3SN == 'N'}" name="lTrim3" type="checkbox"
+								class="form-control" value="3" disabled>
+						</div>
+					</div>
+				</div>
+				<div class="col-3 sos-programari align-self-center">
+					<th:block th:each="progSO : ${programari.lProgramariSistemaOperatiu}">
+						<span class="text-col-so d-block"
+							data-th-text="${progSO.sistemaOperatiuCurs.sistemaOperatiu.descSistemaOperatiu}"></span>
+					</th:block>
+				</div>
+			</div>
+		</th:block>
+		<div class="row programari-zebrat observacions-progr">
+			<div class="col-2 align-self-center">
+				<label class="col-form-label font-weight-bold"
+					data-th-text="#{formulari.label.observacions}"></label>
+			</div>
+			<div class="col-10 align-self-center">
+				<span id="observacionsProgr" name="observacionsProgr"
+					data-th-text="${peticio.observacionsProgramari}"></span>
+			</div>
+		</div>
+	</div>
+</div>

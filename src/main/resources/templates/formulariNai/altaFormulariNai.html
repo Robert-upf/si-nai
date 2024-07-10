@@ -17,6 +17,12 @@
 					<h1 data-th-text="#{formulari.titol} + ' ' + ${cursAcademic.cursAcademic}"></h1>
 					<h2 data-th-text="#{formulari.subtitol}"></h2>
 					<p data-th-text="#{formulari.textInformatiu}"></p>
+					<div class="info-form-error info-error-validacio-formulari alert alert-danger" hidden>
+						<span data-th-utext="#{formulari.error.validacio}"></span>
+					</div> 
+					<div class="info-form-error info-error-validacio-formulari-no-peticio alert alert-warning" hidden>
+						<span data-th-utext="#{formulari.error.validacio.no.peticio}"></span>
+					</div> 
 				</div>
 			</div>
 
@@ -106,7 +112,7 @@
 								<select id="edificiAssig" class="form-control" th:field="*{codEdificiAssig}">
 									<option value="0" data-th-text="#{formulari.selecciona.edifici}"></option>
 									<th:block th:each="edifici : ${edificis}">
-										<option th:value="${edifici.codEdifici}" th:text="${edifici.descEdifici}">
+										<option th:value="${edifici.codEdifici}" th:text="${edifici.descEdifici}" th:data-vdi-cluster="${edifici.mostrarVDIIClusterSN}">
 										</option>
 									</th:block>
 								</select>
@@ -276,6 +282,12 @@
 				<br>
 				<!-- ESPAI DE DISC -->
 				<div th:replace="formulariNai/fragments/espaiDeDisc :: espaiDeDisc"></div>
+				<br>
+				<!-- VDI -->
+				<div th:replace="formulariNai/fragments/requerimentsVDI :: requerimentsVDI"></div>
+				<br>
+				<!-- CLÚSTER -->
+				<div th:replace="formulariNai/fragments/requerimentsCluster :: requerimentsCluster"></div>
 				<br>
 				<div class="row g-3 align-items-center">
 					<div class="col-auto align-self-center align-self-center">

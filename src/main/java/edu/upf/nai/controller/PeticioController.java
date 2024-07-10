@@ -197,6 +197,7 @@ public class PeticioController {
         		enviarCorreuController.confirmacioPeticio(id, correusPeticioForm.getLCorreuElectronic());
         		vista.addObject("missatge", "peticio.reenviament.correu.correcte");	
         	}catch(Exception e) {
+        		log.error(e.getMessage());
         		vista.addObject("missatge", "peticio.reenviament.correu.error");
 	    		log.error("Error enviant missatge de la petició " + id);
         	}

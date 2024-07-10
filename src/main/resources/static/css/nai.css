@@ -485,7 +485,7 @@ button.btn.btn-success:focus {
 	font-size:smaller;
 }
 
-input.espai-disc{
+input.espai-disc, .alumnes-vdi input, .alumnes-cluster #numAlumnesCluster{
 	text-align: right;	
 } 
 /* ------ Trure les fletxes dels inputs tipus text ------- */

@@ -71,12 +71,14 @@ public class MantenimentEdificisController {
     		edificiForm.setDescEdifici("");
     		edificiForm.setCorreu("");
     		edificiForm.setVisibleSN("N");
+    		edificiForm.setMostrarVDIIClusterSN("N");
     	}else { // Edició d'edifici
     		Edifici ed = edificiService.cercarEdificiPerCod(id);
     		edificiForm.setCodEdifici(id);
     		edificiForm.setDescEdifici(ed.getDescEdifici());
     		edificiForm.setCorreu(ed.getCorreu());
     		edificiForm.setVisibleSN(ed.getVisibleSn());
+    		edificiForm.setMostrarVDIIClusterSN(ed.getMostrarVDIIClusterSN());
     	}
     	
     	ModelAndView vista = new ModelAndView(EdificisEnum.EDI_FORM.getView());
@@ -116,6 +118,7 @@ public class MantenimentEdificisController {
         	edifici.setDescEdifici(edificiForm.getDescEdifici());
         	edifici.setCorreu(edificiForm.getCorreu());
         	edifici.setVisibleSn(edificiForm.getVisibleSN());
+        	edifici.setMostrarVDIIClusterSN(edificiForm.getMostrarVDIIClusterSN());
         	edificiService.guardarEdifici(edifici);
         	
         	ModelAndView vista = new ModelAndView(EdificisEnum.EDI_FILA.getView());
