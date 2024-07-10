@@ -1,0 +1,29 @@
+<div th:fragment="peticioProfessors" id="cardProfessors" class="card">
+	<h5 class="card-header" data-th-text="#{formulari.titol.professors}"></h5>
+	<div id="professors" class="card-body">
+		<span class="info-form-error info-llista-professors" data-th-text="#{formulari.no.professors.afegits}"
+			hidden></span>
+		<div class="row professor-head font-weight-bold">
+			<div class="col-4 nom-professor" data-th-text="#{formulari.label.nom.professor}"></div>
+			<div class="col-1 nis-professor p-0" data-th-text="#{formulari.label.nis.usuari}"></div>
+			<div class="col-2 telefon-professor" data-th-text="#{formulari.label.telefon.professor}"></div>
+			<div class="col-2 despatx-professor" data-th-text="#{formulari.label.despatx.professor}"></div>
+			<div class="col-3 email-professor" data-th-text="#{formulari.label.email.professor}"></div>
+		</div>
+		<th:block th:each="professor : ${peticio.lProfessor}">
+			<div class="row professor">
+				<div class="col-4 nom-professor align-self-center"><span
+						data-th-text="${professor.nomComplet}"></span></div>
+				<div class="col-1 nis-professor align-self-center p-0"><span
+						data-th-text="${professor.nis}"></span>
+				</div>
+				<div class="col-2 telefon-professor align-self-center"><span
+						data-th-text="${professor.telefon}"></span></div>
+				<div class="col-2 despatx-professor align-self-center"><span
+						data-th-text="${professor.despatx}"></span></div>
+				<div class="col-3 eMail-professor align-self-center"><span
+						data-th-text="${professor.correu}"></span></div>
+			</div>
+		</th:block>
+	</div>
+</div>

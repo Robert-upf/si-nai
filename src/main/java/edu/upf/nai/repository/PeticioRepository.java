@@ -44,4 +44,32 @@ public interface PeticioRepository extends JpaRepository<Peticio, Integer> {
 	
     @Transactional(readOnly = true)
     public Integer countByCodEdifici(@Param("codEdifici") Integer codEdifici);
+    
+    
+    @Query("select distinct p " + 
+			"from Peticio p " + 
+			"where p.codCurs = :codCurs and " +
+			"p.codEdifici in (select codEdifici from Edifici e where e.visibleSn='S') and "  +
+			"(:codEdifici is null or p.codEdifici = :codEdifici) and " +
+			"(numAlumnesVDI > 0) and " +
+			"((p.vDITrimestre1SN = :trimestre1SN) or " +
+			"(p.vDITrimestre2SN = :trimestre2SN) or " +
+			"(p.vDITrimestre3SN = :trimestre3SN)) order by p.codPeticio")
+	@Transactional(readOnly = true)
+	public List<Peticio> filtrarVDICursEdificiTrimestres(@Param("codCurs") Integer codCurs, Integer codEdifici, @Param("trimestre1SN") String trimestre1SN, @Param("trimestre2SN") String trimestre2SN, @Param("trimestre3SN") String trimestre3SN);
+    
+    @Query("select distinct p " + 
+    		"from Peticio p " + 
+    		"where p.codCurs = :codCurs and " +
+    		"p.codEdifici in (select codEdifici from Edifici e where e.visibleSn='S') and "  +
+    		"(:codEdifici is null or p.codEdifici = :codEdifici) and " +
+    		"(numAlumnesCluster > 0) and " +
+    		"((p.clusterTrimestre1SN = :trimestre1SN) or " +
+    		"(p.clusterTrimestre2SN = :trimestre2SN) or " +
+    		"(p.clusterTrimestre3SN = :trimestre3SN)) order by p.codPeticio")
+    @Transactional(readOnly = true)
+    public List<Peticio> filtrarClusterCursEdificiTrimestres(@Param("codCurs") Integer codCurs, Integer codEdifici, @Param("trimestre1SN") String trimestre1SN, @Param("trimestre2SN") String trimestre2SN, @Param("trimestre3SN") String trimestre3SN);
+    
+    
+    
 }

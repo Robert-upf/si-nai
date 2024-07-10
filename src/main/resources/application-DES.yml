@@ -48,4 +48,4 @@ api-urls:
 correu:
   source: NAI
   detailType: AltaNotificacio
-  templateConfirmacioPeticio: ConfirmacioPeticioNAI
+  templateConfirmacioPeticio: ConfirmacioPeticioNAI-PRE

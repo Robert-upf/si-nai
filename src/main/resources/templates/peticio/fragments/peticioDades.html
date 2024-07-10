@@ -1,0 +1,21 @@
+<div th:fragment="peticioDades" id="cardDades" class="card">
+	<h5 class="card-header" data-th-text="#{peticio.titol.dades.peticio}"></h5>
+	<div class="card-body">
+		<div class="row">
+			<div class="col-2 align-self-center">
+				<span for="cod-curs" class="col-form-label font-weight-bold" data-th-text="#{peticio.dades.peticio.codi}"></span>
+			</div>
+			<div class="col-auto align-self-center">
+				<span id="cod-curs" data-th-text="${peticio.codPeticio}"></span>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col-2">
+				<span class="col-form-label font-weight-bold" data-th-text="#{peticio.dades.peticio.data}"></span>
+			</div>
+			<div class="col-auto align-self-center">
+				<span id="cod-assignatura" data-th-text="${#temporals.format(peticio.dataalta, 'dd-MM-yyyy HH:mm:ss')}"></span>
+			</div>
+		</div>
+	</div>
+</div>

@@ -4,10 +4,10 @@
 			<tr>
 				<th data-th-text="#{llistat.columna.trimestre}" class="col-print"></th>
 				<th data-th-text="#{llistat.espai.disc.columna.descripcio}" class="col-print"></th>
-				<th data-th-text="#{llistat.espai.disc.columna.mb.prof}" class="col-print"></th>
-				<th data-th-text="#{llistat.espai.disc.columna.mb.est}" class="col-print"></th>
-				<th th:if="${codEdifici == null}" data-th-text="#{llistat.columna.edifici}" class="col-print"></th>
+				<th data-th-text="#{llistat.espai.disc.columna.mb.prof}" class="col-print text-left"></th>
+				<th data-th-text="#{llistat.espai.disc.columna.mb.est}" class="col-print text-left"></th>
 				<th data-th-text="#{llistat.columna.observacions}" class="col-print"></th>
+				<th th:if="${codEdifici == null}" data-th-text="#{llistat.columna.edifici}" class="col-print col-edifici"></th>				
 				<th data-th-text="#{llistat.columna.peticio}"></th>
 				<!--<th data-th-text="#{manteniment.opcions}"></th>-->
 			</tr>

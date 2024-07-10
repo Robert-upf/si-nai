@@ -20,8 +20,8 @@ pipeline {
 		VERSIO = "${env.GIT_COMMIT[0..6]}"
          
         //ECR: var definida a Jenkins, repositori d'imatges AWS
-        //ID_IMATGE = "${ECR}/${APP_NAME}:v${VERSIO}"
-		ID_IMATGE = "${ECR}/${APP_NAME}:${VERSIO}"
+        ID_IMATGE = "${ECR}/${APP_NAME}:v${VERSIO}"
+		
          
         //Directori a on Jenkins baixa el codi per poder-lo compilar, allà troba el Dockerfile
         DIR_WORKSPACE = "${env.WORKSPACE}"
@@ -90,8 +90,7 @@ pipeline {
           steps {
               echo 'Stage Kubernetes: creant el pod'
               script {
-                  //sh "sed 's/XXXXXXXXX/v${VERSIO}/g' ${DIR_WORKSPACE}/pod.yaml > ${DIR_WORKSPACE}/pod2.yaml"
-				  sh "sed 's/XXXXXXXXX/${VERSIO}/g' ${DIR_WORKSPACE}/pod.yaml > ${DIR_WORKSPACE}/pod2.yaml"
+                  sh "sed 's/XXXXXXXXX/v${VERSIO}/g' ${DIR_WORKSPACE}/pod.yaml > ${DIR_WORKSPACE}/pod2.yaml"
                   sh 'kubectl apply -f ${DIR_WORKSPACE}/pod2.yaml --context=PRE-EKS'
               }
           }

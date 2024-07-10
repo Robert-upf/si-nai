@@ -25,6 +25,10 @@
 						th:text="#{inici.card.llistat.programari.boto}"></a>
 					<a th:href="@{/llistat/espai-disc}" class="btn btn-outline-info mb-2"
 						th:text="#{inici.card.llistat.espai.disc.boto}"></a>
+					<a th:href="@{/llistat/vdi}" class="btn btn-outline-info mb-2"
+						th:text="#{inici.card.llistat.vdi.boto}"></a>
+					<a th:href="@{/llistat/cluster}" class="btn btn-outline-info mb-2"
+						th:text="#{inici.card.llistat.cluster.boto}"></a>
 				</div>
 			</div>
 		</div>
@@ -41,6 +45,8 @@
 						th:text="#{inici.card.manteniments.edificis.boto}"></a>
 					<a th:href="@{/mantCursos}" class="btn btn-outline-info mb-2"
 						th:text="#{inici.card.manteniments.cursos.boto}"></a>
+					<a sec:authorize="hasAuthority('ADMIN')" th:href="@{/mantUsuaris}" class="btn btn-outline-info mb-2"
+						th:text="#{inici.card.manteniments.usuaris.boto}"></a>
 				</div>
 			</div>
 		</div>
