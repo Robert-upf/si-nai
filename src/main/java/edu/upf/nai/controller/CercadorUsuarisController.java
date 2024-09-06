@@ -168,8 +168,15 @@ public class CercadorUsuarisController {
 		}
 
 		if (objPersona.get("perfil").getAsString().equals(perfilCerca) || perfil.equals("paspdi")) {
+			
+			String cognom2;
+			try {
+				cognom2= " " + objPersona.get("cognom2").getAsString();
+			}catch(Exception e) {
+				cognom2 = "";
+			}
 
-			String nomComplet = objPersona.get("cognom1").getAsString() + " " + objPersona.get("cognom2").getAsString() + 
+			String nomComplet = objPersona.get("cognom1").getAsString() + cognom2 + 
 								", " + objPersona.get("nom").getAsString(); 
 			Integer nis = objPersona.get("nis").getAsInt();
 			String correu = objPersona.get("email").getAsString();
