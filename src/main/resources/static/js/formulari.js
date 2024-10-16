@@ -60,90 +60,97 @@ $("body").on("click", ".assignatura-seleccionable",
 
 
 /* --- SUBMIT DEL FORMULARI ---*/
+// Per controlar que no s'enviï el formulari més d'una vegada.
+var enviantFormulari = false;
 // Fem validació dels camps
 $("#formFormulariAlta").on("submit", function(event) {
 	event.preventDefault();
-	var errors = false;
-	var errorNoPeticio = false;
 
-	// Traiem tots els missatges d'error que s'estan mostran i validem de nou
-	$(this).find(".info-form-error").attr("hidden", "hidden");
-	$(".info-error-validacio-formulari").attr("hidden", "hidden");
-	$(".info-error-validacio-formulari-no-peticio").attr("hidden", "hidden");
-	$(this).find(".input-error").removeClass("input-error");
-	$(this).find(".card-error").removeClass("card-error");
-	$(this).find(".info-form-error").removeClass("d-block");
-
-	// Validem assignatura seleccionada
-	if ($("#codAssignatura").val() == "") {
-		$(".info-assig-requerit").removeAttr("hidden");
-		$("#assignaturaSearch").addClass("input-error");
-		$("#cardAssignatura .card-body").addClass("card-error");
-
-		errors = true;
-	}
-
-	// Validem edifici
-	if ($("#edificiAssig").val() == 0) {
-		$(".info-edifici-requerit").removeAttr("hidden");
-		$("#edificiAssig").addClass("input-error");
-		$("#cardAssignatura .card-body").addClass("card-error");
-
-		errors = true;
-	}
-
-	// Validem professor
-	if ($(".professor").length == 0) {
-		$(".info-llista-professors").removeAttr("hidden");
-		$("#cardProfessors .card-body").addClass("card-error");
-		errors = true;
-	}
-
-	// Validem programari
-	$(".programari").each(function() {
-		if ($(this).find(".nom-programari input").val() != "") {
-			if ($(this).find("input[name=lTrim]").val() == "NNN") {
-				$(".info-programari-demanat").removeAttr("hidden");
-				$("#cardProgramari .card-body").addClass("card-error");
-				errors = true;
-			}
-			if ($(this).find("input[name=lSOs]").val() == "") {
-				$(".info-programari-demanat").removeAttr("hidden");
-				$("#cardProgramari .card-body").addClass("card-error");
-				errors = true;
-			}
+	if(!enviantFormulari){
+		enviantFormulari = true;	
+		var errors = false;
+		var errorNoPeticio = false;
+	
+		// Traiem tots els missatges d'error que s'estan mostran i validem de nou
+		$(this).find(".info-form-error").attr("hidden", "hidden");
+		$(".info-error-validacio-formulari").attr("hidden", "hidden");
+		$(".info-error-validacio-formulari-no-peticio").attr("hidden", "hidden");
+		$(this).find(".input-error").removeClass("input-error");
+		$(this).find(".card-error").removeClass("card-error");
+		$(this).find(".info-form-error").removeClass("d-block");
+	
+		// Validem assignatura seleccionada
+		if ($("#codAssignatura").val() == "") {
+			$(".info-assig-requerit").removeAttr("hidden");
+			$("#assignaturaSearch").addClass("input-error");
+			$("#cardAssignatura .card-body").addClass("card-error");
+	
+			errors = true;
 		}
-	});
-
-	// Validació d'espai
-	if (!validarEspaiDisc()){
-		errors = true;
-	}
-
-	// Validació de VDI
-	if (!validarVDI()){
-		errors = true;
-	}
-
-	// Validació de Clúster
-	if (!validarCluster()){
-		errors = true;
-	}
-
-	// Validació alguna necessitat demanada
-	if (!validarNecessitats()){
-		$(".info-error-validacio-formulari-no-peticio").removeAttr("hidden");
-		errorNoPeticio = true;
-	}
-		
-	if (!errors && !errorNoPeticio) {
-		$("#formFormulariAlta")[0].submit();
-	} else {
-		// scroll up i missatge informatiu
-		if(errors){
-			$(".info-error-validacio-formulari").removeAttr("hidden");
+	
+		// Validem edifici
+		if ($("#edificiAssig").val() == 0) {
+			$(".info-edifici-requerit").removeAttr("hidden");
+			$("#edificiAssig").addClass("input-error");
+			$("#cardAssignatura .card-body").addClass("card-error");
+	
+			errors = true;
 		}
-		$(window).scrollTop(0);
+	
+		// Validem professor
+		if ($(".professor").length == 0) {
+			$(".info-llista-professors").removeAttr("hidden");
+			$("#cardProfessors .card-body").addClass("card-error");
+			errors = true;
+		}
+	
+		// Validem programari
+		$(".programari").each(function() {
+			if ($(this).find(".nom-programari input").val() != "") {
+				if ($(this).find("input[name=lTrim]").val() == "NNN") {
+					$(".info-programari-demanat").removeAttr("hidden");
+					$("#cardProgramari .card-body").addClass("card-error");
+					errors = true;
+				}
+				if ($(this).find("input[name=lSOs]").val() == "") {
+					$(".info-programari-demanat").removeAttr("hidden");
+					$("#cardProgramari .card-body").addClass("card-error");
+					errors = true;
+				}
+			}
+		});
+	
+		// Validació d'espai
+		if (!validarEspaiDisc()){
+			errors = true;
+		}
+	
+		// Validació de VDI
+		if (!validarVDI()){
+			errors = true;
+		}
+	
+		// Validació de Clúster
+		if (!validarCluster()){
+			errors = true;
+		}
+	
+		// Validació alguna necessitat demanada
+		if (!validarNecessitats()){
+			$(".info-error-validacio-formulari-no-peticio").removeAttr("hidden");
+			errorNoPeticio = true;
+		}
+			
+		if (!errors && !errorNoPeticio) {
+			$("#formFormulariAlta")[0].submit();
+		} else {
+			// scroll up i missatge informatiu
+			if(errors){
+				$(".info-error-validacio-formulari").removeAttr("hidden");
+			}
+			$(window).scrollTop(0);
+			enviantFormulari = false;
+		}
 	}
 });
 
