@@ -189,6 +189,10 @@ a:hover {
 	text-decoration: underline;
 }
 
+a.veure-peticio:hover{
+	text-decoration: none;
+}
+
 button:focus {
 	outline: none;
 	outline: none;
