@@ -1,6 +1,6 @@
 # Imatge de la que partim
  
-FROM 462481490347.dkr.ecr.eu-west-1.amazonaws.com/tomcat-corretto11:vupf18
+FROM 462481490347.dkr.ecr.eu-west-1.amazonaws.com/tomcat-corretto11:vupf19
  
 # Instruccions per copiar el nostre war
  
