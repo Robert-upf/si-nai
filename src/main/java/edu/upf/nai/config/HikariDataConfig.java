@@ -24,7 +24,7 @@ import lombok.extern.slf4j.Slf4j;
 public class HikariDataConfig implements DataConfig {
   
     @Bean
-    @ConfigurationProperties("spring.datasource")
+    @ConfigurationProperties("spring.datasource.hikari")
     public HikariDataSource dataSource() {
         log.info("Creant Hikari datasource");  
          
