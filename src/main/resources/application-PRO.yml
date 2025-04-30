@@ -15,11 +15,11 @@ spring:
         timeout: 3600
         ssl: true
     datasource:
-      driver-class-name: org.postgresql.Driver
-      jdbc-url: jdbc:postgresql://pro-aurora-pg.cluster-crydberte7np.eu-west-1.rds.amazonaws.com:5432/pronai
-      username: ${ENVDBUSUARI}
-      password: ${ENVDBCLAU}
       hikari:
+        driver-class-name: org.postgresql.Driver
+        jdbc-url: jdbc:postgresql://pro-aurora-pg.cluster-crydberte7np.eu-west-1.rds.amazonaws.com:5432/pronai
+        username: ${ENVDBUSUARI}
+        password: ${ENVDBCLAU}
         maximumPoolSize: 5
         
 # -----------------
