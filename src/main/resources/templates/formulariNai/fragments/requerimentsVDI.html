@@ -1,17 +1,17 @@
 <div th:fragment="requerimentsVDI" id="cardVDI" class="card vdi-cluster" hidden>
 	<h5 class="card-header" data-th-text="#{formulari.titol.vdi}"></h5>
 	<div id="vdi" class="card-body">
-		<div class="info-form"	data-th-text="#{formulari.vdi.info}"></div>
+		<div class="info-form alert alert-warning" data-th-text="#{formulari.vdi.info}"></div>
 		<div class="row vdi-head font-weight-bold">
-			<div class="col-4 col-md-3 col-lg-2 text-center align-self-center">
+			<div class="col-7 col-md-3 col-lg-3 text-center align-self-center">
 			</div>
-			<div class="col-1 col-md-1 p-1 p-md-3 text-center align-self-center">
+			<div class="col-1 col-md-1 p-1 p-md-3 text-center align-self-center d-none d-md-block">
 				<span class="" data-th-text="#{formulari.label.si}"></span>
 			</div>
-			<div class="col-2 col-md-1 text-center align-self-center">
+			<div class="col-2 col-md-1 text-center align-self-center d-none d-md-block">
 				<span class="" data-th-text="#{formulari.label.no}"></span>
 			</div>			
-			<div class="col-5 col-md-3 col-xl-2 text-center align-self-center">
+			<div class="col-5 col-md-3 col-xl-2 text-center align-self-center d-none d-md-block">
 				<span data-th-text="#{formulari.label.vdi.max.alumnes}"></span>
 			</div>
 			<div class="col-12 col-md-4 col-lg-3 text-center align-self-center d-none d-md-block">
@@ -35,23 +35,30 @@
 			</div>
 		</div>
 		<div class="row vdi font-weight-bold">
-			<div class="col-4 col-md-3 col-lg-2 align-self-center">
+			<div class="col-7 col-md-3 col-lg-3 align-self-center">
 				<label class="col-form-label font-weight-bold"
 					data-th-text="#{formulari.label.disposar.vdi}"></label>
 			</div>
-			<div class="col-1 col-md-1 p-1 p-md-3 align-self-center text-center">
+			<div class="col-2 col-md-1 p-0 p-md-3 align-self-center text-md-center">
 				<input type="radio" id="disposarVDIS" name="disposarVDISN" class="form-control" value="S">
+				<span class="d-md-none" data-th-text="#{formulari.label.si}"></span>
 			</div>
-			<div class="col-2 col-md-1 align-self-center text-center">
+			<div class="col-3 col-md-1 align-self-center text-md-center">
 				<input type="radio" id="disposarVDIN" name="disposarVDISN" class="form-control"  value="N" checked>
+				<span class="d-md-none" data-th-text="#{formulari.label.no}"></span>
 			</div>			
-			<div class="col-5 col-md-3 col-xl-2 alumnes-vdi align-self-center text-center">
-				<input id="numAlumnesVDI" name="numAlumnesVDI" type="number" value="0" min="0" class="form-control" readonly>
+			<div class="col-12 col-md-3 col-xl-2 alumnes-vdi align-self-center text-center">
+				<div class="row">
+					<div class="col-7 d-md-none p-0 font-weight-bold text-left align-self-center" data-th-text="#{formulari.label.vdi.max.alumnes}"></div>
+					<div class="row col-5 col-md-12 p-0 text-md-center">
+						<input id="numAlumnesVDI" name="numAlumnesVDI" type="number" value="0" min="0" class="form-control" readonly>						
+					</div>
+				</div>
 			</div>
 			<div class="col-12 col-md-4 col-lg-3 pt-3 pt-md-0 trimestres-vdi align-self-center">
 				<div class="row">
-					<div class="col-4 d-md-none p-0 font-weight-bold align-self-center" data-th-text="#{formulari.label.trimestres.programari}"></div>
-					<div class="row col-8 col-md-12 p-0 text-md-center">
+					<div class="col-7 d-md-none p-0 font-weight-bold align-self-center" data-th-text="#{formulari.label.trimestres.programari}"></div>
+					<div class="row col-5 col-md-12 p-0 text-md-center">
 						<div class="col-4 p-0">
 							<input name="trimVDI1SN" type="checkbox" class="form-control w-auto d-inline" value="S" disabled>
 							<span class="text-col-trimestre d-md-none"
