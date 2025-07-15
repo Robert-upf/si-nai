@@ -594,13 +594,28 @@ $("body").on("change", "#edificiAssig", function(){
 	}else{
 		// Amaguem els formularis VDI i Clúster i posem les dades a "zero"
 		$(".vdi-cluster").attr("hidden","hidden");
+		$("input[name=numAlumnesVDI]").attr("readonly",true);
+		$(".trimestres-vdi input").attr("disabled", true).prop("checked", false);
 		$(".vdi-cluster input[type='number']").val(0);
 		$(".vdi-cluster input[type='date']").val("");
 		$(".vdi-cluster input").prop("checked", false);
+		$(".vdi-cluster input#disposarVDIN").attr("checked", true).trigger("click");
 	}
 });
 
 // --- VDI ---
+// Si fem clic en SÍ volem VDI llavors activem el camp de nombre d'alumnes màxim
+$("body").on("click", "#disposarVDIS", function(){
+	$("input[name=numAlumnesVDI]").attr("readonly", false);
+});
+// Si fem clic en NO volem VDI llavors desactivem el camp de nombre d'alumnes màxim i trimestre-vdi i resetegem els valors
+$("body").on("click", "#disposarVDIN", function(){
+	$("input[name=numAlumnesVDI]").attr("readonly",true);
+	$("input[name=numAlumnesVDI]").val(0);
+	$(".trimestres-vdi input").attr("disabled", true).prop("checked", false);
+});
+
+
 $("body").on("keyup", "#numAlumnesVDI", function(){
 	if($(this).val() != 0){
 		$(".trimestres-vdi input").attr("disabled", false);

@@ -193,7 +193,7 @@ public class EnviarCorreuController {
 		
 		String vDIICluster = "";
 		if(edificiPeticio.getMostrarVDIIClusterSN().equals("S") || peticio.getNumAlumnesVDI() != 0 || peticio.getNumAlumnesCluster() != 0 ) {
-			vDIICluster += "<h2>DVI</h2>";
+			vDIICluster += "<h2>VDI</h2>";
 			
 			if (peticio.getNumAlumnesVDI() == 0){
 				vDIICluster += "<b>No s'ha demanat cap requeriment de VDI</b>";
