@@ -1,3 +1,13 @@
+// Habilitar botó d'acceptació de condicions
+$("#check-agree-terms").on({
+	change: function (event){
+		if ($(this).is(":checked")){
+			$("#btn-agree-terms").removeAttr("disabled")
+		}else{
+			$("#btn-agree-terms").attr("disabled","disabled")
+		}
+	}
+})
 // Evitem que en donar a l'enter s'enviï el formulari
 $("#assignaturaSearch").on({
 	keypress: function(event) {

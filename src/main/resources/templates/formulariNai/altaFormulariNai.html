@@ -342,32 +342,20 @@
 						<p th:if="${novaPeticio == 'em'}" data-th-utext="#{peticio.guardada.amb.error.mail.fer.nova}"></p>
 						<p>
 						<ul th:if="${novaPeticio != 's' AND novaPeticio != 'e' AND novaPeticio != 'em'}">
-							<li>Demaneu el programari amb una antelació mínima de <strong>10</strong> dies laborables a la data en que el
-								necessiteu tenir disponible a les aules. Si el demaneu amb menys antel·lació, no podem
-								garantir-vos la disponibilitat del mateix el dia que feu la classe.</li>
-							<li>Si feu una petició un cop començat el curs, la instal·lació del programari a l'aula
-								vindrà marcada per la disponibilitat d'aquesta.</li>
-							<li>Indiqueu el sistema operatiu i la versió del programari que voleu fer servir. Si no
-								indiqueu la versió, farem servir la darrera versió estable disponible en el moment de
-								dur a terme la instal·lació.</li>
-							<li>Si disposeu de l'enllaç de descàrrega del programari que necessiteu, afegiu-lo.</li>
-							<li>Demaneu sempre tot el programari que necessiteu: que una aplicació estigués disponible
-								en cursos anteriors no implica que ho estigui automàticament aquest curs.</li>
-							<li>Per defecte farem una instal·lació estàndard del programari que demaneu. Si per la
-								vostra docència requeriu d'una configuració especial de les aplicacions feu servir el
-								camp d'observacions del formulari i ens adreçarem a vosaltres per tal de concretar
-								quines modificacions necessiteu. Un cop preparada una mostra de la instal·lació, us
-								demanarem que valideu la instal·lació per a poder garantir que el funcionament que
-								tindrà a les aules és el que espereu.</li>
-							<li>Marcant la següent opció indiqueu que heu llegit i esteu d'acord amb les condicions
-								expressades.</li>
+							<li>Demaneu el programari amb <strong>10 dies laborables d'antelació</strong>. Sense això,
+							 no podem garantir-ne la disponibilitat el dia de la classe.</li>
+							<li>Si el curs ja ha començat, instal·larem el programari segons la disponibilitat de l'aula.</li>
+							<li>Demaneu sempre el programari que necessiteu. El programari d'altres cursos no està
+								 disponible automàticament aquest any.</li>
+							<li>Si necessiteu una configuració especial, indiqueu-lo a les "observacions" del formulari.
+								 Us contactarem per validar una mostra abans de la instal·lació a l'aula.</li>
 						</ul>
 						<span th:if="${novaPeticio != 's' AND novaPeticio != 'e' AND novaPeticio != 'em'}">Moltes gràcies per la vostra
-							col·laboració.</span>
-						</p>
+							col·laboració.</span><br/><br/>
+							<label><input id="check-agree-terms" type="checkbox" /> He llegit i estic d'acord amb les condicions expressades.</label>
 					</div>
 					<div class="modal-footer">
-						<button type="button" class="btn btn-secondary" data-dismiss="modal"
+							<button id="btn-agree-terms" type="button" class="btn btn-secondary" data-dismiss="modal" disabled="disabled"
 							data-th-text="#{formulari.missatge.informatiu.boto.tancar}"></button>
 					</div>
 				</div>
